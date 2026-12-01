@@ -10,7 +10,16 @@ vi.mock('@microsoft/fetch-event-source', () => ({
 
 import apiClient from '../api/client';
 import { chatApi } from '../api/chat';
-import { getClientTimeContext } from '../utils/helpers';
+import { getClientTimeContext, getTimeOfDayGreeting } from '../utils/helpers';
+
+describe('getTimeOfDayGreeting', () => {
+  it('returns Good Morning, Good Afternoon, or Good Evening based on local hour', () => {
+    expect(getTimeOfDayGreeting(new Date(2026, 11, 1, 8, 0, 0))).toBe('Good Morning');
+    expect(getTimeOfDayGreeting(new Date(2026, 11, 1, 13, 30, 0))).toBe('Good Afternoon');
+    expect(getTimeOfDayGreeting(new Date(2026, 11, 1, 19, 0, 0))).toBe('Good Evening');
+    expect(getTimeOfDayGreeting(new Date(2026, 11, 1, 2, 0, 0))).toBe('Good Evening');
+  });
+});
 
 describe('getClientTimeContext', () => {
   it('formats userTime as a local ISO-8601 timestamp with UTC offset', () => {

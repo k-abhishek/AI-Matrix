@@ -133,3 +133,13 @@ export function getClientTimeContext(now: Date = new Date()): {
 
   return { timezone, userTime };
 }
+
+/**
+ * Return a greeting ("Good Morning", "Good Afternoon", or "Good Evening") based on local time.
+ */
+export function getTimeOfDayGreeting(now: Date = new Date()): string {
+  const hour = now.getHours();
+  if (hour >= 5 && hour < 12) return "Good Morning";
+  if (hour >= 12 && hour < 17) return "Good Afternoon";
+  return "Good Evening";
+}

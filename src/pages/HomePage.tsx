@@ -5,6 +5,8 @@ import { toast } from "sonner";
 import PromptInput from "../components/PromptInput";
 import { useChatStore } from "../store";
 import { chatApi } from "../api";
+import { useAuthContext } from "../context/AuthContext";
+import { getTimeOfDayGreeting } from "../utils/helpers";
 import CalendarCard from "@/components/home/CalendarCard";
 import EventCard from "@/components/home/EventCard";
 import PriorityCard from "@/components/home/PriorityCard";
@@ -15,6 +17,12 @@ const HomePage: React.FC = () => {
   const [isStartingChat, setIsStartingChat] = useState(false);
   const navigate = useNavigate();
   const { clearCurrentChat, addChat, setCurrentChat } = useChatStore();
+  const { user } = useAuthContext();
+  const firstName =
+    user?.firstName?.trim() ||
+    user?.fullName?.trim().split(/\s+/)[0] ||
+    user?.username?.trim() ||
+    "";
 
   const handleSend = async (text: string) => {
     const trimmed = text.trim();
@@ -65,6 +73,8 @@ const HomePage: React.FC = () => {
     }
   };
 
+  const greeting = getTimeOfDayGreeting();
+
   return (
     <div className="flex flex-1 flex-col items-center justify-center p-6 text-center">
       {/* Hero Header */}
@@ -74,7 +84,7 @@ const HomePage: React.FC = () => {
         transition={{ duration: 0.25 }}
         className="text-center text-2xl leading-normal font-medium lg:text-4xl mb-10 backdrop-blur-md"
       >
-        Good Evening, Abhishek
+        {firstName ? `${greeting}, ${firstName}` : greeting}
         <br />
         How can I{" "}
         <span className="bg-gradient-to-r from-purple-400 to-indigo-300 bg-clip-text text-transparent">

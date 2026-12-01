@@ -70,6 +70,8 @@ export interface ChatRequestBody {
   chatId?: string;
   agentId?: string;
   connectionIds?: string[];
+  timezone?: string;
+  userTime?: string;
 }
 
 export interface ChatResponse {

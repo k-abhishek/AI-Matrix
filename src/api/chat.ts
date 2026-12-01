@@ -1,5 +1,6 @@
 import apiClient from './client';
 import { openSseStream, type StreamChatCallbacks } from './run';
+import { getClientTimeContext } from '../utils/helpers';
 import type {
   ApiResponse,
   ChatRequestBody,
@@ -45,7 +46,26 @@ export const chatApi = {
     callbacks: StreamChatCallbacks,
     signal?: AbortSignal
   ): Promise<void> => {
-    await openSseStream('/chat/stream', { method: 'POST', body: data }, callbacks, signal);
+    const clientTime = getClientTimeContext();
+    const timezone = data.timezone?.trim() || clientTime.timezone;
+    const userTime = data.userTime?.trim() || clientTime.userTime;
+
+    const body: ChatRequestBody = {
+      ...data,
+      ...(timezone ? { timezone } : {}),
+      ...(userTime ? { userTime } : {}),
+    };
+
+    const headers: Record<string, string> = {};
+    if (timezone) headers['x-timezone'] = timezone;
+    if (userTime) headers['x-user-time'] = userTime;
+
+    await openSseStream(
+      '/chat/stream',
+      { method: 'POST', body, headers },
+      callbacks,
+      signal
+    );
   },
 
   /**

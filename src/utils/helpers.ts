@@ -99,3 +99,37 @@ export function getStatusBadgeVariant(
 export function classNames(...classes: string[]): string {
   return classes.filter(Boolean).join(" ");
 }
+
+/**
+ * Resolve the client's IANA timezone and local ISO-8601 timestamp with UTC offset.
+ */
+export function getClientTimeContext(now: Date = new Date()): {
+  timezone?: string;
+  userTime: string;
+} {
+  let timezone: string | undefined;
+  try {
+    const resolved = Intl.DateTimeFormat().resolvedOptions().timeZone;
+    if (typeof resolved === "string" && resolved.trim().length > 0) {
+      timezone = resolved.trim();
+    }
+  } catch {
+    timezone = undefined;
+  }
+
+  if (isNaN(now.getTime())) {
+    return { timezone, userTime: new Date().toISOString() };
+  }
+
+  const pad = (n: number) => String(Math.floor(Math.abs(n))).padStart(2, "0");
+  const offsetMinutes = -now.getTimezoneOffset();
+  const sign = offsetMinutes >= 0 ? "+" : "-";
+  const offsetHours = pad(offsetMinutes / 60);
+  const offsetMins = pad(offsetMinutes % 60);
+  const userTime =
+    `${now.getFullYear()}-${pad(now.getMonth() + 1)}-${pad(now.getDate())}` +
+    `T${pad(now.getHours())}:${pad(now.getMinutes())}:${pad(now.getSeconds())}` +
+    `${sign}${offsetHours}:${offsetMins}`;
+
+  return { timezone, userTime };
+}

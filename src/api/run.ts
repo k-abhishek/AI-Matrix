@@ -96,12 +96,13 @@ export function dispatchSseEvent(event: EventSourceMessage, callbacks: StreamCha
  */
 export async function openSseStream(
   path: string,
-  options: { method: 'GET' | 'POST'; body?: unknown },
+  options: { method: 'GET' | 'POST'; body?: unknown; headers?: Record<string, string> },
   callbacks: StreamChatCallbacks,
   signal?: AbortSignal
 ): Promise<void> {
   const url = apiClient.getUrl(path);
-  const headers = await apiClient.getAuthHeaders();
+  const authHeaders = await apiClient.getAuthHeaders();
+  const headers = options.headers ? { ...authHeaders, ...options.headers } : authHeaders;
 
   await fetchEventSource(url, {
     method: options.method,

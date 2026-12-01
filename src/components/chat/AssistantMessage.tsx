@@ -2,22 +2,24 @@ import React from "react";
 import { Link } from "react-router-dom";
 import {
   AlertTriangle,
-  CheckCircle2,
   ExternalLink,
-  ShieldAlert,
   Wrench,
-  XCircle,
 } from "lucide-react";
 import { ThinkingOrb, type OrbState } from "thinking-orbs";
-import { ChatMessage } from "../../types";
+import { type ApprovalAction, ChatMessage } from "../../types";
 import { cn } from "../../utils";
 import { MarkdownRenderer } from "./MarkdownRenderer";
 import VerticalStepper from "../ui/vertical-stepper";
+import ApprovalCard from "../approvals/ApprovalCard";
 
 export interface AssistantMessageProps {
   message: ChatMessage;
   className?: string;
-  onResolveApproval?: (approvalId: string, approved: boolean) => void;
+  onResolveApproval?: (
+    approvalId: string,
+    actionOrApproved: ApprovalAction | boolean,
+    editedParameters?: Record<string, unknown>,
+  ) => void;
   isResolvingApproval?: boolean;
 }
 
@@ -139,47 +141,22 @@ export const AssistantMessage: React.FC<AssistantMessageProps> = ({
           ) : null}
 
           {approval && (
-            <div className="rounded-xl border border-amber-500/40 bg-amber-500/10 p-3.5 space-y-2.5">
-              <div className="flex items-center gap-2 text-xs font-semibold text-amber-600 dark:text-amber-400">
-                <ShieldAlert className="h-4 w-4 shrink-0" />
-                <span>Approval Required: {approval.toolName}</span>
-              </div>
-              {approval.parameters &&
-                Object.keys(approval.parameters).length > 0 && (
-                  <pre className="text-[11px] bg-background/70 border border-border/50 rounded-lg p-2 overflow-x-auto max-h-36">
-                    {JSON.stringify(approval.parameters, null, 2)}
-                  </pre>
-                )}
-              {(!approval.status || approval.status === "PENDING") &&
-              onResolveApproval ? (
-                <div className="flex items-center gap-2">
-                  <button
-                    type="button"
-                    disabled={isResolvingApproval}
-                    onClick={() => onResolveApproval(approval.approvalId, true)}
-                    className="inline-flex items-center gap-1.5 rounded-lg bg-primary px-3 py-1.5 text-xs font-medium text-primary-foreground hover:bg-primary/90 disabled:opacity-50"
-                  >
-                    <CheckCircle2 className="h-3.5 w-3.5" />
-                    Approve & Continue
-                  </button>
-                  <button
-                    type="button"
-                    disabled={isResolvingApproval}
-                    onClick={() =>
-                      onResolveApproval(approval.approvalId, false)
-                    }
-                    className="inline-flex items-center gap-1.5 rounded-lg border border-border bg-background px-3 py-1.5 text-xs font-medium hover:bg-muted disabled:opacity-50"
-                  >
-                    <XCircle className="h-3.5 w-3.5" />
-                    Reject
-                  </button>
-                </div>
-              ) : (
-                <div className="text-xs text-muted-foreground">
-                  Status: <span className="font-medium">{approval.status}</span>
-                </div>
-              )}
-            </div>
+            <ApprovalCard
+              approvalId={approval.approvalId}
+              toolName={approval.toolName}
+              connectorName={approval.connectorName}
+              targetSummary={approval.targetSummary}
+              parameters={approval.parameters}
+              expiresAt={approval.expiresAt}
+              status={approval.status}
+              isResolving={isResolvingApproval}
+              onResolve={
+                onResolveApproval
+                  ? (id, action, editedParams) =>
+                      onResolveApproval(id, action, editedParams)
+                  : undefined
+              }
+            />
           )}
 
           {connectionIssue && (

@@ -130,6 +130,12 @@ export const connectionApi = {
     return res.data!;
   },
 
+  /** Refresh OAuth / session credentials for an existing connection. */
+  refresh: async (id: string): Promise<ConnectorConnection> => {
+    const res = await apiClient.post<ApiResponse<ConnectorConnection>>(`/connections/${id}/refresh`);
+    return res.data!;
+  },
+
   /** Trigger tool, resource, and prompt discovery against remote server. */
   discover: async (id: string): Promise<DiscoverResult> => {
     const res = await apiClient.post<ApiResponse<DiscoverResult>>(`/connections/${id}/discover`);

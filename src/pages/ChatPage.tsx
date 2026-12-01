@@ -6,6 +6,7 @@ import { AssistantMessage, UserMessage } from "../components/chat";
 import Skeleton from "../components/ui/Skeleton";
 import { useChatStore } from "../store";
 import { chatApi, runApi, type StreamChatCallbacks } from "../api";
+import type { ApprovalAction } from "../types";
 
 const ChatMessageSkeleton: React.FC = () => (
   <div
@@ -180,13 +181,25 @@ const ChatPage: React.FC = () => {
     [buildStreamCallbacks, addStatusStep, completeStatusSteps],
   );
 
-  const handleResolveApproval = async (approvalId: string, approved: boolean) => {
+  const handleResolveApproval = async (
+    approvalId: string,
+    actionOrApproved: ApprovalAction | boolean,
+    editedParameters?: Record<string, unknown>,
+  ) => {
     if (isResolvingApproval) return;
     if (abortControllerRef.current) {
       abortControllerRef.current.abort();
     }
     const abortController = new AbortController();
     abortControllerRef.current = abortController;
+
+    const action: ApprovalAction =
+      typeof actionOrApproved === "boolean"
+        ? actionOrApproved
+          ? "APPROVE"
+          : "REJECT"
+        : actionOrApproved;
+    const approved = action !== "REJECT";
 
     setIsResolvingApproval(true);
     setIsLoading(true);
@@ -201,13 +214,14 @@ const ChatPage: React.FC = () => {
         ...(messages[messages.length - 1]?.approval as any),
         approvalId,
         status: approved ? "APPROVED" : "REJECTED",
+        ...(editedParameters ? { parameters: editedParameters } : {}),
       },
     });
 
     try {
       await runApi.resolveApprovalStream(
         approvalId,
-        approved,
+        { action, approved, editedParameters },
         buildStreamCallbacks(abortController.signal),
         abortController.signal,
       );

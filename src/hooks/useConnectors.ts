@@ -141,6 +141,19 @@ export function useTestConnection() {
   });
 }
 
+// ── Mutation: useRefreshConnection ─────────────────────────────────────────
+
+export function useRefreshConnection() {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: (id: string) => connectionApi.refresh(id),
+    onSuccess: (_, id) => {
+      queryClient.invalidateQueries({ queryKey: connectorKeys.connection(id) });
+      queryClient.invalidateQueries({ queryKey: connectorKeys.allConnections });
+    },
+  });
+}
+
 // ── Mutation: useDiscoverTools ─────────────────────────────────────────────
 
 export function useDiscoverTools() {

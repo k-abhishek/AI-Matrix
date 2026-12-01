@@ -1,5 +1,5 @@
 import React, { useState, useRef, useEffect } from "react";
-import { RotateCcw, Wrench, Trash2, AlertCircle, Loader2 } from "lucide-react";
+import { RotateCcw, Wrench, Trash2, AlertCircle, Loader2, Building2 } from "lucide-react";
 import SpotlightCard from "./SpotlightCard";
 import ConnectorIcon from "./ConnectorIcon";
 import StatusBadge from "../ui/StatusBadge";
@@ -71,6 +71,21 @@ export const ConnectionCard: React.FC<ConnectionCardProps> = ({
     }
   };
   const def = connection.connectorDefinition;
+  const cfg = (connection.config ?? {}) as Record<string, unknown>;
+  const slackTeamName =
+    typeof cfg.slackTeamName === "string" && cfg.slackTeamName.trim()
+      ? cfg.slackTeamName
+      : typeof cfg.teamName === "string" && cfg.teamName.trim()
+        ? cfg.teamName
+        : null;
+  const slackUserName =
+    typeof cfg.slackUserName === "string" && cfg.slackUserName.trim()
+      ? cfg.slackUserName
+      : null;
+  const needsReconnect =
+    connection.status === "EXPIRED" ||
+    connection.status === "REVOKED" ||
+    connection.status === "ERROR";
 
   return (
     <SpotlightCard className="flex flex-col justify-between h-full bg-card/80 backdrop-blur-sm transition-all hover:translate-y-[-2px]">
@@ -98,14 +113,27 @@ export const ConnectionCard: React.FC<ConnectionCardProps> = ({
             variant={
               connection.status === "CONNECTED"
                 ? "success"
-                : connection.status === "ERROR"
+                : connection.status === "ERROR" || connection.status === "REVOKED"
                   ? "error"
-                  : connection.status === "INITIALIZING"
+                  : connection.status === "INITIALIZING" || connection.status === "EXPIRED"
                     ? "warning"
                     : "info"
             }
           />
         </div>
+
+        {/* Connected workspace metadata (e.g. Slack team name) */}
+        {slackTeamName && (
+          <div className="mt-3 flex items-center gap-2 rounded-lg bg-muted/40 border border-border/40 px-2.5 py-1.5 text-[11px] text-foreground">
+            <Building2 className="h-3.5 w-3.5 text-primary shrink-0" />
+            <span className="font-medium truncate">{slackTeamName}</span>
+            {slackUserName && (
+              <span className="text-muted-foreground truncate ml-auto">
+                @{slackUserName}
+              </span>
+            )}
+          </div>
+        )}
 
         {/* Base URL / Endpoint info if applicable */}
         {connection.baseUrl && (
@@ -114,12 +142,17 @@ export const ConnectionCard: React.FC<ConnectionCardProps> = ({
           </div>
         )}
 
-        {/* Error message banner if status === 'ERROR' */}
-        {connection.lastErrorMessage && connection.status === "ERROR" && (
+        {/* Error / Expired / Revoked banner */}
+        {needsReconnect && (
           <Alert variant="destructive" className="mt-3 p-2 text-xs">
             <AlertCircle className="h-4 w-4" />
             <AlertDescription className="line-clamp-2 leading-relaxed text-xs">
-              {connection.lastErrorMessage}
+              {connection.lastErrorMessage ||
+                (connection.status === "EXPIRED"
+                  ? "Session expired. Reconnect to restore access."
+                  : connection.status === "REVOKED"
+                    ? "Access was revoked. Reconnect to authorize again."
+                    : "Connection error. Reconnect to restore access.")}
             </AlertDescription>
           </Alert>
         )}
@@ -131,12 +164,20 @@ export const ConnectionCard: React.FC<ConnectionCardProps> = ({
           {/* Reconnect */}
           <Button
             size="sm"
-            variant="outline"
+            variant={needsReconnect ? "default" : "outline"}
             onClick={() => onReconnect(connection)}
-            className="h-8 px-2.5 text-xs gap-1 border-border/70 hover:bg-muted"
+            className={cn(
+              "h-8 px-2.5 text-xs gap-1",
+              !needsReconnect && "border-border/70 hover:bg-muted",
+            )}
             title="Reconnect / update credentials"
           >
-            <RotateCcw className="h-3.5 w-3.5 text-muted-foreground" />
+            <RotateCcw
+              className={cn(
+                "h-3.5 w-3.5",
+                needsReconnect ? "text-primary-foreground" : "text-muted-foreground",
+              )}
+            />
             <span>Reconnect</span>
           </Button>
 

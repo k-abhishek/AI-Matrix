@@ -77,6 +77,8 @@ export interface ConnectorDefinition {
   isSystem?: boolean;
   /** Whether this connector is fully launched. Fallback: true. */
   isAvailable?: boolean;
+  /** Whether data from this connector is accessed transiently and never persisted. */
+  transientDataOnly?: boolean;
   defaultConfig?: Record<string, unknown> | null;
   createdAt?: string;
   updatedAt?: string;
@@ -86,6 +88,8 @@ export interface ConnectorDefinition {
 export type ConnectorCatalogItem = ConnectorDefinition;
 
 // ── Connection (GET /api/connections item) ────────────────────────────────
+
+export type ToolRiskTier = 'READ' | 'WRITE_LOW' | 'WRITE_HIGH' | 'ADMIN';
 
 export interface ConnectorTool {
   id: string;
@@ -98,6 +102,7 @@ export interface ConnectorTool {
   schemaHash?: string | null;
   isEnabled: boolean;
   requiresApproval: boolean;
+  riskTier?: ToolRiskTier;
   rateLimitPerMin?: number | null;
   createdAt: string;
   updatedAt: string;

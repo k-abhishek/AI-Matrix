@@ -4,6 +4,8 @@ import type {
   ApiResponse,
   AgentRunDTO,
   AgentExecutionEventDTO,
+  AgentApprovalDTO,
+  ApprovalAction,
   ApprovalRequiredPayload,
   ConnectionIssuePayload,
   SkillLoadPayload,
@@ -140,6 +142,43 @@ export async function openSseStream(
   });
 }
 
+export interface ResolveApprovalStreamOptions {
+  approved?: boolean;
+  action?: ApprovalAction;
+  editedParameters?: Record<string, any>;
+}
+
+export interface ResolveApprovalBody {
+  action: ApprovalAction;
+  editedParameters?: Record<string, any>;
+}
+
+export const approvalApi = {
+  /** List pending workspace approvals (GET /api/approvals). */
+  listPending: async (): Promise<AgentApprovalDTO[]> => {
+    const res = await apiClient.get<ApiResponse<AgentApprovalDTO[]> | AgentApprovalDTO[]>(
+      '/approvals',
+    );
+    if (Array.isArray(res)) return res;
+    return res.data || [];
+  },
+
+  /** Resolve a pending approval via REST (POST /api/approvals/:approvalId/resolve). */
+  resolve: async (
+    approvalId: string,
+    body: ResolveApprovalBody,
+  ): Promise<AgentApprovalDTO> => {
+    const res = await apiClient.post<ApiResponse<AgentApprovalDTO> | AgentApprovalDTO>(
+      `/approvals/${approvalId}/resolve`,
+      body,
+    );
+    if (res && typeof res === 'object' && 'data' in res && res.data) {
+      return res.data;
+    }
+    return res as AgentApprovalDTO;
+  },
+};
+
 export const runApi = {
   listAgentRuns: async (agentId: string, chatId?: string): Promise<AgentRunDTO[]> => {
     const res = await apiClient.get<ApiResponse<AgentRunDTO[]>>(`/agents/${agentId}/runs`, {
@@ -179,13 +218,32 @@ export const runApi = {
    */
   resolveApprovalStream: async (
     approvalId: string,
-    approved: boolean,
+    decision: boolean | ResolveApprovalStreamOptions,
     callbacks: StreamChatCallbacks,
     signal?: AbortSignal
   ): Promise<void> => {
+    const body =
+      typeof decision === 'boolean'
+        ? {
+            approved: decision,
+            action: (decision ? 'APPROVE' : 'REJECT') as ApprovalAction,
+          }
+        : (() => {
+            const action: ApprovalAction =
+              decision.action ?? (decision.approved === false ? 'REJECT' : 'APPROVE');
+            const approved = decision.approved ?? action !== 'REJECT';
+            return {
+              approved,
+              action,
+              ...(decision.editedParameters !== undefined
+                ? { editedParameters: decision.editedParameters }
+                : {}),
+            };
+          })();
+
     await openSseStream(
       `/agents/approvals/${approvalId}/resolve`,
-      { method: 'POST', body: { approved } },
+      { method: 'POST', body },
       callbacks,
       signal
     );

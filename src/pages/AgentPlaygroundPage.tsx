@@ -26,7 +26,7 @@ import {
 import { useAuthContext } from '../context/AuthContext';
 import { canManageAgent, getAgentModelLabel } from '../utils/agentHelpers';
 import { runApi, type StreamChatCallbacks } from '../api';
-import type { ChatMessage } from '../types';
+import type { ApprovalAction, ChatMessage } from '../types';
 
 export const AgentPlaygroundPage: React.FC = () => {
   const { agentId } = useParams<{ agentId: string }>();
@@ -189,11 +189,23 @@ export const AgentPlaygroundPage: React.FC = () => {
     }
   };
 
-  const handleResolveApproval = async (approvalId: string, approved: boolean) => {
+  const handleResolveApproval = async (
+    approvalId: string,
+    actionOrApproved: ApprovalAction | boolean,
+    editedParameters?: Record<string, unknown>,
+  ) => {
     if (isResolvingApproval) return;
     abortControllerRef.current?.abort();
     const controller = new AbortController();
     abortControllerRef.current = controller;
+
+    const action: ApprovalAction =
+      typeof actionOrApproved === 'boolean'
+        ? actionOrApproved
+          ? 'APPROVE'
+          : 'REJECT'
+        : actionOrApproved;
+    const approved = action !== 'REJECT';
 
     setIsResolvingApproval(true);
     setIsStreaming(true);
@@ -202,14 +214,19 @@ export const AgentPlaygroundPage: React.FC = () => {
     updateLastAssistant((m) => ({
       ...m,
       approval: m.approval
-        ? { ...m.approval, approvalId, status: approved ? 'APPROVED' : 'REJECTED' }
+        ? {
+            ...m.approval,
+            approvalId,
+            status: approved ? 'APPROVED' : 'REJECTED',
+            ...(editedParameters ? { parameters: editedParameters } : {}),
+          }
         : undefined,
     }));
 
     try {
       await runApi.resolveApprovalStream(
         approvalId,
-        approved,
+        { action, approved, editedParameters },
         buildCallbacks(controller.signal),
         controller.signal
       );

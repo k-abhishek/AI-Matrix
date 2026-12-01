@@ -9,6 +9,8 @@ import UserProfile from "./UserProfile";
 import Header from "./Header";
 import MobileNav from "./MobileNav";
 import BackgroundOverlay from "../components/BackgroundOverlay";
+import ApprovalInbox from "../components/approvals/ApprovalInbox";
+import { usePendingApprovals } from "../hooks/useApprovals";
 
 export interface MainLayoutProps {
   children?: React.ReactNode;
@@ -18,6 +20,9 @@ export const MainLayout: React.FC<MainLayoutProps> = ({ children }) => {
   const location = useLocation();
   const [isCollapsed, setIsCollapsed] = useState<boolean>(true);
   const [isMobileOpen, setIsMobileOpen] = useState<boolean>(false);
+  const [isApprovalsOpen, setIsApprovalsOpen] = useState<boolean>(false);
+  const { data: pendingApprovals = [] } = usePendingApprovals();
+  const pendingCount = pendingApprovals.filter((a) => a.status === "PENDING").length;
 
   return (
     <div className="flex h-screen w-full overflow-hidden bg-sidebar font-sans antialiased">
@@ -103,6 +108,8 @@ export const MainLayout: React.FC<MainLayoutProps> = ({ children }) => {
           onOpenMobileMenu={() => setIsMobileOpen(true)}
           isCollapsed={isCollapsed}
           onToggleSidebar={() => setIsCollapsed((prev) => !prev)}
+          onOpenApprovals={() => setIsApprovalsOpen(true)}
+          pendingApprovalsCount={pendingCount}
         />
 
         {/* Main Content Canvas: pure wrapper/outlet with full-height support */}
@@ -125,6 +132,11 @@ export const MainLayout: React.FC<MainLayoutProps> = ({ children }) => {
           </LayoutGroup>
         </main>
       </div>
+
+      <ApprovalInbox
+        open={isApprovalsOpen}
+        onOpenChange={setIsApprovalsOpen}
+      />
     </div>
   );
 };

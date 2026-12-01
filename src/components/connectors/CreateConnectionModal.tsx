@@ -160,6 +160,7 @@ export const CreateConnectionModal: React.FC<CreateConnectionModalProps> = ({
   /** Whether to show the base URL input. */
   const showBaseUrl = useMemo(() => {
     if (!connector) return true; // custom flow always needs URL
+    if (connector.key === "slack") return false;
     return connector.requiresBaseUrl === true;
   }, [connector]);
 
@@ -177,6 +178,10 @@ export const CreateConnectionModal: React.FC<CreateConnectionModalProps> = ({
     if (fromCatalog && fromCatalog.length > 0) return fromCatalog;
     return DEFAULT_AUTH_FIELDS[authType] ?? [];
   }, [authType, connector]);
+
+  const isSlackConnector = connector?.key === "slack";
+  const showTransientNotice =
+    isSlackConnector || Boolean(connector?.transientDataOnly);
 
   const isMcp =
     connector?.type === "MCP" || (!connector && customType === "MCP");
@@ -453,8 +458,8 @@ export const CreateConnectionModal: React.FC<CreateConnectionModalProps> = ({
               </div>
             )}
 
-            {/* MCP transport selector */}
-            {isMcp && (
+            {/* MCP transport selector (hidden for managed Slack MCP) */}
+            {isMcp && !isSlackConnector && (
               <div>
                 <label
                   htmlFor="conn-transport"
@@ -512,9 +517,30 @@ export const CreateConnectionModal: React.FC<CreateConnectionModalProps> = ({
                 <div>
                   <p className="font-semibold">OAuth 2.0 Authorization</p>
                   <p className="mt-0.5 text-[11px] opacity-80 leading-relaxed">
-                    Clicking "Authorize with OAuth" will redirect you to the
-                    provider's consent page. You will be returned here
-                    automatically after granting access.
+                    Clicking "
+                    {isSlackConnector
+                      ? "Connect with Slack"
+                      : `Connect with ${connector?.name ?? "OAuth"}`}
+                    " will redirect you to the provider's consent page. You
+                    will be returned here automatically after granting access.
+                  </p>
+                </div>
+              </div>
+            )}
+
+            {/* Transient data privacy notice for Slack MCP / transient connectors */}
+            {showTransientNotice && (
+              <div
+                data-testid="transient-privacy-notice"
+                className="flex items-start gap-2.5 rounded-lg bg-emerald-500/10 border border-emerald-500/20 p-3 text-xs text-emerald-700 dark:text-emerald-300"
+              >
+                <ShieldCheck className="h-4 w-4 shrink-0 mt-0.5" />
+                <div>
+                  <p className="font-semibold">Transient Data Handling</p>
+                  <p className="mt-0.5 text-[11px] opacity-85 leading-relaxed">
+                    {isSlackConnector
+                      ? "Slack messages are accessed transiently via Slack MCP and never stored in application databases."
+                      : "Data from this connector is accessed transiently and never stored in application databases."}
                   </p>
                 </div>
               </div>
@@ -578,7 +604,9 @@ export const CreateConnectionModal: React.FC<CreateConnectionModalProps> = ({
             >
               {isPending && <Loader2 className="h-3.5 w-3.5 animate-spin" />}
               {isOAuthFlow
-                ? `Connect with ${connector?.name ?? "OAuth"}`
+                ? isSlackConnector
+                  ? "Connect with Slack"
+                  : `Connect with ${connector?.name ?? "OAuth"}`
                 : "Save Connection"}
             </Button>
           </DialogFooter>

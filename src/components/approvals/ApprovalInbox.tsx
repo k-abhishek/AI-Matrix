@@ -1,0 +1,164 @@
+import React, { useEffect } from 'react';
+import { CheckCircle2, Loader2, RefreshCw, ShieldAlert, X } from 'lucide-react';
+import { Button } from '../ui/button';
+import { toast } from '../ui/sonner';
+import { usePendingApprovals, useResolveApproval } from '../../hooks/useApprovals';
+import type { ApprovalAction } from '../../types';
+import ApprovalCard from './ApprovalCard';
+
+export interface ApprovalInboxProps {
+  open: boolean;
+  onOpenChange: (open: boolean) => void;
+}
+
+export const ApprovalInbox: React.FC<ApprovalInboxProps> = ({
+  open,
+  onOpenChange,
+}) => {
+  const {
+    data: approvals = [],
+    isLoading,
+    error,
+    refetch,
+  } = usePendingApprovals({ enabled: open });
+
+  const resolveMutation = useResolveApproval();
+
+  useEffect(() => {
+    if (!open) return;
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') onOpenChange(false);
+    };
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  }, [open, onOpenChange]);
+
+  if (!open) return null;
+
+  const pendingApprovals = approvals.filter((a) => a.status === 'PENDING');
+
+  const handleResolve = async (
+    approvalId: string,
+    action: ApprovalAction,
+    editedParameters?: Record<string, unknown>,
+  ) => {
+    try {
+      await resolveMutation.mutateAsync({
+        approvalId,
+        body: { action, editedParameters },
+      });
+      toast.success(
+        action === 'REJECT' ? 'Approval rejected' : 'Approval granted',
+      );
+    } catch (err) {
+      toast.error('Failed to resolve approval', {
+        description: err instanceof Error ? err.message : 'Please try again.',
+      });
+    }
+  };
+
+  return (
+    <div
+      className="fixed inset-0 z-50 flex justify-end bg-background/60 backdrop-blur-xs"
+      onClick={() => onOpenChange(false)}
+      role="dialog"
+      aria-modal="true"
+      aria-label="Pending Approvals Inbox"
+    >
+      <div
+        className="relative flex h-full w-full max-w-md flex-col border-l border-border bg-card shadow-2xl"
+        onClick={(e) => e.stopPropagation()}
+      >
+        {/* Header */}
+        <div className="flex items-center justify-between border-b border-border/60 px-5 py-4">
+          <div className="flex items-center gap-2.5">
+            <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-amber-500/10 text-amber-500 border border-amber-500/20">
+              <ShieldAlert className="h-4 w-4" />
+            </div>
+            <div>
+              <h2 className="text-sm font-semibold text-foreground">
+                Pending Approvals
+              </h2>
+              <p className="text-[11px] text-muted-foreground">
+                {pendingApprovals.length} awaiting your decision
+              </p>
+            </div>
+          </div>
+
+          <div className="flex items-center gap-1">
+            <Button
+              type="button"
+              variant="ghost"
+              size="icon"
+              onClick={() => refetch()}
+              aria-label="Refresh approvals"
+              className="h-8 w-8"
+            >
+              <RefreshCw className="h-3.5 w-3.5" />
+            </Button>
+            <Button
+              type="button"
+              variant="ghost"
+              size="icon"
+              onClick={() => onOpenChange(false)}
+              aria-label="Close approvals inbox"
+              className="h-8 w-8"
+            >
+              <X className="h-4 w-4" />
+            </Button>
+          </div>
+        </div>
+
+        {/* Body */}
+        <div className="flex-1 overflow-y-auto p-4 space-y-3 scrollbar-thin">
+          {isLoading ? (
+            <div className="flex flex-col items-center justify-center py-16 text-muted-foreground gap-2">
+              <Loader2 className="h-5 w-5 animate-spin text-primary" />
+              <span className="text-xs">Loading pending approvals…</span>
+            </div>
+          ) : error ? (
+            <div className="rounded-xl border border-destructive/30 bg-destructive/10 p-4 text-center space-y-2">
+              <p className="text-xs text-destructive font-medium">
+                Failed to load approvals
+              </p>
+              <Button
+                type="button"
+                variant="outline"
+                size="sm"
+                onClick={() => refetch()}
+                className="text-xs"
+              >
+                Retry
+              </Button>
+            </div>
+          ) : pendingApprovals.length === 0 ? (
+            <div className="flex flex-col items-center justify-center py-20 text-center space-y-2">
+              <CheckCircle2 className="h-8 w-8 text-emerald-500/70" />
+              <p className="text-sm font-medium text-foreground">All caught up</p>
+              <p className="text-xs text-muted-foreground max-w-xs">
+                There are no pending tool approvals in your workspace right now.
+              </p>
+            </div>
+          ) : (
+            pendingApprovals.map((item) => (
+              <ApprovalCard
+                key={item.id}
+                approvalId={item.id}
+                toolName={item.toolName}
+                connectorName={item.connectorName}
+                targetSummary={item.targetSummary}
+                parameters={item.parameters}
+                expiresAt={item.expiresAt}
+                status={item.status}
+                isResolving={resolveMutation.isPending}
+                onResolve={handleResolve}
+              />
+            ))
+          )}
+        </div>
+      </div>
+    </div>
+  );
+};
+
+export default ApprovalInbox;

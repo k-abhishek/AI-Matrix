@@ -1,5 +1,5 @@
 import React from "react";
-import { Menu, Bell, Sun, Moon, PanelLeft } from "lucide-react";
+import { Menu, Bell, Sun, Moon, PanelLeft, ShieldAlert } from "lucide-react";
 import { cn } from "../utils/cn";
 import { useThemeContext } from "../context/ThemeContext";
 
@@ -7,6 +7,8 @@ interface HeaderProps {
   onOpenMobileMenu: () => void;
   isCollapsed?: boolean;
   onToggleSidebar?: () => void;
+  onOpenApprovals?: () => void;
+  pendingApprovalsCount?: number;
   className?: string;
 }
 
@@ -14,6 +16,8 @@ export const Header: React.FC<HeaderProps> = ({
   onOpenMobileMenu,
   isCollapsed = false,
   onToggleSidebar,
+  onOpenApprovals,
+  pendingApprovalsCount = 0,
   className,
 }) => {
   const { isDark, toggleTheme } = useThemeContext();
@@ -80,6 +84,27 @@ export const Header: React.FC<HeaderProps> = ({
 
       {/* Right: Quick Utility Actions */}
       <div className="flex items-center gap-1.5 sm:gap-2">
+        {/* Pending Approvals Inbox */}
+        {onOpenApprovals && (
+          <button
+            type="button"
+            onClick={onOpenApprovals}
+            aria-label="Pending Approvals"
+            title="Pending Approvals"
+            className="relative flex h-9 w-9 items-center justify-center rounded-md text-muted-foreground transition-colors hover:bg-accent hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring outline-none"
+          >
+            <ShieldAlert className="h-4 w-4" />
+            {pendingApprovalsCount > 0 && (
+              <span
+                data-testid="pending-approvals-badge"
+                className="absolute -top-0.5 -right-0.5 flex h-4 min-w-[16px] items-center justify-center rounded-full bg-amber-500 px-1 text-[10px] font-bold text-white"
+              >
+                {pendingApprovalsCount > 99 ? "99+" : pendingApprovalsCount}
+              </span>
+            )}
+          </button>
+        )}
+
         {/* Notification Bell */}
         <button
           type="button"

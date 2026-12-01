@@ -24,8 +24,45 @@ import {
   Copy,
   Check,
 } from 'lucide-react';
-import type { ConnectorConnection, ConnectorTool } from '../../types';
+import type { ConnectorConnection, ConnectorTool, ToolRiskTier } from '../../types';
 import { cn } from '../../utils/cn';
+
+function getRiskTierBadge(
+  riskTier?: ToolRiskTier,
+  requiresApproval?: boolean
+): { label: string; className: string } | null {
+  if (riskTier === 'READ') {
+    return {
+      label: 'Read-Only',
+      className: 'bg-emerald-500/10 border-emerald-500/25 text-emerald-600 dark:text-emerald-400',
+    };
+  }
+  if (riskTier === 'WRITE_HIGH') {
+    return {
+      label: 'Write · Approval Required',
+      className: 'bg-amber-500/10 border-amber-500/25 text-amber-600 dark:text-amber-400',
+    };
+  }
+  if (riskTier === 'WRITE_LOW') {
+    return {
+      label: requiresApproval ? 'Write · Approval Required' : 'Write',
+      className: 'bg-sky-500/10 border-sky-500/25 text-sky-600 dark:text-sky-400',
+    };
+  }
+  if (riskTier === 'ADMIN') {
+    return {
+      label: 'Restricted',
+      className: 'bg-red-500/10 border-red-500/25 text-red-600 dark:text-red-400',
+    };
+  }
+  if (requiresApproval) {
+    return {
+      label: 'Approval Required',
+      className: 'bg-amber-500/10 border-amber-500/25 text-amber-600 dark:text-amber-400',
+    };
+  }
+  return null;
+}
 
 interface ToolExplorerModalProps {
   open: boolean;
@@ -199,11 +236,20 @@ export const ToolExplorerModal: React.FC<ToolExplorerModalProps> = ({
                     >
                       <div className="flex items-center justify-between gap-1">
                         <span className="truncate font-mono">{tool.displayName || tool.name}</span>
-                        {tool.requiresApproval && (
-                          <span className="shrink-0 rounded bg-amber-500/10 border border-amber-500/20 px-1 py-0.2 text-[9px] text-amber-500 font-mono">
-                            approval
-                          </span>
-                        )}
+                        {(() => {
+                          const badge = getRiskTierBadge(tool.riskTier, tool.requiresApproval);
+                          if (!badge) return null;
+                          return (
+                            <span
+                              className={cn(
+                                'shrink-0 rounded border px-1.5 py-0.2 text-[9px] font-medium',
+                                badge.className
+                              )}
+                            >
+                              {badge.label}
+                            </span>
+                          );
+                        })()}
                       </div>
                       <p className="text-[11px] text-muted-foreground font-normal line-clamp-1 mt-0.5">
                         {tool.description}
@@ -225,9 +271,28 @@ export const ToolExplorerModal: React.FC<ToolExplorerModalProps> = ({
                     <h3 className="text-base font-bold text-foreground font-mono">
                       {selectedTool.name}
                     </h3>
-                    <span className="rounded-md bg-muted px-2 py-0.5 text-xs text-muted-foreground font-mono">
-                      {selectedTool.displayName}
-                    </span>
+                    <div className="flex items-center gap-2 shrink-0">
+                      {(() => {
+                        const badge = getRiskTierBadge(
+                          selectedTool.riskTier,
+                          selectedTool.requiresApproval
+                        );
+                        if (!badge) return null;
+                        return (
+                          <span
+                            className={cn(
+                              'rounded-md border px-2 py-0.5 text-[11px] font-medium',
+                              badge.className
+                            )}
+                          >
+                            {badge.label}
+                          </span>
+                        );
+                      })()}
+                      <span className="rounded-md bg-muted px-2 py-0.5 text-xs text-muted-foreground font-mono">
+                        {selectedTool.displayName}
+                      </span>
+                    </div>
                   </div>
                   <p className="mt-1.5 text-xs text-muted-foreground leading-relaxed">
                     {selectedTool.description}

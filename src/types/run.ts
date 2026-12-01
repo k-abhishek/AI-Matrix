@@ -19,6 +19,8 @@ export type AgentExecutionEventType =
 
 export type AgentApprovalStatus = 'PENDING' | 'APPROVED' | 'REJECTED' | 'EXPIRED';
 
+export type ApprovalAction = 'APPROVE' | 'EDIT_APPROVE' | 'REJECT';
+
 export type AgentStatusPhase =
   | 'thinking'
   | 'searching_kb'
@@ -61,9 +63,13 @@ export interface AgentApprovalDTO {
   agentVersionId: string;
   userId: string;
   toolName: string;
+  connectorName?: string;
+  connectorKey?: string;
+  targetSummary?: string;
   connectionId: string | null;
   interruptId: string | null;
   parameters?: Record<string, unknown> | null;
+  editedParameters?: Record<string, unknown> | null;
   status: AgentApprovalStatus;
   resolvedByUserId: string | null;
   resolvedAt: string | null;
@@ -76,6 +82,9 @@ export interface ApprovalRequiredPayload {
   approvalId: string;
   runId: string;
   toolName: string;
+  connectorName?: string;
+  connectorKey?: string;
+  targetSummary?: string;
   parameters: Record<string, unknown>;
   expiresAt: string;
   status?: AgentApprovalStatus;

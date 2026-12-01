@@ -33,7 +33,7 @@ export const VerticalStepper: React.FC<VerticalStepperProps> = ({
 }) => {
   const hasActiveStep = steps.some((s) => s.status === "in_progress");
   //const hasErrorStep = steps.some((s) => s.status === "error");
-  const [isOpen, setIsOpen] = useState(true);
+  const [isOpen, setIsOpen] = useState(false);
 
   if (!steps || steps.length === 0) return null;
 

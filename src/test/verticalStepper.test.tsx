@@ -70,7 +70,9 @@ describe('VerticalStepper & AssistantMessage statusSteps', () => {
     ).toBe(true);
   });
 
-  it('maps active step to ThinkingOrb state and pauses when all steps complete', () => {
+  it('maps active step to ThinkingOrb state and replaces it with high-contrast MatrixLogo when all steps complete', () => {
+    document.documentElement.classList.remove('dark');
+
     const { container, rerender } = render(
       <MemoryRouter>
         <AssistantMessage
@@ -89,6 +91,7 @@ describe('VerticalStepper & AssistantMessage statusSteps', () => {
     const orb = container.querySelector('[data-orb-state]');
     expect(orb).toHaveAttribute('data-orb-state', 'searching');
     expect(orb).toHaveAttribute('data-orb-paused', 'false');
+    expect(container.querySelector('[data-matrix-logo]')).toBeNull();
 
     rerender(
       <MemoryRouter>
@@ -105,7 +108,28 @@ describe('VerticalStepper & AssistantMessage statusSteps', () => {
       </MemoryRouter>
     );
 
-    const pausedOrb = container.querySelector('[data-orb-state]');
-    expect(pausedOrb).toHaveAttribute('data-orb-paused', 'true');
+    expect(container.querySelector('[data-orb-state]')).toBeNull();
+    const lightThemeLogo = container.querySelector('[data-matrix-logo]');
+    expect(lightThemeLogo).toHaveAttribute('data-matrix-logo', 'dark');
+
+    document.documentElement.classList.add('dark');
+    rerender(
+      <MemoryRouter>
+        <AssistantMessage
+          message={{
+            role: 'assistant',
+            content: 'Done!',
+            statusSteps: [
+              { id: '1', taskName: 'Thinking...', status: 'completed' },
+              { id: '2', taskName: 'Searching knowledge base...', status: 'completed' },
+            ],
+          }}
+        />
+      </MemoryRouter>
+    );
+
+    const darkThemeLogo = container.querySelector('[data-matrix-logo]');
+    expect(darkThemeLogo).toHaveAttribute('data-matrix-logo', 'white');
+    document.documentElement.classList.remove('dark');
   });
 });

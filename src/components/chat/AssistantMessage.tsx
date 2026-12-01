@@ -1,16 +1,13 @@
 import React from "react";
 import { Link } from "react-router-dom";
-import {
-  AlertTriangle,
-  ExternalLink,
-  Wrench,
-} from "lucide-react";
+import { AlertTriangle, ExternalLink, Wrench } from "lucide-react";
 import { ThinkingOrb, type OrbState } from "thinking-orbs";
 import { type ApprovalAction, ChatMessage } from "../../types";
 import { cn } from "../../utils";
 import { MarkdownRenderer } from "./MarkdownRenderer";
 import VerticalStepper from "../ui/vertical-stepper";
 import ApprovalCard from "../approvals/ApprovalCard";
+import MatrixLogo from "../MatrixLogo";
 
 export interface AssistantMessageProps {
   message: ChatMessage;
@@ -101,14 +98,18 @@ export const AssistantMessage: React.FC<AssistantMessageProps> = ({
       )}
     >
       <div className="flex gap-2">
-        <ThinkingOrb
-          state={orb.state}
-          size={32}
-          paused={orb.paused}
-          className="shrink-0"
-          data-orb-state={orb.state}
-          data-orb-paused={String(orb.paused)}
-        />
+        {orb.paused ? (
+          <MatrixLogo className="rounded-md" />
+        ) : (
+          <ThinkingOrb
+            state={orb.state}
+            size={32}
+            paused={orb.paused}
+            className="shrink-0"
+            data-orb-state={orb.state}
+            data-orb-paused={String(orb.paused)}
+          />
+        )}
         <div className="space-y-3 min-w-0">
           {message.statusSteps && message.statusSteps.length > 0 && (
             <VerticalStepper steps={message.statusSteps} />

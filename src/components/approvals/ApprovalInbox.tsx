@@ -1,10 +1,13 @@
-import React, { useEffect } from 'react';
-import { CheckCircle2, Loader2, RefreshCw, ShieldAlert, X } from 'lucide-react';
-import { Button } from '../ui/button';
-import { toast } from '../ui/sonner';
-import { usePendingApprovals, useResolveApproval } from '../../hooks/useApprovals';
-import type { ApprovalAction } from '../../types';
-import ApprovalCard from './ApprovalCard';
+import React, { useEffect } from "react";
+import { Bell, CheckCircle2, Loader2, RefreshCw, X } from "lucide-react";
+import { Button } from "../ui/button";
+import { toast } from "../ui/sonner";
+import {
+  usePendingApprovals,
+  useResolveApproval,
+} from "../../hooks/useApprovals";
+import type { ApprovalAction } from "../../types";
+import ApprovalCard from "./ApprovalCard";
 
 export interface ApprovalInboxProps {
   open: boolean;
@@ -27,15 +30,15 @@ export const ApprovalInbox: React.FC<ApprovalInboxProps> = ({
   useEffect(() => {
     if (!open) return;
     const handleKeyDown = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') onOpenChange(false);
+      if (e.key === "Escape") onOpenChange(false);
     };
-    window.addEventListener('keydown', handleKeyDown);
-    return () => window.removeEventListener('keydown', handleKeyDown);
+    window.addEventListener("keydown", handleKeyDown);
+    return () => window.removeEventListener("keydown", handleKeyDown);
   }, [open, onOpenChange]);
 
   if (!open) return null;
 
-  const pendingApprovals = approvals.filter((a) => a.status === 'PENDING');
+  const pendingApprovals = approvals.filter((a) => a.status === "PENDING");
 
   const handleResolve = async (
     approvalId: string,
@@ -48,11 +51,11 @@ export const ApprovalInbox: React.FC<ApprovalInboxProps> = ({
         body: { action, editedParameters },
       });
       toast.success(
-        action === 'REJECT' ? 'Approval rejected' : 'Approval granted',
+        action === "REJECT" ? "Approval rejected" : "Approval granted",
       );
     } catch (err) {
-      toast.error('Failed to resolve approval', {
-        description: err instanceof Error ? err.message : 'Please try again.',
+      toast.error("Failed to resolve approval", {
+        description: err instanceof Error ? err.message : "Please try again.",
       });
     }
   };
@@ -72,8 +75,8 @@ export const ApprovalInbox: React.FC<ApprovalInboxProps> = ({
         {/* Header */}
         <div className="flex items-center justify-between border-b border-border/60 px-5 py-4">
           <div className="flex items-center gap-2.5">
-            <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-amber-500/10 text-amber-500 border border-amber-500/20">
-              <ShieldAlert className="h-4 w-4" />
+            <div className="flex h-8 w-8 items-center justify-center rounded-lg border border-border">
+              <Bell className="h-4 w-4" />
             </div>
             <div>
               <h2 className="text-sm font-semibold text-foreground">
@@ -134,7 +137,9 @@ export const ApprovalInbox: React.FC<ApprovalInboxProps> = ({
           ) : pendingApprovals.length === 0 ? (
             <div className="flex flex-col items-center justify-center py-20 text-center space-y-2">
               <CheckCircle2 className="h-8 w-8 text-emerald-500/70" />
-              <p className="text-sm font-medium text-foreground">All caught up</p>
+              <p className="text-sm font-medium text-foreground">
+                All caught up
+              </p>
               <p className="text-xs text-muted-foreground max-w-xs">
                 There are no pending tool approvals in your workspace right now.
               </p>

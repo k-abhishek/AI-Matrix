@@ -1,14 +1,14 @@
-import React, { useEffect, useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useState } from "react";
 import {
   CheckCircle2,
   Clock,
   Pencil,
   ShieldAlert,
   XCircle,
-} from 'lucide-react';
-import type { AgentApprovalStatus, ApprovalAction } from '../../types';
-import { cn } from '../../utils/cn';
-import { Textarea } from '../ui/textarea';
+} from "lucide-react";
+import type { AgentApprovalStatus, ApprovalAction } from "../../types";
+import { cn } from "../../utils/cn";
+import { Textarea } from "../ui/textarea";
 
 export interface ApprovalCardProps {
   approvalId: string;
@@ -27,12 +27,15 @@ export interface ApprovalCardProps {
   className?: string;
 }
 
-function formatCountdown(expiresAt?: string, nowMs: number = Date.now()): string | null {
+function formatCountdown(
+  expiresAt?: string,
+  nowMs: number = Date.now(),
+): string | null {
   if (!expiresAt) return null;
   const targetMs = new Date(expiresAt).getTime();
   if (Number.isNaN(targetMs)) return null;
   const diffSec = Math.floor((targetMs - nowMs) / 1000);
-  if (diffSec <= 0) return 'Expired';
+  if (diffSec <= 0) return "Expired";
   const mins = Math.floor(diffSec / 60);
   const secs = diffSec % 60;
   if (mins >= 60) {
@@ -51,22 +54,22 @@ function deriveTargetSummary(
   if (targetSummary && targetSummary.trim()) return targetSummary;
   if (!parameters) return null;
   const candidateKeys = [
-    'channel',
-    'channel_id',
-    'channelName',
-    'to',
-    'recipient',
-    'user',
-    'user_id',
-    'thread_ts',
-    'url',
-    'repository',
-    'repo',
-    'issue',
+    "channel",
+    "channel_id",
+    "channelName",
+    "to",
+    "recipient",
+    "user",
+    "user_id",
+    "thread_ts",
+    "url",
+    "repository",
+    "repo",
+    "issue",
   ];
   for (const key of candidateKeys) {
     const val = parameters[key];
-    if (typeof val === 'string' && val.trim()) {
+    if (typeof val === "string" && val.trim()) {
       return `${key}: ${val}`;
     }
   }
@@ -80,7 +83,7 @@ export const ApprovalCard: React.FC<ApprovalCardProps> = ({
   targetSummary,
   parameters,
   expiresAt,
-  status = 'PENDING',
+  status = "PENDING",
   isResolving = false,
   onResolve,
   className,
@@ -92,7 +95,7 @@ export const ApprovalCard: React.FC<ApprovalCardProps> = ({
   const [jsonError, setJsonError] = useState<string | null>(null);
   const [nowMs, setNowMs] = useState(() => Date.now());
 
-  const isPending = !status || status === 'PENDING';
+  const isPending = !status || status === "PENDING";
 
   useEffect(() => {
     setJsonDraft(JSON.stringify(parameters ?? {}, null, 2));
@@ -127,35 +130,43 @@ export const ApprovalCard: React.FC<ApprovalCardProps> = ({
 
     try {
       const parsed = JSON.parse(jsonDraft);
-      if (parsed === null || typeof parsed !== 'object' || Array.isArray(parsed)) {
-        setJsonError('Parameters must be a valid JSON object.');
+      if (
+        parsed === null ||
+        typeof parsed !== "object" ||
+        Array.isArray(parsed)
+      ) {
+        setJsonError("Parameters must be a valid JSON object.");
         return;
       }
       setJsonError(null);
-      onResolve?.(approvalId, 'EDIT_APPROVE', parsed as Record<string, unknown>);
+      onResolve?.(
+        approvalId,
+        "EDIT_APPROVE",
+        parsed as Record<string, unknown>,
+      );
       setIsEditing(false);
     } catch {
-      setJsonError('Invalid JSON format. Fix syntax before approving.');
+      setJsonError("Invalid JSON format. Fix syntax before approving.");
     }
   };
 
   return (
     <div
       className={cn(
-        'rounded-xl border border-amber-500/40 bg-amber-500/10 p-3.5 space-y-2.5',
+        "rounded-xl border border-border bg-amber-500/10 p-3.5 space-y-2.5",
         className,
       )}
     >
       {/* Header: Connector + Tool + Expiration */}
       <div className="flex items-start justify-between gap-2 flex-wrap">
-        <div className="flex items-center gap-2 text-xs font-semibold text-amber-600 dark:text-amber-400 min-w-0">
+        <div className="flex items-center gap-2 text-xs font-semibold min-w-0">
           <ShieldAlert className="h-4 w-4 shrink-0" />
           <span className="truncate">
-            Approval Required:{' '}
+            Approval Required:{" "}
             <span className="font-mono text-foreground">{toolName}</span>
           </span>
           {connectorName && (
-            <span className="rounded-md border border-amber-500/30 bg-background/60 px-1.5 py-0.5 text-[10px] font-medium text-foreground">
+            <span className="rounded-md border border-border bg-background/60 px-1.5 py-0.5 text-[10px] font-medium text-foreground">
               {connectorName}
             </span>
           )}
@@ -165,14 +176,14 @@ export const ApprovalCard: React.FC<ApprovalCardProps> = ({
           <span
             data-testid="approval-countdown"
             className={cn(
-              'inline-flex items-center gap-1 rounded-md px-1.5 py-0.5 text-[10px] font-mono',
-              countdown === 'Expired'
-                ? 'bg-destructive/15 text-destructive'
-                : 'bg-background/70 text-muted-foreground',
+              "inline-flex items-center gap-1 rounded-md px-1.5 py-0.5 text-[10px] font-mono",
+              countdown === "Expired"
+                ? "bg-destructive/15 text-destructive"
+                : "bg-background/70 text-muted-foreground",
             )}
           >
             <Clock className="h-3 w-3" />
-            {countdown === 'Expired' ? 'Expired' : `Expires in ${countdown}`}
+            {countdown === "Expired" ? "Expired" : `Expires in ${countdown}`}
           </span>
         )}
       </div>
@@ -207,7 +218,10 @@ export const ApprovalCard: React.FC<ApprovalCardProps> = ({
             className="font-mono text-[11px] bg-background/90"
           />
           {jsonError && (
-            <p role="alert" className="text-[11px] text-destructive font-medium">
+            <p
+              role="alert"
+              className="text-[11px] text-destructive font-medium"
+            >
               {jsonError}
             </p>
           )}
@@ -227,7 +241,7 @@ export const ApprovalCard: React.FC<ApprovalCardProps> = ({
           <button
             type="button"
             disabled={isResolving}
-            onClick={() => onResolve(approvalId, 'APPROVE')}
+            onClick={() => onResolve(approvalId, "APPROVE")}
             className="inline-flex items-center gap-1.5 rounded-lg bg-primary px-3 py-1.5 text-xs font-medium text-primary-foreground hover:bg-primary/90 disabled:opacity-50"
           >
             <CheckCircle2 className="h-3.5 w-3.5" />
@@ -238,10 +252,10 @@ export const ApprovalCard: React.FC<ApprovalCardProps> = ({
             type="button"
             disabled={isResolving}
             onClick={handleEditAndApprove}
-            className="inline-flex items-center gap-1.5 rounded-lg border border-amber-500/40 bg-background px-3 py-1.5 text-xs font-medium text-foreground hover:bg-muted disabled:opacity-50"
+            className="inline-flex items-center gap-1.5 rounded-lg border bg-background px-3 py-1.5 text-xs font-medium text-foreground hover:bg-muted disabled:opacity-50"
           >
             <Pencil className="h-3.5 w-3.5 text-amber-500" />
-            {isEditing ? 'Confirm Edit & Approve' : 'Edit & Approve'}
+            {isEditing ? "Confirm Edit & Approve" : "Edit & Approve"}
           </button>
 
           {isEditing && (
@@ -262,7 +276,7 @@ export const ApprovalCard: React.FC<ApprovalCardProps> = ({
           <button
             type="button"
             disabled={isResolving}
-            onClick={() => onResolve(approvalId, 'REJECT')}
+            onClick={() => onResolve(approvalId, "REJECT")}
             className="inline-flex items-center gap-1.5 rounded-lg border border-border bg-background px-3 py-1.5 text-xs font-medium hover:bg-muted disabled:opacity-50"
           >
             <XCircle className="h-3.5 w-3.5" />

@@ -1,9 +1,10 @@
 import React, { useState, Suspense } from "react";
 import { Outlet, Link, useLocation } from "react-router-dom";
 import { LayoutGroup } from "motion/react";
-import { PanelLeft, Grip } from "lucide-react";
+import { PanelLeft } from "lucide-react";
 import { cn } from "../utils/cn";
 import LoadingSpinner from "../components/ui/LoadingSpinner";
+import MatrixLogo from "../components/MatrixLogo";
 import SidebarNav from "./SidebarNav";
 import UserProfile from "./UserProfile";
 import Header from "./Header";
@@ -47,7 +48,7 @@ export const MainLayout: React.FC<MainLayoutProps> = ({ children }) => {
                 className="flex h-8 w-8 items-center justify-center rounded-lg text-primary outline-none focus-visible:ring-2 focus-visible:ring-sidebar-ring"
                 aria-label="Home"
               >
-                <Grip className="h-8 w-8" />
+                <MatrixLogo className="rounded-lg" />
               </Link>
             </div>
           ) : (
@@ -58,7 +59,7 @@ export const MainLayout: React.FC<MainLayoutProps> = ({ children }) => {
                 className="flex items-center gap-2.5 rounded-md p-1 outline-none focus-visible:ring-2 focus-visible:ring-sidebar-ring flex-1 min-w-0"
               >
                 <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg text-primary shadow-sm">
-                  <Grip className="h-8 w-8" />
+                  <MatrixLogo className="rounded-lg" />
                 </div>
                 <div className="flex flex-col text-left leading-none min-w-0">
                   <span className="font-semibold text-sm tracking-tight text-foreground truncate">

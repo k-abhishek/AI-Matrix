@@ -1,5 +1,5 @@
 import React from "react";
-import { Menu, Bell, Sun, Moon, PanelLeft, ShieldAlert } from "lucide-react";
+import { Menu, Bell, Sun, Moon, PanelLeft } from "lucide-react";
 import { cn } from "../utils/cn";
 import { useThemeContext } from "../context/ThemeContext";
 
@@ -93,20 +93,18 @@ export const Header: React.FC<HeaderProps> = ({
             title="Pending Approvals"
             className="relative flex h-9 w-9 items-center justify-center rounded-md text-muted-foreground transition-colors hover:bg-accent hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring outline-none"
           >
-            <ShieldAlert className="h-4 w-4" />
+            <Bell className="h-4 w-4" />
             {pendingApprovalsCount > 0 && (
               <span
-                data-testid="pending-approvals-badge"
-                className="absolute -top-0.5 -right-0.5 flex h-4 min-w-[16px] items-center justify-center rounded-full bg-amber-500 px-1 text-[10px] font-bold text-white"
-              >
-                {pendingApprovalsCount > 99 ? "99+" : pendingApprovalsCount}
-              </span>
+              className="absolute top-2 right-2 h-2 w-2 rounded-full bg-primary"
+              aria-hidden="true"
+            />
             )}
           </button>
         )}
 
         {/* Notification Bell */}
-        <button
+        {/* <button
           type="button"
           aria-label="Notifications"
           className="relative flex h-9 w-9 items-center justify-center rounded-md text-muted-foreground transition-colors hover:bg-accent hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring outline-none"
@@ -116,7 +114,7 @@ export const Header: React.FC<HeaderProps> = ({
             className="absolute top-2 right-2 h-2 w-2 rounded-full bg-primary"
             aria-hidden="true"
           />
-        </button>
+        </button> */}
 
         {/* Theme Toggle Button */}
         <button

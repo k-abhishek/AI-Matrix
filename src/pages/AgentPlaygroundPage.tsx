@@ -346,6 +346,7 @@ export const AgentPlaygroundPage: React.FC = () => {
                   <AssistantMessage
                     key={idx}
                     message={msg}
+                    isStreaming={isStreaming && idx === messages.length - 1}
                     onResolveApproval={handleResolveApproval}
                     isResolvingApproval={isResolvingApproval}
                   />

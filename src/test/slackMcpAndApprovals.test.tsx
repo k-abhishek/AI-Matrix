@@ -12,6 +12,7 @@ import AgentToolConfig from '../components/agents/builder/AgentToolConfig';
 import ApprovalCard from '../components/approvals/ApprovalCard';
 import ApprovalInbox from '../components/approvals/ApprovalInbox';
 import { connectorCatalogApi, connectionApi } from '../api/connector';
+import { chatApi } from '../api/chat';
 import { approvalApi } from '../api/run';
 import type {
   AgentApprovalDTO,
@@ -381,7 +382,7 @@ describe('HITL Approval Edit & Approve flow & ApprovalInbox', () => {
     });
   });
 
-  it('loads pending approvals in ApprovalInbox and resolves via approvalApi.resolve', async () => {
+  it('loads pending approvals in ApprovalInbox and resolves via chatApi.approve', async () => {
     const user = userEvent.setup();
     const pendingItem: AgentApprovalDTO = {
       id: 'appr-inbox-1',
@@ -405,9 +406,9 @@ describe('HITL Approval Edit & Approve flow & ApprovalInbox', () => {
     };
 
     vi.spyOn(approvalApi, 'listPending').mockResolvedValue([pendingItem]);
-    const resolveSpy = vi
-      .spyOn(approvalApi, 'resolve')
-      .mockResolvedValue({ ...pendingItem, status: 'APPROVED' });
+    const approveSpy = vi
+      .spyOn(chatApi, 'approve')
+      .mockResolvedValue(undefined);
 
     const Wrapper = createWrapper();
     render(
@@ -423,10 +424,16 @@ describe('HITL Approval Edit & Approve flow & ApprovalInbox', () => {
     await user.click(screen.getByRole('button', { name: /^Approve$/i }));
 
     await waitFor(() => {
-      expect(resolveSpy).toHaveBeenCalledWith('appr-inbox-1', {
-        action: 'APPROVE',
-        editedParameters: undefined,
-      });
+      expect(approveSpy).toHaveBeenCalledWith(
+        {
+          approvalId: 'appr-inbox-1',
+          approved: true,
+          action: 'APPROVE',
+          editedParameters: {},
+        },
+        expect.any(Object),
+        undefined,
+      );
     });
   });
 });

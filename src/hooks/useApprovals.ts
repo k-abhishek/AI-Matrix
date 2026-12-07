@@ -1,4 +1,5 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
+import { chatApi, type StreamChatCallbacks } from '../api/chat';
 import { approvalApi, type ResolveApprovalBody } from '../api/run';
 
 export const approvalKeys = {
@@ -24,10 +25,24 @@ export function useResolveApproval() {
     mutationFn: ({
       approvalId,
       body,
+      callbacks = {},
+      signal,
     }: {
       approvalId: string;
       body: ResolveApprovalBody;
-    }) => approvalApi.resolve(approvalId, body),
+      callbacks?: StreamChatCallbacks;
+      signal?: AbortSignal;
+    }) =>
+      chatApi.approve(
+        {
+          approvalId,
+          approved: body.action !== 'REJECT',
+          action: body.action,
+          editedParameters: body.editedParameters ?? {},
+        },
+        callbacks,
+        signal,
+      ),
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: approvalKeys.pending });
     },

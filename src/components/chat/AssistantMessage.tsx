@@ -1,8 +1,12 @@
 import React from "react";
 import { Link } from "react-router-dom";
-import { AlertTriangle, ExternalLink, Wrench } from "lucide-react";
+import { AlertTriangle } from "lucide-react";
 import { ThinkingOrb, type OrbState } from "thinking-orbs";
-import { type ApprovalAction, ChatMessage } from "../../types";
+import {
+  type ApprovalAction,
+  ChatMessage,
+  type IChatCitation,
+} from "../../types";
 import { cn } from "../../utils";
 import { MarkdownRenderer } from "./MarkdownRenderer";
 import VerticalStepper from "../ui/vertical-stepper";
@@ -12,12 +16,29 @@ import MatrixLogo from "../MatrixLogo";
 export interface AssistantMessageProps {
   message: ChatMessage;
   className?: string;
+  isStreaming?: boolean;
   onResolveApproval?: (
     approvalId: string,
     actionOrApproved: ApprovalAction | boolean,
     editedParameters?: Record<string, unknown>,
   ) => void;
   isResolvingApproval?: boolean;
+}
+
+export interface IndexedCitation extends IChatCitation {
+  index: number;
+}
+
+export function getIndexedCitations(
+  citations?: IChatCitation[],
+): IndexedCitation[] {
+  if (!citations || citations.length === 0) return [];
+  return citations
+    .map((c, idx) => ({
+      ...c,
+      index: typeof c.index === "number" && c.index > 0 ? c.index : idx + 1,
+    }))
+    .sort((a, b) => a.index - b.index);
 }
 
 function mapTaskNameToOrbState(taskName: string): OrbState {
@@ -83,12 +104,17 @@ function getOrbStatus(message: ChatMessage): {
 export const AssistantMessage: React.FC<AssistantMessageProps> = ({
   message,
   className,
+  isStreaming = false,
   onResolveApproval,
   isResolvingApproval = false,
 }) => {
   const approval = message.approval;
   const connectionIssue = message.connectionIssue;
   const orb = getOrbStatus(message);
+  const indexedCitations = React.useMemo(
+    () => getIndexedCitations(message.citations),
+    [message.citations],
+  );
 
   return (
     <div
@@ -115,7 +141,7 @@ export const AssistantMessage: React.FC<AssistantMessageProps> = ({
             <VerticalStepper steps={message.statusSteps} />
           )}
 
-          {message.toolCalls && message.toolCalls.length > 0 && (
+          {/* {message.toolCalls && message.toolCalls.length > 0 && (
             <div className="flex flex-wrap gap-1.5">
               {message.toolCalls.map((tc, idx) => (
                 <span
@@ -127,10 +153,14 @@ export const AssistantMessage: React.FC<AssistantMessageProps> = ({
                 </span>
               ))}
             </div>
-          )}
+          )} */}
 
           {message.content ? (
-            <MarkdownRenderer content={message.content} />
+            <MarkdownRenderer
+              content={message.content}
+              citations={indexedCitations}
+              isStreaming={isStreaming}
+            />
           ) : !approval &&
             !connectionIssue &&
             (!message.statusSteps || message.statusSteps.length === 0) ? (
@@ -182,29 +212,6 @@ export const AssistantMessage: React.FC<AssistantMessageProps> = ({
               >
                 Manage Connectors
               </Link>
-            </div>
-          )}
-
-          {message.citations && message.citations.length > 0 && (
-            <div className="mt-3 pt-3 border-t border-border/40 flex flex-wrap gap-2 items-center">
-              <span className="text-xs font-medium text-muted-foreground">
-                Sources:
-              </span>
-              {message.citations.map((c, ci) => (
-                <a
-                  key={ci}
-                  href={c.url}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  title={c.snippet || c.url}
-                  className="inline-flex items-center gap-1 text-xs px-2.5 py-1 rounded-full bg-muted/80 hover:bg-muted text-foreground border border-border/50 transition-colors"
-                >
-                  <ExternalLink className="h-3 w-3 text-primary" />
-                  <span className="max-w-[180px] truncate">
-                    {c.title || c.url}
-                  </span>
-                </a>
-              ))}
             </div>
           )}
         </div>

@@ -11,7 +11,12 @@ import {
 } from "../components/chat";
 import Skeleton from "../components/ui/Skeleton";
 import { useChatStore } from "../store";
-import { approvalApi, chatApi, type StreamChatCallbacks } from "../api";
+import {
+  approvalApi,
+  chatApi,
+  normalizeChatThread,
+  type StreamChatCallbacks,
+} from "../api";
 import { approvalKeys } from "../hooks/useApprovals";
 import type {
   AgentApprovalDTO,
@@ -564,8 +569,9 @@ const ChatPage: React.FC = () => {
           approvalApi.listPending().catch(() => [] as AgentApprovalDTO[]),
         ]);
         if (isCurrent && chatThread) {
+          const normalizedThread = normalizeChatThread(chatThread);
           const matching = findPendingApprovalForChat(pendingApprovals, chatId);
-          const baseMessages = chatThread.messages || [];
+          const baseMessages = normalizedThread.messages || [];
           const loadedMessages = matching
             ? mergeApprovalIntoMessages(
                 baseMessages,
@@ -573,7 +579,7 @@ const ChatPage: React.FC = () => {
                 matching.createdAt,
               )
             : baseMessages;
-          setCurrentChat(chatThread.chatId, loadedMessages);
+          setCurrentChat(normalizedThread.chatId, loadedMessages);
         }
       } catch (err) {
         if (isCurrent) {
@@ -617,6 +623,7 @@ const ChatPage: React.FC = () => {
                     <AssistantMessage
                       key={msg._id || index}
                       message={msg}
+                      isStreaming={isLoading && index === messages.length - 1}
                       onResolveApproval={handleResolveApproval}
                       isResolvingApproval={isResolvingApproval}
                     />

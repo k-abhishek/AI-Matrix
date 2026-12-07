@@ -9,7 +9,7 @@ vi.mock('@microsoft/fetch-event-source', () => ({
 }));
 
 import apiClient from '../api/client';
-import { chatApi } from '../api/chat';
+import { chatApi, normalizeChatThread } from '../api/chat';
 import { getClientTimeContext, getTimeOfDayGreeting } from '../utils/helpers';
 
 describe('getTimeOfDayGreeting', () => {
@@ -212,5 +212,58 @@ describe('chatApi.approve', () => {
       action: 'EDIT_APPROVE',
       editedParameters: { channel: '#general' },
     });
+  });
+});
+
+describe('normalizeChatThread / chatApi.getChatById steps mapping', () => {
+  afterEach(() => {
+    vi.restoreAllMocks();
+  });
+
+  it('maps per-message steps from GET /api/chat/:chatId into statusSteps', async () => {
+    vi.spyOn(apiClient, 'get').mockResolvedValueOnce({
+      chatId: 'chat-steps-1',
+      messages: [
+        { role: 'user', content: 'Search docs' },
+        {
+          role: 'assistant',
+          content: 'Found it.',
+          steps: [
+            { taskName: 'Searching knowledge base...', status: 'COMPLETED' },
+            { name: 'Drafting response', status: 'done', detail: '2 sources' },
+          ],
+        },
+      ],
+    } as any);
+
+    const thread = await chatApi.getChatById('chat-steps-1');
+    expect(thread.messages[1].statusSteps).toEqual([
+      {
+        id: 'msg-1-0',
+        taskName: 'Searching knowledge base...',
+        status: 'completed',
+      },
+      {
+        id: 'msg-1-1',
+        taskName: 'Drafting response',
+        status: 'completed',
+        detail: '2 sources',
+      },
+    ]);
+  });
+
+  it('maps thread-level steps to the last assistant message when message steps are absent', () => {
+    const normalized = normalizeChatThread({
+      chatId: 'chat-steps-2',
+      messages: [
+        { role: 'user', content: 'Hi' },
+        { role: 'assistant', content: 'Hello!' },
+      ],
+      steps: [{ title: 'Thinking...', status: 'completed' }],
+    });
+
+    expect(normalized.messages[1].statusSteps).toEqual([
+      { id: 'thread-0', taskName: 'Thinking...', status: 'completed' },
+    ]);
   });
 });

@@ -6,6 +6,8 @@ import {
   usePendingApprovals,
   useResolveApproval,
 } from "../../hooks/useApprovals";
+import { useChatStore } from "../../store";
+import type { StreamChatCallbacks } from "../../api";
 import type { ApprovalAction } from "../../types";
 import ApprovalCard from "./ApprovalCard";
 
@@ -45,15 +47,77 @@ export const ApprovalInbox: React.FC<ApprovalInboxProps> = ({
     action: ApprovalAction,
     editedParameters?: Record<string, unknown>,
   ) => {
+    const targetItem = pendingApprovals.find((a) => a.id === approvalId);
+    const chatState = useChatStore.getState();
+    const isActiveChat =
+      Boolean(targetItem?.conversationId) &&
+      chatState.currentChatId === targetItem?.conversationId;
+    const approved = action !== "REJECT";
+
+    const callbacks: StreamChatCallbacks = isActiveChat
+      ? {
+          onStatus: (data) => {
+            chatState.addStatusStep(
+              data.taskName ||
+                (data.tool ? `Using ${data.tool}...` : "Thinking..."),
+              "in_progress",
+            );
+          },
+          onToken: (chunk) => {
+            chatState.completeStatusSteps("completed");
+            chatState.appendStreamChunk(chunk);
+          },
+          onToolEnd: (data) => {
+            chatState.completeStatusSteps("completed");
+            if (data.citations && data.citations.length > 0) {
+              chatState.updateLastMessage({ citations: data.citations });
+            }
+          },
+          onApprovalRequired: (data) => {
+            chatState.completeStatusSteps("completed");
+            chatState.addStatusStep(
+              `Waiting for approval: ${data.toolName}`,
+              "in_progress",
+            );
+            chatState.updateLastMessage({
+              approval: { ...data, status: "PENDING" },
+            });
+          },
+          onDone: (data) => {
+            chatState.completeStatusSteps("completed");
+            chatState.updateLastMessage({
+              ...(data.message ? { content: data.message } : {}),
+              ...(data.toolCalls && data.toolCalls.length > 0
+                ? { toolCalls: data.toolCalls }
+                : {}),
+              ...(data.citations && data.citations.length > 0
+                ? { citations: data.citations }
+                : {}),
+            });
+          },
+        }
+      : {};
+
+    if (isActiveChat) {
+      chatState.updateApprovalById(approvalId, {
+        status: approved ? "APPROVED" : "REJECTED",
+        ...(editedParameters ? { parameters: editedParameters } : {}),
+      });
+    }
+
     try {
       await resolveMutation.mutateAsync({
         approvalId,
         body: { action, editedParameters },
+        callbacks,
       });
       toast.success(
         action === "REJECT" ? "Approval rejected" : "Approval granted",
       );
     } catch (err) {
+      if (isActiveChat) {
+        chatState.updateApprovalById(approvalId, { status: "PENDING" });
+      }
       toast.error("Failed to resolve approval", {
         description: err instanceof Error ? err.message : "Please try again.",
       });

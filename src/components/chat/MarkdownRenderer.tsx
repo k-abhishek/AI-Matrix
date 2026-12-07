@@ -1,4 +1,5 @@
-import React, { useMemo } from "react";
+import React, { useMemo, useState } from "react";
+import { Globe } from "lucide-react";
 import "katex/dist/katex.min.css";
 import { Streamdown } from "streamdown";
 import { code } from "@streamdown/code";
@@ -7,11 +8,72 @@ import { mermaid } from "@streamdown/mermaid";
 import remarkGfm from "remark-gfm";
 import ReactMarkdown from "react-markdown";
 import { cn } from "../../utils";
+import type { IChatCitation } from "../../types";
 
 export interface MarkdownRendererProps {
   content: string;
   className?: string;
   useReactMarkdown?: boolean;
+  citations?: IChatCitation[];
+  isStreaming?: boolean;
+}
+
+/**
+ * Replaces inline citation markers (e.g. `[1]`, `[1, 2]`) with clickable markdown
+ * links once streaming has completed, leaving code blocks and existing links untouched.
+ */
+export function injectInlineCitations(
+  content: string,
+  citations?: IChatCitation[],
+): string {
+  if (!content || !citations || citations.length === 0) return content;
+
+  const citationMap = new Map<number, IChatCitation>();
+  citations.forEach((c, idx) => {
+    const index =
+      typeof c.index === "number" && c.index > 0 ? c.index : idx + 1;
+    if (c.url) {
+      citationMap.set(index, c);
+    }
+  });
+
+  if (citationMap.size === 0) return content;
+
+  // Split out fenced code blocks and inline code spans so we don't rewrite code
+  const segments = content.split(/(```[\s\S]*?```|`[^`\r\n]+`)/g);
+  return segments
+    .map((segment, idx) => {
+      // Odd indices are matched code blocks / inline code spans
+      if (idx % 2 === 1) return segment;
+
+      return segment
+        .replace(
+          /\[(\d+(?:\s*,\s*\d+)*)\](?!\s*[\(\[:])/g,
+          (fullMatch, group: string) => {
+            const nums = group
+              .split(",")
+              .map((s) => Number(s.trim()))
+              .filter((n) => !Number.isNaN(n));
+
+            if (nums.length === 0 || !nums.some((n) => citationMap.has(n))) {
+              return fullMatch;
+            }
+
+            return nums
+              .map((n) => {
+                const citation = citationMap.get(n);
+                if (!citation) return `[${n}]`;
+                return `[${n}](#citation-${n})`;
+              })
+              .join(" ");
+          },
+        )
+        .replace(
+          /(\[\d+\]\(#citation-\d+\))\s*,\s*(?=\[\d+\]\(#citation-\d+\))/g,
+          "$1 ",
+        );
+    })
+    .join("");
 }
 
 /**
@@ -88,12 +150,73 @@ function sanitizeMermaid(content: string): string {
   });
 }
 
+function getCitationHostname(url: string): string {
+  try {
+    return new URL(url).hostname.replace(/^www\./, "");
+  } catch {
+    return "";
+  }
+}
+
+const InlineCitationPill: React.FC<{
+  citation: IChatCitation;
+  index: number;
+}> = ({ citation, index }) => {
+  const [imgError, setImgError] = useState(false);
+  const hostname = getCitationHostname(citation.url);
+  const label = citation.title || hostname || citation.url;
+
+  return (
+    <a
+      href={citation.url}
+      target="_blank"
+      rel="noopener noreferrer"
+      title={citation.snippet || citation.title || citation.url}
+      data-testid="inline-citation-pill"
+      data-citation-index={index}
+      className="inline-flex items-center gap-1 align-middle text-[11px] leading-none px-1.5 py-0.5 mx-0.5 rounded-full bg-foreground/30 hover:bg-muted text-foreground/90 border border-border/50 !no-underline transition-colors"
+    >
+      {hostname && !imgError ? (
+        <img
+          src={`https://www.google.com/s2/favicons?domain=${encodeURIComponent(hostname)}&sz=32`}
+          alt=""
+          className="h-3 w-3 rounded-full shrink-0 object-cover"
+          onError={() => setImgError(true)}
+        />
+      ) : (
+        <Globe className="h-3 w-3 text-muted-foreground shrink-0" />
+      )}
+      <span className="max-w-[120px] truncate">{label}</span>
+    </a>
+  );
+};
+
 export const MarkdownRenderer: React.FC<MarkdownRendererProps> = ({
   content,
   className,
   useReactMarkdown = false,
+  citations,
+  isStreaming = false,
 }) => {
-  const sanitizedContent = useMemo(() => sanitizeMermaid(content), [content]);
+  const citationMap = useMemo(() => {
+    const map = new Map<number, IChatCitation>();
+    citations?.forEach((c, idx) => {
+      const index =
+        typeof c.index === "number" && c.index > 0 ? c.index : idx + 1;
+      if (c.url) {
+        map.set(index, c);
+      }
+    });
+    return map;
+  }, [citations]);
+
+  const sanitizedContent = useMemo(() => {
+    const mermaidSafe = sanitizeMermaid(content);
+    if (isStreaming || citationMap.size === 0) {
+      return mermaidSafe;
+    }
+    return injectInlineCitations(mermaidSafe, citations);
+  }, [content, citations, citationMap.size, isStreaming]);
 
   const plugins = useMemo(() => {
     const activePlugins: Record<string, any> = { code, math };
@@ -172,16 +295,25 @@ export const MarkdownRenderer: React.FC<MarkdownRendererProps> = ({
             td: ({ children }) => (
               <td className="border border-border px-3 py-1.5">{children}</td>
             ),
-            a: ({ href, children }) => (
-              <a
-                href={href}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="text-primary underline underline-offset-2 hover:opacity-80"
-              >
-                {children}
-              </a>
-            ),
+            a: ({ href, children }) => {
+              if (href?.startsWith("#citation-")) {
+                const idx = Number(href.slice("#citation-".length));
+                const citation = citationMap.get(idx);
+                if (citation) {
+                  return <InlineCitationPill citation={citation} index={idx} />;
+                }
+              }
+              return (
+                <a
+                  href={href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-primary underline underline-offset-2 hover:opacity-80"
+                >
+                  {children}
+                </a>
+              );
+            },
           }}
         >
           {sanitizedContent}
@@ -200,6 +332,27 @@ export const MarkdownRenderer: React.FC<MarkdownRendererProps> = ({
       <Streamdown
         plugins={plugins}
         remarkPlugins={remarkPlugins}
+        components={{
+          a: ({ href, children }) => {
+            if (href?.startsWith("#citation-")) {
+              const idx = Number(href.slice("#citation-".length));
+              const citation = citationMap.get(idx);
+              if (citation) {
+                return <InlineCitationPill citation={citation} index={idx} />;
+              }
+            }
+            return (
+              <a
+                href={href}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-primary underline underline-offset-2 hover:opacity-80"
+              >
+                {children}
+              </a>
+            );
+          },
+        }}
         // mermaid={{ config: { theme: 'neutral' } }}
         className="w-full space-y-2 [&_p]:mb-2 [&_p:last-child]:mb-0 [&_ul]:list-disc [&_ul]:pl-5 [&_ul]:my-2 [&_ol]:list-decimal [&_ol]:pl-5 [&_ol]:my-2 [&_li]:leading-normal [&_h1]:text-xl [&_h1]:font-bold [&_h1]:my-3 [&_h2]:text-lg [&_h2]:font-bold [&_h2]:my-2.5 [&_h3]:text-base [&_h3]:font-semibold [&_h3]:my-2 [&_table]:my-3 [&_table]:min-w-full [&_table]:border-collapse [&_th]:border [&_th]:border-border [&_th]:bg-muted/60 [&_th]:px-3 [&_th]:py-2 [&_td]:border [&_td]:border-border [&_td]:px-3 [&_td]:py-1.5 [&_blockquote]:border-l-4 [&_blockquote]:border-primary/50 [&_blockquote]:pl-3 [&_blockquote]:italic [&_blockquote]:my-2 [&_a]:text-primary [&_a]:underline"
       >

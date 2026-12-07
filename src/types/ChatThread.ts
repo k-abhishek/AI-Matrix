@@ -27,11 +27,24 @@ export interface IStatusStep {
   detail?: string;
 }
 
+export interface IBackendStep {
+  id?: string;
+  _id?: string;
+  taskName?: string;
+  name?: string;
+  label?: string;
+  title?: string;
+  step?: string;
+  status?: string;
+  detail?: string;
+}
+
 export interface IChatMessage {
   _id?: string;
   role: MessageRole;
   content: string;
   statusSteps?: IStatusStep[];
+  steps?: IBackendStep[];
   toolCalls?: IToolCall[];
   citations?: IChatCitation[];
   approval?: ApprovalRequiredPayload;
@@ -49,6 +62,7 @@ export interface IChatThread {
   status?: 'ACTIVE' | 'ARCHIVED';
   title?: string;
   messages: IChatMessage[];
+  steps?: IBackendStep[];
   createdAt?: string | Date;
   updatedAt?: string | Date;
 }

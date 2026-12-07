@@ -147,6 +147,7 @@ export const AssistantMessage: React.FC<AssistantMessageProps> = ({
               toolName={approval.toolName}
               connectorName={approval.connectorName}
               targetSummary={approval.targetSummary}
+              message={approval.message}
               parameters={approval.parameters}
               expiresAt={approval.expiresAt}
               status={approval.status}

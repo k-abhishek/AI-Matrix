@@ -15,6 +15,7 @@ export interface ApprovalCardProps {
   toolName: string;
   connectorName?: string;
   targetSummary?: string;
+  message?: string;
   parameters?: Record<string, unknown> | null;
   expiresAt?: string;
   status?: AgentApprovalStatus;
@@ -81,6 +82,7 @@ export const ApprovalCard: React.FC<ApprovalCardProps> = ({
   toolName,
   connectorName,
   targetSummary,
+  message,
   parameters,
   expiresAt,
   status = "PENDING",
@@ -153,7 +155,7 @@ export const ApprovalCard: React.FC<ApprovalCardProps> = ({
   return (
     <div
       className={cn(
-        "rounded-xl border border-border bg-amber-500/10 p-3.5 space-y-2.5",
+        "rounded-xl border border-border p-3.5 space-y-2.5",
         className,
       )}
     >
@@ -194,6 +196,10 @@ export const ApprovalCard: React.FC<ApprovalCardProps> = ({
           <span className="font-semibold text-muted-foreground">Target: </span>
           <span className="font-mono">{resolvedTarget}</span>
         </div>
+      )}
+
+      {message && (
+        <p className="text-xs text-muted-foreground leading-relaxed">{message}</p>
       )}
 
       {/* Parameters: Read-only or Editable JSON */}
@@ -254,7 +260,7 @@ export const ApprovalCard: React.FC<ApprovalCardProps> = ({
             onClick={handleEditAndApprove}
             className="inline-flex items-center gap-1.5 rounded-lg border bg-background px-3 py-1.5 text-xs font-medium text-foreground hover:bg-muted disabled:opacity-50"
           >
-            <Pencil className="h-3.5 w-3.5 text-amber-500" />
+            <Pencil className="h-3.5 w-3.5" />
             {isEditing ? "Confirm Edit & Approve" : "Edit & Approve"}
           </button>
 

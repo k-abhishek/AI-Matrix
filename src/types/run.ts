@@ -80,13 +80,15 @@ export interface AgentApprovalDTO {
 
 export interface ApprovalRequiredPayload {
   approvalId: string;
-  runId: string;
+  approvalToken?: string;
+  runId?: string;
   toolName: string;
   connectorName?: string;
   connectorKey?: string;
   targetSummary?: string;
   parameters: Record<string, unknown>;
-  expiresAt: string;
+  message?: string;
+  expiresAt?: string;
   status?: AgentApprovalStatus;
 }
 

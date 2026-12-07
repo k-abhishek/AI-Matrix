@@ -107,3 +107,110 @@ describe('chatApi.streamMessage', () => {
     expect(options.headers['x-user-time']).toBe(parsedBody.userTime);
   });
 });
+
+describe('chatApi.approve', () => {
+  beforeEach(() => {
+    fetchEventSourceMock.mockReset();
+    fetchEventSourceMock.mockResolvedValue(undefined);
+    vi.spyOn(apiClient, 'getAuthHeaders').mockResolvedValue({
+      'Content-Type': 'application/json',
+      Authorization: 'Bearer test-token',
+    });
+  });
+
+  afterEach(() => {
+    vi.restoreAllMocks();
+  });
+
+  it('posts to /chat/approve with approved, action, and editedParameters and dispatches SSE events', async () => {
+    const onToken = vi.fn();
+    const onApprovalRequired = vi.fn();
+    const onDone = vi.fn();
+
+    fetchEventSourceMock.mockImplementationOnce(async (_url, opts) => {
+      opts.onmessage?.({
+        id: '1',
+        event: 'token',
+        data: JSON.stringify({ chunk: 'Resumed ' }),
+      });
+      opts.onmessage?.({
+        id: '2',
+        event: 'approval_required',
+        data: JSON.stringify({
+          approvalId: 'appr-2',
+          approvalToken: 'tok-2',
+          toolName: 'gmail_send',
+          parameters: { to: 'a@b.com' },
+          message: 'Send email?',
+        }),
+      });
+      opts.onmessage?.({
+        id: '3',
+        event: 'done',
+        data: JSON.stringify({ chatId: 'chat-1', message: 'Resumed response' }),
+      });
+    });
+
+    await chatApi.approve(
+      {
+        approvalId: 'appr-1',
+        approved: true,
+        action: 'APPROVE',
+      },
+      { onToken, onApprovalRequired, onDone }
+    );
+
+    expect(fetchEventSourceMock).toHaveBeenCalledTimes(1);
+    const [url, options] = fetchEventSourceMock.mock.calls[0];
+    expect(url).toMatch(/\/chat\/approve$/);
+    expect(options.method).toBe('POST');
+    expect(JSON.parse(options.body)).toEqual({
+      approvalId: 'appr-1',
+      approved: true,
+      action: 'APPROVE',
+      editedParameters: {},
+    });
+
+    expect(onToken).toHaveBeenCalledWith('Resumed ');
+    expect(onApprovalRequired).toHaveBeenCalledWith(
+      expect.objectContaining({
+        approvalId: 'appr-2',
+        approvalToken: 'tok-2',
+        toolName: 'gmail_send',
+        message: 'Send email?',
+      })
+    );
+    expect(onDone).toHaveBeenCalledWith(
+      expect.objectContaining({ chatId: 'chat-1', message: 'Resumed response' })
+    );
+  });
+
+  it('sends approved: false for REJECT and editedParameters for EDIT_APPROVE', async () => {
+    await chatApi.approve(
+      { approvalId: 'appr-rej', approved: false, action: 'REJECT' },
+      {}
+    );
+    expect(JSON.parse(fetchEventSourceMock.mock.calls[0][1].body)).toEqual({
+      approvalId: 'appr-rej',
+      approved: false,
+      action: 'REJECT',
+      editedParameters: {},
+    });
+
+    await chatApi.approve(
+      {
+        approvalId: 'appr-edit',
+        approved: true,
+        action: 'EDIT_APPROVE',
+        editedParameters: { channel: '#general' },
+      },
+      {}
+    );
+    expect(JSON.parse(fetchEventSourceMock.mock.calls[1][1].body)).toEqual({
+      approvalId: 'appr-edit',
+      approved: true,
+      action: 'EDIT_APPROVE',
+      editedParameters: { channel: '#general' },
+    });
+  });
+});

@@ -1,5 +1,10 @@
 import { create } from 'zustand';
-import type { ChatMessage, ChatThread, StatusStep } from '../types';
+import type {
+  ApprovalRequiredPayload,
+  ChatMessage,
+  ChatThread,
+  StatusStep,
+} from '../types';
 import { chatApi } from '../api/chat';
 
 export interface ChatState {
@@ -24,6 +29,10 @@ export interface ChatState {
   addMessage: (message: ChatMessage) => void;
   appendStreamChunk: (chunk: string) => void;
   updateLastMessage: (updates: Partial<ChatMessage>) => void;
+  updateApprovalById: (
+    approvalId: string,
+    updates: Partial<ApprovalRequiredPayload>
+  ) => void;
   addStatusStep: (
     taskName: string,
     status?: StatusStep['status'],
@@ -146,6 +155,28 @@ export const useChatStore = create<ChatState>((set) => ({
       updatedMessages[lastIndex] = {
         ...last,
         ...updates,
+      };
+      return { messages: updatedMessages };
+    }),
+
+  updateApprovalById: (
+    approvalId: string,
+    updates: Partial<ApprovalRequiredPayload>
+  ) =>
+    set((state) => {
+      const idx = state.messages.findIndex(
+        (m) => m.approval?.approvalId === approvalId
+      );
+      if (idx === -1) return state;
+      const target = state.messages[idx];
+      if (!target.approval) return state;
+      const updatedMessages = [...state.messages];
+      updatedMessages[idx] = {
+        ...target,
+        approval: {
+          ...target.approval,
+          ...updates,
+        },
       };
       return { messages: updatedMessages };
     }),

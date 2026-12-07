@@ -3,6 +3,12 @@ export interface SearchResultItemMetadata {
   pageId?: string;
   url?: string;
   title?: string;
+  source?: string;
+  author?: string;
+  favicon?: string;
+  icon?: string;
+  iconUrl?: string;
+  image?: string;
   chunkIndex?: number;
   contentHash?: string;
   crawledAt?: string;

@@ -3,6 +3,7 @@ import { openSseStream, type StreamChatCallbacks } from './run';
 import { getClientTimeContext } from '../utils/helpers';
 import type {
   ApiResponse,
+  ApprovalAction,
   ChatRequestBody,
   ChatThread,
   InitChatRequestBody,
@@ -10,6 +11,13 @@ import type {
 } from '../types';
 
 export type { StreamChatCallbacks };
+
+export interface ChatApproveRequestBody {
+  approvalId: string;
+  approved: boolean;
+  action: ApprovalAction;
+  editedParameters?: Record<string, unknown>;
+}
 
 export const chatApi = {
   /**
@@ -63,6 +71,29 @@ export const chatApi = {
     await openSseStream(
       '/chat/stream',
       { method: 'POST', body, headers },
+      callbacks,
+      signal
+    );
+  },
+
+  /**
+   * Resume a paused chat turn after HITL approval/rejection via POST /api/chat/approve (SSE).
+   */
+  approve: async (
+    data: ChatApproveRequestBody,
+    callbacks: StreamChatCallbacks,
+    signal?: AbortSignal
+  ): Promise<void> => {
+    const body: ChatApproveRequestBody = {
+      approvalId: data.approvalId,
+      approved: data.approved,
+      action: data.action,
+      editedParameters: data.editedParameters ?? {},
+    };
+
+    await openSseStream(
+      '/chat/approve',
+      { method: 'POST', body },
       callbacks,
       signal
     );

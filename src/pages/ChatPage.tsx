@@ -1,12 +1,91 @@
-import React, { useCallback, useEffect, useRef, useState } from "react";
+import React, { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useParams, useNavigate, useLocation } from "react-router-dom";
+import { useQueryClient } from "@tanstack/react-query";
 import { motion } from "motion/react";
 import PromptInput from "../components/PromptInput";
-import { AssistantMessage, UserMessage } from "../components/chat";
+import {
+  AssistantMessage,
+  MessageCheckpointStepper,
+  UserMessage,
+  type MessageCheckpoint,
+} from "../components/chat";
 import Skeleton from "../components/ui/Skeleton";
 import { useChatStore } from "../store";
-import { chatApi, runApi, type StreamChatCallbacks } from "../api";
-import type { ApprovalAction } from "../types";
+import { approvalApi, chatApi, type StreamChatCallbacks } from "../api";
+import { approvalKeys } from "../hooks/useApprovals";
+import type {
+  AgentApprovalDTO,
+  ApprovalAction,
+  ApprovalRequiredPayload,
+  ChatMessage,
+} from "../types";
+
+function findPendingApprovalForChat(
+  approvals: AgentApprovalDTO[],
+  targetChatId: string,
+  nowMs: number = Date.now(),
+): AgentApprovalDTO | undefined {
+  return approvals.find((a) => {
+    if (a.status !== "PENDING" || a.conversationId !== targetChatId) {
+      return false;
+    }
+    if (!a.expiresAt) return false;
+    const expiresMs = new Date(a.expiresAt).getTime();
+    return !Number.isNaN(expiresMs) && expiresMs > nowMs;
+  });
+}
+
+function toApprovalPayload(approval: AgentApprovalDTO): ApprovalRequiredPayload {
+  return {
+    approvalId: approval.id,
+    runId: approval.runId,
+    toolName: approval.toolName,
+    connectorName: approval.connectorName,
+    connectorKey: approval.connectorKey,
+    targetSummary: approval.targetSummary,
+    parameters: approval.parameters ?? {},
+    expiresAt: approval.expiresAt,
+    status: approval.status,
+  };
+}
+
+function mergeApprovalIntoMessages(
+  baseMessages: ChatMessage[],
+  approvalPayload: ApprovalRequiredPayload,
+  createdAt?: string,
+): ChatMessage[] {
+  const next = [...baseMessages];
+  const existingIdx = next.findIndex(
+    (m) => m.approval?.approvalId === approvalPayload.approvalId,
+  );
+  if (existingIdx !== -1) {
+    next[existingIdx] = {
+      ...next[existingIdx],
+      approval: {
+        ...next[existingIdx].approval,
+        ...approvalPayload,
+      },
+    };
+    return next;
+  }
+
+  const lastMsg = next[next.length - 1];
+  if (lastMsg && lastMsg.role === "assistant") {
+    next[next.length - 1] = {
+      ...lastMsg,
+      approval: approvalPayload,
+    };
+    return next;
+  }
+
+  next.push({
+    role: "assistant",
+    content: "",
+    approval: approvalPayload,
+    createdAt: createdAt ?? new Date(),
+  });
+  return next;
+}
 
 const ChatMessageSkeleton: React.FC = () => (
   <div
@@ -30,15 +109,18 @@ const ChatPage: React.FC = () => {
   const { chatId } = useParams<{ chatId: string }>();
   const navigate = useNavigate();
   const location = useLocation();
+  const queryClient = useQueryClient();
   const {
     chatList,
     messages,
     currentChatId,
     setCurrentChat,
     setCurrentChatId,
+    setMessages,
     addMessage,
     appendStreamChunk,
     updateLastMessage,
+    updateApprovalById,
     addStatusStep,
     completeStatusSteps,
     addChat,
@@ -51,10 +133,72 @@ const ChatPage: React.FC = () => {
   const [error, setError] = useState<string | null>(null);
   const [prompt, setPrompt] = useState("");
   const [selectedAgentId, setSelectedAgentId] = useState<string | null>(null);
+  const [activeCheckpointId, setActiveCheckpointId] = useState<string | null>(
+    null,
+  );
   const skipNextFetchRef = useRef<string | null>(null);
   const messagesEndRef = useRef<HTMLDivElement | null>(null);
+  const userMessageRefs = useRef<Map<string, HTMLDivElement>>(new Map());
   const autoStreamHandledRef = useRef<string | null>(null);
   const abortControllerRef = useRef<AbortController | null>(null);
+
+  const userCheckpoints = useMemo<MessageCheckpoint[]>(() => {
+    return messages
+      .map((msg, index) => ({
+        msg,
+        id: msg._id || `user-msg-${index}`,
+      }))
+      .filter(({ msg }) => msg.role === "user")
+      .map(({ msg, id }) => ({
+        id,
+        preview: msg.content,
+      }));
+  }, [messages]);
+
+  useEffect(() => {
+    if (userCheckpoints.length === 0) {
+      setActiveCheckpointId(null);
+      return;
+    }
+    setActiveCheckpointId(
+      userCheckpoints[userCheckpoints.length - 1]?.id ?? null,
+    );
+  }, [userCheckpoints]);
+
+  useEffect(() => {
+    if (
+      userCheckpoints.length <= 3 ||
+      typeof IntersectionObserver === "undefined"
+    ) {
+      return;
+    }
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        const visible = entries
+          .filter((e) => e.isIntersecting)
+          .sort(
+            (a, b) => a.boundingClientRect.top - b.boundingClientRect.top,
+          );
+        if (visible.length > 0) {
+          const id = visible[0].target.getAttribute("data-checkpoint-id");
+          if (id) setActiveCheckpointId(id);
+        }
+      },
+      { threshold: 0.4 },
+    );
+
+    userMessageRefs.current.forEach((el) => observer.observe(el));
+    return () => observer.disconnect();
+  }, [userCheckpoints]);
+
+  const handleSelectCheckpoint = useCallback((id: string) => {
+    const el = userMessageRefs.current.get(id);
+    if (el) {
+      setActiveCheckpointId(id);
+      el.scrollIntoView({ behavior: "smooth", block: "center" });
+    }
+  }, []);
 
   const activeThread = chatList.find((c) => c.chatId === (chatId || currentChatId));
   const pinnedAgentId = activeThread?.agentId ?? selectedAgentId;
@@ -77,6 +221,11 @@ const ChatPage: React.FC = () => {
 
   const buildStreamCallbacks = useCallback(
     (abortSignal: AbortSignal): StreamChatCallbacks => ({
+      onInit: (data) => {
+        if (data.chatId && !currentChatId) {
+          setCurrentChatId(data.chatId);
+        }
+      },
       onStatus: (data) => {
         if (data.taskName) {
           addStatusStep(data.taskName, "in_progress");
@@ -114,6 +263,7 @@ const ChatPage: React.FC = () => {
         updateLastMessage({
           approval: { ...data, status: "PENDING" },
         });
+        queryClient.invalidateQueries({ queryKey: approvalKeys.pending });
       },
       onConnectionIssue: (data) => {
         completeStatusSteps("error");
@@ -138,7 +288,15 @@ const ChatPage: React.FC = () => {
         console.error("Error streaming chat response:", err);
       },
     }),
-    [appendStreamChunk, updateLastMessage, addStatusStep, completeStatusSteps],
+    [
+      appendStreamChunk,
+      updateLastMessage,
+      addStatusStep,
+      completeStatusSteps,
+      currentChatId,
+      setCurrentChatId,
+      queryClient,
+    ],
   );
 
   const startPendingStreamForChat = useCallback(
@@ -209,24 +367,25 @@ const ChatPage: React.FC = () => {
       "in_progress",
     );
 
-    updateLastMessage({
-      approval: {
-        ...(messages[messages.length - 1]?.approval as any),
-        approvalId,
-        status: approved ? "APPROVED" : "REJECTED",
-        ...(editedParameters ? { parameters: editedParameters } : {}),
-      },
+    updateApprovalById(approvalId, {
+      status: approved ? "APPROVED" : "REJECTED",
+      ...(editedParameters ? { parameters: editedParameters } : {}),
     });
 
     try {
-      await runApi.resolveApprovalStream(
-        approvalId,
-        { action, approved, editedParameters },
+      await chatApi.approve(
+        {
+          approvalId,
+          approved,
+          action,
+          editedParameters: editedParameters ?? {},
+        },
         buildStreamCallbacks(abortController.signal),
         abortController.signal,
       );
     } catch (err) {
       if (!abortController.signal.aborted) {
+        updateApprovalById(approvalId, { status: "PENDING" });
         const message =
           err instanceof Error ? err.message : "Failed to resolve approval.";
         setError(message);
@@ -235,6 +394,7 @@ const ChatPage: React.FC = () => {
       setIsResolvingApproval(false);
       setIsLoading(false);
       completeStatusSteps("completed");
+      queryClient.invalidateQueries({ queryKey: approvalKeys.pending });
     }
   };
 
@@ -359,20 +519,61 @@ const ChatPage: React.FC = () => {
       return;
     }
 
+    let isCurrent = true;
+
     if (currentChatId === chatId && messages.length > 0) {
       setIsFetchingThread(false);
-      return;
+      const hasPendingInState = messages.some(
+        (m) => m.approval?.status === "PENDING",
+      );
+      if (!hasPendingInState) {
+        approvalApi
+          .listPending()
+          .then((pendingApprovals) => {
+            if (!isCurrent) return;
+            const matching = findPendingApprovalForChat(
+              pendingApprovals,
+              chatId,
+            );
+            if (matching) {
+              setMessages(
+                mergeApprovalIntoMessages(
+                  messages,
+                  toApprovalPayload(matching),
+                  matching.createdAt,
+                ),
+              );
+            }
+          })
+          .catch(() => {
+            // ignore background approval sync failure
+          });
+      }
+      return () => {
+        isCurrent = false;
+      };
     }
 
-    let isCurrent = true;
     setIsFetchingThread(true);
     setError(null);
 
     const loadThread = async () => {
       try {
-        const chatThread = await chatApi.getChatById(chatId);
+        const [chatThread, pendingApprovals] = await Promise.all([
+          chatApi.getChatById(chatId),
+          approvalApi.listPending().catch(() => [] as AgentApprovalDTO[]),
+        ]);
         if (isCurrent && chatThread) {
-          setCurrentChat(chatThread.chatId, chatThread.messages || []);
+          const matching = findPendingApprovalForChat(pendingApprovals, chatId);
+          const baseMessages = chatThread.messages || [];
+          const loadedMessages = matching
+            ? mergeApprovalIntoMessages(
+                baseMessages,
+                toApprovalPayload(matching),
+                matching.createdAt,
+              )
+            : baseMessages;
+          setCurrentChat(chatThread.chatId, loadedMessages);
         }
       } catch (err) {
         if (isCurrent) {
@@ -395,66 +596,93 @@ const ChatPage: React.FC = () => {
     return () => {
       isCurrent = false;
     };
-  }, [chatId, setCurrentChat, clearCurrentChat, location.state]);
+  }, [chatId, setCurrentChat, setMessages, clearCurrentChat, location.state]);
 
   return (
-    <div className="flex-1 flex flex-col min-h-[calc(100vh-7rem)] p-6 md:p-8 w-full max-w-6xl mx-auto">
+    <div className="flex-1 flex flex-col w-full min-h-[calc(100vh-7rem)]">
       <motion.div
         initial={{ opacity: 0, y: 12 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.35, ease: "easeOut" }}
-        className="flex-1 overflow-y-auto space-y-4 scrollbar-none pb-4"
+        className="flex-1 w-full px-4 sm:px-6 md:px-8 pt-4 sm:pt-6 md:pt-8 pb-4"
       >
-        {isFetchingThread ? (
-          <ChatMessageSkeleton />
-        ) : (
-          <>
-            {messages.map((msg, index) =>
-              msg.role === "assistant" ? (
-                <AssistantMessage
-                  key={msg._id || index}
-                  message={msg}
-                  onResolveApproval={handleResolveApproval}
-                  isResolvingApproval={isResolvingApproval}
-                />
-              ) : (
-                <UserMessage key={msg._id || index} message={msg} />
-              ),
-            )}
+        <div className="w-full max-w-6xl mx-auto space-y-4">
+          {isFetchingThread ? (
+            <ChatMessageSkeleton />
+          ) : (
+            <>
+              {messages.map((msg, index) => {
+                if (msg.role === "assistant") {
+                  return (
+                    <AssistantMessage
+                      key={msg._id || index}
+                      message={msg}
+                      onResolveApproval={handleResolveApproval}
+                      isResolvingApproval={isResolvingApproval}
+                    />
+                  );
+                }
 
-            {isLoading && messages[messages.length - 1]?.role !== "assistant" && (
-              <div className="bg-muted text-foreground mr-auto w-fit max-w-3xl rounded-2xl p-4 text-sm shadow-sm">
-                <div className="flex items-center space-x-2 text-muted-foreground py-1">
-                  <div className="h-2 w-2 rounded-full bg-current animate-bounce [animation-delay:-0.3s]" />
-                  <div className="h-2 w-2 rounded-full bg-current animate-bounce [animation-delay:-0.15s]" />
-                  <div className="h-2 w-2 rounded-full bg-current animate-bounce" />
+                const msgKey = msg._id || `user-msg-${index}`;
+                return (
+                  <div
+                    key={msgKey}
+                    data-checkpoint-id={msg.role === "user" ? msgKey : undefined}
+                    ref={(el) => {
+                      if (msg.role !== "user") return;
+                      if (el) {
+                        userMessageRefs.current.set(msgKey, el);
+                      } else {
+                        userMessageRefs.current.delete(msgKey);
+                      }
+                    }}
+                  >
+                    <UserMessage message={msg} />
+                  </div>
+                );
+              })}
+
+              {isLoading && messages[messages.length - 1]?.role !== "assistant" && (
+                <div className="bg-muted text-foreground mr-auto w-fit max-w-3xl rounded-2xl p-4 text-sm shadow-sm">
+                  <div className="flex items-center space-x-2 text-muted-foreground py-1">
+                    <div className="h-2 w-2 rounded-full bg-current animate-bounce [animation-delay:-0.3s]" />
+                    <div className="h-2 w-2 rounded-full bg-current animate-bounce [animation-delay:-0.15s]" />
+                    <div className="h-2 w-2 rounded-full bg-current animate-bounce" />
+                  </div>
                 </div>
-              </div>
-            )}
+              )}
 
-            {error && (
-              <div className="p-3 text-sm text-destructive bg-destructive/10 border border-destructive/20 rounded-xl">
-                {error}
-              </div>
-            )}
+              {error && (
+                <div className="p-3 text-sm text-destructive bg-destructive/10 border border-destructive/20 rounded-xl">
+                  {error}
+                </div>
+              )}
 
-            {messages.length === 0 && !isLoading && !error && (
-              <div className="text-muted-foreground text-center py-12">
-                {chatId
-                  ? "No messages found for this thread."
-                  : "Start a new conversation by sending a prompt below."}
-              </div>
-            )}
-          </>
-        )}
+              {messages.length === 0 && !isLoading && !error && (
+                <div className="text-muted-foreground text-center py-12">
+                  {chatId
+                    ? "No messages found for this thread."
+                    : "Start a new conversation by sending a prompt below."}
+                </div>
+              )}
+            </>
+          )}
 
-        <div ref={messagesEndRef} />
+          <div ref={messagesEndRef} />
+        </div>
       </motion.div>
 
-      <div className="sticky bottom-0 bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/80 pt-4 mt-auto w-[90%] max-w-4xl mx-auto z-10">
+      <MessageCheckpointStepper
+        checkpoints={userCheckpoints}
+        activeId={activeCheckpointId}
+        onSelect={handleSelectCheckpoint}
+      />
+
+      <div className="sticky bottom-0 bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/80 px-4 sm:px-6 md:px-8 pt-4 pb-4 sm:pb-6 mt-auto w-full z-10">
         <motion.div
           layoutId="shared-prompt-input"
           transition={{ type: "spring", stiffness: 300, damping: 30 }}
+          className="w-full max-w-4xl mx-auto"
         >
           <PromptInput
             value={prompt}

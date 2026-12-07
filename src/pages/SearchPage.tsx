@@ -1,4 +1,10 @@
-import React, { useState, useEffect, useCallback, useMemo } from "react";
+import React, {
+  useState,
+  useEffect,
+  useCallback,
+  useMemo,
+  useRef,
+} from "react";
 import { useSearchParams, useNavigate } from "react-router-dom";
 import { motion, AnimatePresence } from "motion/react";
 import { AlertCircle, RefreshCw, Sparkles, Inbox } from "lucide-react";
@@ -6,10 +12,46 @@ import PromptInput, { PromptMode } from "../components/PromptInput";
 import SearchResultCard from "../components/search/SearchResultCard";
 import { Alert, AlertDescription } from "../components/ui/alert";
 import { Button } from "../components/ui/button";
+import {
+  Pagination,
+  PaginationContent,
+  PaginationEllipsis,
+  PaginationItem,
+  PaginationLink,
+  PaginationNext,
+  PaginationPrevious,
+} from "../components/ui/pagination";
 import Skeleton from "../components/ui/Skeleton";
 import { searchApi } from "../api";
 import { useChatStore } from "../store";
 import type { SearchResultItem } from "../types";
+
+const PAGE_LIMIT = 10;
+
+function getPaginationItems(
+  currentPage: number,
+  totalPages: number,
+): Array<number | "ellipsis"> {
+  if (totalPages <= 7) {
+    return Array.from({ length: totalPages }, (_, i) => i + 1);
+  }
+
+  const items: Array<number | "ellipsis"> = [1];
+  const left = Math.max(2, currentPage - 1);
+  const right = Math.min(totalPages - 1, currentPage + 1);
+
+  if (left > 2) {
+    items.push("ellipsis");
+  }
+  for (let p = left; p <= right; p += 1) {
+    items.push(p);
+  }
+  if (right < totalPages - 1) {
+    items.push("ellipsis");
+  }
+  items.push(totalPages);
+  return items;
+}
 
 export const SearchPage: React.FC = () => {
   const [searchParams, setSearchParams] = useSearchParams();
@@ -17,23 +59,30 @@ export const SearchPage: React.FC = () => {
   const { clearCurrentChat } = useChatStore();
 
   const queryParam = searchParams.get("q") || "";
+  const rawPage = Number(searchParams.get("page") || "1");
+  const currentPage =
+    Number.isFinite(rawPage) && rawPage >= 1 ? Math.floor(rawPage) : 1;
+
   const [inputVal, setInputVal] = useState(queryParam);
   const [currentMode, setCurrentMode] = useState<PromptMode>("search");
 
   const [results, setResults] = useState<SearchResultItem[]>([]);
+  const [total, setTotal] = useState<number>(0);
   const [isLoading, setIsLoading] = useState<boolean>(false);
   const [error, setError] = useState<string | null>(null);
+  const scrollContainerRef = useRef<HTMLDivElement | null>(null);
 
   // Sync input value whenever url queryParam changes
   useEffect(() => {
     setInputVal(queryParam);
   }, [queryParam]);
 
-  // Execute search when queryParam changes
-  const performSearch = useCallback(async (q: string) => {
+  // Execute search when queryParam or currentPage changes
+  const performSearch = useCallback(async (q: string, page: number) => {
     const trimmed = q.trim();
     if (!trimmed) {
       setResults([]);
+      setTotal(0);
       setIsLoading(false);
       setError(null);
       return;
@@ -43,10 +92,16 @@ export const SearchPage: React.FC = () => {
     setError(null);
 
     try {
-      const data = await searchApi.search({ query: trimmed, limit: 20 });
+      const data = await searchApi.search({
+        query: trimmed,
+        limit: PAGE_LIMIT,
+        page,
+      });
       setResults(data.results || []);
+      setTotal(data.total ?? 0);
     } catch (err) {
-      const msg = err instanceof Error ? err.message : "Failed to execute search";
+      const msg =
+        err instanceof Error ? err.message : "Failed to execute search";
       setError(msg);
       console.error("Search error:", err);
     } finally {
@@ -55,12 +110,22 @@ export const SearchPage: React.FC = () => {
   }, []);
 
   useEffect(() => {
+    const container = scrollContainerRef.current;
+    if (container) {
+      if (typeof container.scrollTo === "function") {
+        container.scrollTo({ top: 0, behavior: "smooth" });
+      } else {
+        container.scrollTop = 0;
+      }
+    }
+
     if (queryParam) {
-      performSearch(queryParam);
+      performSearch(queryParam, currentPage);
     } else {
       setResults([]);
+      setTotal(0);
     }
-  }, [queryParam, performSearch]);
+  }, [queryParam, currentPage, performSearch]);
 
   // Handle submit from PromptInput
   const handleSubmit = (text: string) => {
@@ -71,9 +136,28 @@ export const SearchPage: React.FC = () => {
       clearCurrentChat();
       navigate("/chat", { state: { initialPrompt: trimmed } });
     } else {
-      setSearchParams({ q: trimmed });
+      setSearchParams({ q: trimmed, page: "1" });
     }
   };
+
+  const totalPages = Math.max(1, Math.ceil(total / PAGE_LIMIT));
+
+  const handlePageChange = (nextPage: number) => {
+    if (
+      isLoading ||
+      nextPage < 1 ||
+      nextPage > totalPages ||
+      nextPage === currentPage
+    ) {
+      return;
+    }
+    setSearchParams({ q: queryParam, page: String(nextPage) });
+  };
+
+  const paginationItems = useMemo(
+    () => getPaginationItems(currentPage, totalPages),
+    [currentPage, totalPages],
+  );
 
   // Sort results by relevance score
   const sortedResults = useMemo(() => {
@@ -81,9 +165,12 @@ export const SearchPage: React.FC = () => {
   }, [results]);
 
   return (
-    <div className="flex flex-1 flex-col w-full h-full min-h-0 overflow-y-auto">
+    <div
+      ref={scrollContainerRef}
+      className="flex flex-1 flex-col w-full h-full min-h-0 overflow-y-auto"
+    >
       {/* Top Floating / Sticky Header with animated input */}
-      <div className="sticky top-0 z-20 w-full bg-background/95 backdrop-blur border-b border-border/40 py-4 px-4 sm:px-6">
+      <div className="sticky top-0 z-20 w-full bg-background/95 backdrop-blur border-b border-border/40 py-4 pb-4 sm:px-6">
         <div className="max-w-4xl mx-auto flex flex-col items-center gap-3">
           <motion.div
             layoutId="shared-prompt-input"
@@ -104,14 +191,17 @@ export const SearchPage: React.FC = () => {
       </div>
 
       {/* Main Results Container */}
-      <main className="flex-1 w-full max-w-4xl mx-auto px-4 sm:px-6 py-6">
+      <main className="flex-1 w-full max-w-7xl mx-auto px-4 sm:px-6 py-6">
         {/* Error State */}
         {error && (
           <motion.div
             initial={{ opacity: 0, y: 10 }}
             animate={{ opacity: 1, y: 0 }}
           >
-            <Alert variant="destructive" className="flex items-center justify-between p-4">
+            <Alert
+              variant="destructive"
+              className="flex items-center justify-between p-4"
+            >
               <div className="flex items-center gap-3">
                 <AlertCircle className="h-5 w-5 flex-shrink-0" />
                 <AlertDescription className="text-sm">{error}</AlertDescription>
@@ -120,7 +210,7 @@ export const SearchPage: React.FC = () => {
                 type="button"
                 size="sm"
                 variant="destructive"
-                onClick={() => performSearch(queryParam)}
+                onClick={() => performSearch(queryParam, currentPage)}
                 className="gap-1.5 h-8 text-xs font-medium shrink-0 ml-4"
               >
                 <RefreshCw className="h-3.5 w-3.5" />
@@ -174,12 +264,74 @@ export const SearchPage: React.FC = () => {
             <AnimatePresence mode="popLayout">
               {sortedResults.map((result, idx) => (
                 <SearchResultCard
-                  key={result.id || `${result.metadata.url}-${result.metadata.chunkIndex}-${idx}`}
+                  key={
+                    result.id ||
+                    `${result.metadata.url}-${result.metadata.chunkIndex}-${idx}`
+                  }
                   result={result}
                   index={idx}
                 />
               ))}
             </AnimatePresence>
+
+            {totalPages > 1 && (
+              <Pagination className="mt-4 pt-2">
+                <PaginationContent>
+                  <PaginationItem>
+                    <PaginationPrevious
+                      href="#"
+                      aria-disabled={currentPage <= 1}
+                      className={
+                        currentPage <= 1
+                          ? "pointer-events-none opacity-50"
+                          : undefined
+                      }
+                      onClick={(e) => {
+                        e.preventDefault();
+                        handlePageChange(currentPage - 1);
+                      }}
+                    />
+                  </PaginationItem>
+
+                  {paginationItems.map((item, idx) =>
+                    item === "ellipsis" ? (
+                      <PaginationItem key={`ellipsis-${idx}`}>
+                        <PaginationEllipsis />
+                      </PaginationItem>
+                    ) : (
+                      <PaginationItem key={item}>
+                        <PaginationLink
+                          href="#"
+                          isActive={item === currentPage}
+                          onClick={(e) => {
+                            e.preventDefault();
+                            handlePageChange(item);
+                          }}
+                        >
+                          {item}
+                        </PaginationLink>
+                      </PaginationItem>
+                    ),
+                  )}
+
+                  <PaginationItem>
+                    <PaginationNext
+                      href="#"
+                      aria-disabled={currentPage >= totalPages}
+                      className={
+                        currentPage >= totalPages
+                          ? "pointer-events-none opacity-50"
+                          : undefined
+                      }
+                      onClick={(e) => {
+                        e.preventDefault();
+                        handlePageChange(currentPage + 1);
+                      }}
+                    />
+                  </PaginationItem>
+                </PaginationContent>
+              </Pagination>
+            )}
           </motion.div>
         )}
 
@@ -193,10 +345,12 @@ export const SearchPage: React.FC = () => {
             <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-muted/80 text-muted-foreground mb-4">
               <Inbox className="h-6 w-6" />
             </div>
-            <h3 className="text-base font-medium text-foreground">No matches found</h3>
+            <h3 className="text-base font-medium text-foreground">
+              No matches found
+            </h3>
             <p className="mt-1.5 max-w-sm text-sm text-muted-foreground">
-              We couldn&apos;t find any indexed knowledge chunks matching &quot;{queryParam}&quot;.
-              Try adjusting your query.
+              We couldn&apos;t find any indexed knowledge chunks matching &quot;
+              {queryParam}&quot;. Try adjusting your query.
             </p>
           </motion.div>
         )}
@@ -211,9 +365,12 @@ export const SearchPage: React.FC = () => {
             <div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-primary/10 text-primary mb-4">
               <Sparkles className="h-7 w-7" />
             </div>
-            <h2 className="text-lg font-medium text-foreground">Semantic Search</h2>
+            <h2 className="text-lg font-medium text-foreground">
+              Semantic Search
+            </h2>
             <p className="mt-1 text-sm max-w-md">
-              Search through crawled websites and documentation indexed in your Qdrant vector database.
+              Search through crawled websites and documentation indexed in your
+              Qdrant vector database.
             </p>
           </motion.div>
         )}

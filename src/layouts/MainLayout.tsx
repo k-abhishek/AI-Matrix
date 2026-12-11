@@ -12,6 +12,7 @@ import MobileNav from "./MobileNav";
 import BackgroundOverlay from "../components/BackgroundOverlay";
 import ApprovalInbox from "../components/approvals/ApprovalInbox";
 import { usePendingApprovals } from "../hooks/useApprovals";
+import { useAuthContext } from "../context/AuthContext";
 
 export interface MainLayoutProps {
   children?: React.ReactNode;
@@ -24,6 +25,8 @@ export const MainLayout: React.FC<MainLayoutProps> = ({ children }) => {
   const [isApprovalsOpen, setIsApprovalsOpen] = useState<boolean>(false);
   const { data: pendingApprovals = [] } = usePendingApprovals();
   const pendingCount = pendingApprovals.filter((a) => a.status === "PENDING").length;
+  const { orgName, orgId, userId } = useAuthContext();
+  const workspaceLabel = orgName || orgId || userId || "Workspace";
 
   return (
     <div className="flex h-screen w-full overflow-hidden bg-sidebar font-sans antialiased">
@@ -65,8 +68,11 @@ export const MainLayout: React.FC<MainLayoutProps> = ({ children }) => {
                   <span className="font-semibold text-sm tracking-tight text-foreground truncate">
                     Matrix
                   </span>
-                  <span className="text-[11px] text-muted-foreground mt-0.5 truncate">
-                    Workspace
+                  <span
+                    className="text-[11px] text-muted-foreground mt-0.5 truncate"
+                    title={workspaceLabel}
+                  >
+                    {workspaceLabel}
                   </span>
                 </div>
               </Link>

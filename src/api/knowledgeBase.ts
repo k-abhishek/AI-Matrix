@@ -4,7 +4,11 @@ import type {
   KnowledgeBaseDTO,
   KnowledgeDocumentDTO,
   CreateKnowledgeBaseDTO,
+  CreateKnowledgeBaseWithCrawlerDTO,
+  CreateKnowledgeBaseWithCrawlerResponse,
   IngestTextDocumentDTO,
+  RetrievedKnowledgeChunk,
+  TestRetrievalRequest,
   Crawler,
   CreateCrawlerDto,
   UpdateCrawlerDto,
@@ -27,6 +31,36 @@ export const kbApi = {
   create: async (dto: CreateKnowledgeBaseDTO): Promise<KnowledgeBaseDTO> => {
     const res = await apiClient.post<ApiResponse<KnowledgeBaseDTO>>('/knowledge-bases', dto);
     return res.data!;
+  },
+
+  createWithCrawler: async (
+    dto: CreateKnowledgeBaseWithCrawlerDTO
+  ): Promise<CreateKnowledgeBaseWithCrawlerResponse> => {
+    const res = await apiClient.post<ApiResponse<CreateKnowledgeBaseWithCrawlerResponse>>(
+      '/knowledge-bases/crawl',
+      dto
+    );
+    return res.data!;
+  },
+
+  startCrawl: async (kbId: string, full = false): Promise<StartCrawlResponse> => {
+    return apiClient.post<StartCrawlResponse>(
+      `/knowledge-bases/${encodeURIComponent(kbId)}/crawl/start`,
+      { full }
+    );
+  },
+
+  cancelCrawl: async (kbId: string): Promise<{ success: boolean; message: string }> => {
+    return apiClient.post<{ success: boolean; message: string }>(
+      `/knowledge-bases/${encodeURIComponent(kbId)}/crawl/cancel`
+    );
+  },
+
+  listCrawlRuns: async (kbId: string): Promise<CrawlRun[]> => {
+    const res = await apiClient.get<ApiResponse<CrawlRun[]>>(
+      `/knowledge-bases/${encodeURIComponent(kbId)}/crawl/runs`
+    );
+    return res.data || [];
   },
 
   list: async (): Promise<KnowledgeBaseDTO[]> => {
@@ -72,19 +106,83 @@ export const kbApi = {
     return res.data!;
   },
 
+  uploadFile: async (
+    kbId: string,
+    dto: { title: string; fileName: string; mimeType: string; contentBase64: string; uri?: string }
+  ): Promise<any> => {
+    const res = await apiClient.post<ApiResponse<any>>(
+      `/knowledge-bases/${kbId}/documents/upload`,
+      dto
+    );
+    return res.data!;
+  },
+
+  listDocumentVersions: async (kbId: string, docId: string): Promise<any[]> => {
+    const res = await apiClient.get<ApiResponse<any[]>>(
+      `/knowledge-bases/${kbId}/documents/${docId}/versions`
+    );
+    return res.data || [];
+  },
+
+  reprocessDocument: async (kbId: string, docId: string): Promise<any> => {
+    const res = await apiClient.post<ApiResponse<any>>(
+      `/knowledge-bases/${kbId}/documents/${docId}/reprocess`,
+      {}
+    );
+    return res.data!;
+  },
+
+  reindex: async (kbId: string): Promise<any> => {
+    const res = await apiClient.post<ApiResponse<any>>(
+      `/knowledge-bases/${kbId}/reindex`,
+      {}
+    );
+    return res.data!;
+  },
+
+  getIndexingHealth: async (kbId: string): Promise<any> => {
+    const res = await apiClient.get<ApiResponse<any>>(
+      `/knowledge-bases/${kbId}/indexing-health`
+    );
+    return res.data!;
+  },
+
+  listMembers: async (kbId: string): Promise<any[]> => {
+    const res = await apiClient.get<ApiResponse<any[]>>(
+      `/knowledge-bases/${kbId}/members`
+    );
+    return res.data || [];
+  },
+
+  grantMember: async (
+    kbId: string,
+    userId: string,
+    role: 'OWNER' | 'ADMIN' | 'EDITOR' | 'VIEWER'
+  ): Promise<any> => {
+    const res = await apiClient.post<ApiResponse<any>>(
+      `/knowledge-bases/${kbId}/members`,
+      { userId, role }
+    );
+    return res.data!;
+  },
+
+  revokeMember: async (kbId: string, userId: string): Promise<void> => {
+    await apiClient.delete(`/knowledge-bases/${kbId}/members/${encodeURIComponent(userId)}`);
+  },
+
   deleteDocument: async (kbId: string, docId: string): Promise<void> => {
     await apiClient.delete(`/knowledge-bases/${kbId}/documents/${docId}`);
   },
 
   testRetrieval: async (
     kbId: string,
-    body: { query: string; topK?: number; scoreThreshold?: number; metadataFilters?: Record<string, unknown> }
-  ): Promise<unknown> => {
-    const res = await apiClient.post<ApiResponse<unknown>>(
-      `/knowledge-bases/${kbId}/test-retrieval`,
+    body: TestRetrievalRequest
+  ): Promise<RetrievedKnowledgeChunk[]> => {
+    const res = await apiClient.post<ApiResponse<RetrievedKnowledgeChunk[]>>(
+      `/knowledge-bases/${encodeURIComponent(kbId)}/test-retrieval`,
       body
     );
-    return res.data;
+    return res.data || [];
   },
 };
 

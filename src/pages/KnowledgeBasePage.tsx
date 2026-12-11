@@ -1,4 +1,5 @@
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
+import { toast } from "sonner";
 import { useNavigate } from "react-router-dom";
 import Card from "../components/ui/Card";
 import StatusBadge from "../components/ui/StatusBadge";
@@ -7,8 +8,13 @@ import ErrorMessage from "../components/ui/ErrorMessage";
 import { Button } from "../components/ui/button";
 import { Input } from "../components/ui/input";
 import PageHeader from "../components/ui/PageHeader";
-import { CreateCrawlerModal } from "../components/crawler/CreateCrawlerModal";
-import { useCrawlers, useCrawlerMetrics } from "../hooks/useKnowledgeBase";
+import { CreateKnowledgeBaseModal } from "../components/knowledge-base/CreateKnowledgeBaseModal";
+import {
+  useCrawlers,
+  useCrawlerMetrics,
+  useKnowledgeBases,
+} from "../hooks/useKnowledgeBase";
+import { sanitizeInput } from "../utils/sanitize";
 import {
   BookOpen,
   Search,
@@ -18,9 +24,10 @@ import {
   Plus,
   Globe,
   Clock,
+  Database,
 } from "lucide-react";
 import { formatDate, formatBytes } from "../utils/helpers";
-import type { Crawler } from "../types";
+import type { Crawler, KnowledgeBaseDTO } from "../types";
 
 const CrawlerCardItem: React.FC<{
   crawler: Crawler;
@@ -118,57 +125,38 @@ const CrawlerCardItem: React.FC<{
   );
 };
 
-const knowledgeArticles = [
-  {
-    title: "Getting Started with the AI Platform",
-    category: "Introduction",
-    description:
-      "Learn how to configure your workspace, connect APIs, and initiate your first model runs.",
-  },
-  {
-    title: "Prompt Engineering & System Directives",
-    category: "Guides",
-    description:
-      "Best practices for writing effective prompts, structuring multi-turn dialogues, and managing tokens.",
-  },
-  {
-    title: "Retrieval Augmented Generation (RAG)",
-    category: "Architecture",
-    description:
-      "How to index documents, generate embeddings, and build grounded semantic search workflows.",
-  },
-];
-
 export const KnowledgeBasePage: React.FC = () => {
   const navigate = useNavigate();
   const [searchQuery, setSearchQuery] = useState("");
-  const [isCreateModalOpen, setIsCreateModalOpen] = useState(false);
+  const [isCreateKbModalOpen, setIsCreateKbModalOpen] = useState(false);
 
   const {
-    data: crawlers,
-    isLoading: isCrawlersLoading,
-    error: crawlersError,
-  } = useCrawlers();
+    data: knowledgeBases,
+    isLoading: isKbsLoading,
+    error: kbsError,
+  } = useKnowledgeBases();
 
-  const filteredCrawlers = (crawlers || []).filter((crawler) => {
-    if (!searchQuery.trim()) return true;
-    const query = searchQuery.toLowerCase();
-    return (
-      crawler.name.toLowerCase().includes(query) ||
-      crawler.sitemapUrl.toLowerCase().includes(query) ||
-      (crawler.baseUrl && crawler.baseUrl.toLowerCase().includes(query))
-    );
-  });
+  useEffect(() => {
+    if (kbsError) {
+      toast.error(
+        (kbsError as Error)?.message || "Failed to fetch knowledge bases",
+      );
+    }
+  }, [kbsError]);
 
-  const filteredArticles = knowledgeArticles.filter((article) => {
-    if (!searchQuery.trim()) return true;
-    const query = searchQuery.toLowerCase();
-    return (
-      article.title.toLowerCase().includes(query) ||
-      article.description.toLowerCase().includes(query) ||
-      article.category.toLowerCase().includes(query)
-    );
-  });
+  const normalizedQuery = sanitizeInput(searchQuery).toLowerCase();
+
+  const filteredKnowledgeBases = (knowledgeBases || []).filter(
+    (kb: KnowledgeBaseDTO) => {
+      if (!normalizedQuery) return true;
+      return (
+        kb.name.toLowerCase().includes(normalizedQuery) ||
+        (kb.description &&
+          kb.description.toLowerCase().includes(normalizedQuery)) ||
+        kb.scope.toLowerCase().includes(normalizedQuery)
+      );
+    },
+  );
 
   return (
     <div className="flex-1 p-6 md:p-8 space-y-10 max-w-6xl mx-auto w-full">
@@ -180,7 +168,7 @@ export const KnowledgeBasePage: React.FC = () => {
         description="Manage knowledge base to index online documentation and knowledge resources directly into your vector database for AI search and RAG workflows."
       />
 
-      {/* Search Input & Add Crawler Button */}
+      {/* Search Input & Action Buttons */}
       <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3">
         <div className="relative flex-1 max-w-lg">
           <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground z-10" />
@@ -188,115 +176,128 @@ export const KnowledgeBasePage: React.FC = () => {
             type="text"
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
-            placeholder="Search crawlers and documentation..."
+            placeholder="Search knowledge bases, crawlers, and docs..."
             className="pl-10"
           />
         </div>
 
-        {/* Button to the right of input */}
-        <Button onClick={() => setIsCreateModalOpen(true)} className="shrink-0">
+        <Button
+          onClick={() => setIsCreateKbModalOpen(true)}
+          className="shrink-0"
+        >
           <Plus className="h-4 w-4" />
-          <span>Add Crawler</span>
+          <span>New Knowledge Base</span>
         </Button>
       </div>
 
-      {/* Crawlers Section */}
+      {/* Knowledge Bases Section (/api/knowledge-bases) */}
       <div className="space-y-4">
         <div className="flex items-center justify-between">
           <h2 className="text-lg font-semibold tracking-tight text-foreground flex items-center gap-2">
-            <Globe className="h-4 w-4 text-primary" />
-            Registered Knowledge Base ({filteredCrawlers.length})
+            <Database className="h-4 w-4 text-primary" />
+            Knowledge Bases ({filteredKnowledgeBases.length})
           </h2>
         </div>
 
-        {isCrawlersLoading ? (
-          <div className="flex justify-center p-12">
+        {isKbsLoading ? (
+          <div className="flex justify-center p-8">
             <LoadingSpinner />
           </div>
-        ) : crawlersError ? (
+        ) : kbsError ? (
           <ErrorMessage
             message={
-              (crawlersError as Error)?.message || "Failed to fetch crawlers"
+              (kbsError as Error)?.message || "Failed to fetch knowledge bases"
             }
           />
-        ) : filteredCrawlers.length > 0 ? (
+        ) : filteredKnowledgeBases.length > 0 ? (
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-            {filteredCrawlers.map((crawler) => (
-              <CrawlerCardItem
-                key={crawler.id}
-                crawler={crawler}
-                onClick={() => navigate(`/knowledge-base/${crawler.id}`)}
-              />
+            {filteredKnowledgeBases.map((kb) => (
+              <Card
+                key={kb.id}
+                className="cursor-pointer transition-all hover:shadow-md hover:border-primary/50 group"
+              >
+                <div
+                  onClick={() => navigate(`/knowledge-base/kb/${kb.id}`)}
+                  className="flex flex-col h-full justify-between space-y-3"
+                >
+                    <div className="space-y-2">
+                      {/* <div className="flex items-center justify-between gap-2">
+                        <StatusBadge
+                          status={kb.scope}
+                          variant={kb.scope === "PLATFORM" ? "info" : "success"}
+                        />
+                        <StatusBadge
+                          status={kb.status}
+                          variant={
+                            kb.status === "ACTIVE" ? "success" : "warning"
+                          }
+                        />
+                      </div> */}
+                      <h3 className="font-semibold text-sm text-foreground leading-snug">
+                        {kb.name}
+                      </h3>
+                      <p className="text-[11px] font-mono text-muted-foreground truncate">
+                        {kb.scope}
+                      </p>
+                      {(kb as any).crawlers?.[0] && (
+                        <p className="text-xs text-primary/90 truncate inline-flex items-center gap-1">
+                          <Globe className="h-3 w-3 shrink-0" />
+                          <span className="truncate">
+                            {(kb as any).crawlers[0].baseUrl}
+                          </span>
+                        </p>
+                      )}
+                      {kb.description && (
+                        <p className="text-xs text-muted-foreground line-clamp-2">
+                          {kb.description}
+                        </p>
+                      )}
+                    </div>
+
+                    <div className="pt-2 border-t border-border flex items-center justify-between text-xs text-muted-foreground">
+                      <span>
+                        {kb._count?.documents ?? 0} docs
+                        {(kb as any).crawlers?.[0]?.crawlRuns?.[0]
+                          ? ` · ${(kb as any).crawlers[0].crawlRuns[0].status}`
+                          : ""}
+                      </span>
+                      <span className="text-primary font-medium inline-flex items-center gap-1 group-hover:translate-x-0.5 transition-transform">
+                        View Details
+                        <ArrowRight className="h-3.5 w-3.5" />
+                      </span>
+                    </div>
+                  </div>
+                </Card>
             ))}
           </div>
         ) : (
-          <div className="rounded-xl border border-dashed border-border bg-card/50 p-8 text-center space-y-3">
-            <div className="mx-auto flex h-10 w-10 items-center justify-center rounded-full bg-primary/10 text-primary">
-              <Globe className="h-5 w-5" />
-            </div>
-            <div className="space-y-1">
-              <h3 className="text-sm font-semibold text-foreground">
-                No Crawlers Configured
-              </h3>
-              <p className="text-xs text-muted-foreground max-w-sm mx-auto">
-                {searchQuery
-                  ? "No crawlers match your search query."
-                  : "Get started by creating your first crawler to ingest website data into the vector database."}
-              </p>
-            </div>
-            {!searchQuery && (
-              <Button onClick={() => setIsCreateModalOpen(true)} size="sm">
+          <div className="rounded-xl border border-dashed border-border bg-card/50 p-6 text-center space-y-2">
+            <p className="text-xs text-muted-foreground">
+              {normalizedQuery
+                ? "No knowledge bases match your search query."
+                : "No knowledge bases found. Create one to ingest documents and test guardrail-verified retrieval."}
+            </p>
+            {!normalizedQuery && (
+              <Button
+                variant="outline"
+                size="sm"
+                onClick={() => setIsCreateKbModalOpen(true)}
+              >
                 <Plus className="h-3.5 w-3.5" />
-                <span>Add Your First Crawler</span>
+                <span>Create Knowledge Base</span>
               </Button>
             )}
           </div>
         )}
+
       </div>
 
-      {/* Guides & Documentation Section */}
-      <div className="space-y-4 pt-4 border-t border-border">
-        <h2 className="text-lg font-semibold tracking-tight text-foreground flex items-center gap-2">
-          <BookOpen className="h-4 w-4 text-primary" />
-          Guides & Reference
-        </h2>
-
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-          {filteredArticles.map((article) => (
-            <Card key={article.title}>
-              <div className="flex flex-col h-full justify-between">
-                <div>
-                  <span className="inline-flex items-center gap-1 text-[11px] font-semibold text-primary uppercase tracking-wider">
-                    <Sparkles className="h-3 w-3" />
-                    {article.category}
-                  </span>
-                  <h3 className="mt-2 font-semibold text-sm text-foreground leading-snug">
-                    {article.title}
-                  </h3>
-                  <p className="mt-1.5 text-xs text-muted-foreground leading-relaxed">
-                    {article.description}
-                  </p>
-                </div>
-
-                <div className="mt-4 pt-3 border-t border-border flex items-center justify-between text-xs font-medium text-primary">
-                  <span className="flex items-center gap-1.5">
-                    <FileText className="h-3.5 w-3.5" />
-                    Read Guide
-                  </span>
-                  <ArrowRight className="h-3.5 w-3.5" />
-                </div>
-              </div>
-            </Card>
-          ))}
-        </div>
-      </div>
-
-      {/* Create Crawler Modal */}
-      <CreateCrawlerModal
-        open={isCreateModalOpen}
-        onOpenChange={setIsCreateModalOpen}
-        onSuccess={(crawler) => {
-          navigate(`/knowledge-base/${crawler.id}`);
+      {/* Create Knowledge Base Modal (supports Blank/Documents & Website Crawl) */}
+      <CreateKnowledgeBaseModal
+        open={isCreateKbModalOpen}
+        onOpenChange={setIsCreateKbModalOpen}
+        onSuccess={(kb) => {
+          navigate(`/knowledge-base/kb/${kb.id}`);
         }}
       />
     </div>

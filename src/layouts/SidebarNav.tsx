@@ -8,10 +8,13 @@ import {
   User,
   Plug,
   Bot,
+  ShieldCheck,
 } from "lucide-react";
 import { cn } from "../utils/cn";
 import { SearchChatModal } from "../components/chat/SearchChatModal";
 import { useChatStore } from "../store";
+import { useAuthContext } from "../context/AuthContext";
+import { isOrgAdmin } from "../utils/agentHelpers";
 import { SidebarNavItem, SidebarChatSection } from "./sidebar";
 
 export interface NavItem {
@@ -69,6 +72,8 @@ export const SidebarNav: React.FC<SidebarNavProps> = ({
   const location = useLocation();
   const navigate = useNavigate();
   const [isSearchOpen, setIsSearchOpen] = useState(false);
+  const { isOrganization, orgRole } = useAuthContext();
+  const canViewGuardrails = isOrgAdmin({ isOrganization, orgRole });
 
   const { chatList, isLoadingChatList, fetchChatList, deleteChat } =
     useChatStore();
@@ -95,6 +100,17 @@ export const SidebarNav: React.FC<SidebarNavProps> = ({
 
   const homeItem = navigationItems[0];
   const otherItems = navigationItems.slice(1);
+  const visibleItems = canViewGuardrails
+    ? [
+        ...otherItems.slice(0, 4),
+        {
+          title: "Guardrails",
+          href: "/guardrails",
+          icon: ShieldCheck,
+        },
+        ...otherItems.slice(4),
+      ]
+    : otherItems;
 
   return (
     <>
@@ -124,7 +140,7 @@ export const SidebarNav: React.FC<SidebarNavProps> = ({
         />
 
         {/* 3. Remaining Navigation Items */}
-        {otherItems.map((item) => (
+        {visibleItems.map((item) => (
           <SidebarNavItem
             key={item.href}
             title={item.title}

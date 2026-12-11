@@ -8,6 +8,15 @@ export interface AuthPermissionContext {
 }
 
 /**
+ * Returns true only when the user is in an organization workspace with an admin role.
+ */
+export function isOrgAdmin(auth: Pick<AuthPermissionContext, 'isOrganization' | 'orgRole'>): boolean {
+  if (!auth.isOrganization) return false;
+  const role = (auth.orgRole || '').toLowerCase();
+  return role === 'org:admin' || role === 'admin';
+}
+
+/**
  * Determines whether the current user can edit/manage/publish an agent
  * based on visibility and Clerk organization role.
  */

@@ -10,7 +10,20 @@ import { useChatStore } from '../store';
 import { approvalApi, chatApi } from '../api';
 
 vi.mock('../components/PromptInput', () => ({
-  default: () => <div data-testid="prompt-input" />,
+  default: ({
+    onSubmit,
+  }: {
+    onSubmit?: (text: string) => void;
+  }) => (
+    <div data-testid="prompt-input">
+      <button
+        type="button"
+        onClick={() => onSubmit?.('New user query')}
+      >
+        Send Test Query
+      </button>
+    </div>
+  ),
 }));
 
 describe('MessageCheckpointStepper', () => {
@@ -109,9 +122,135 @@ describe('MessageCheckpointStepper', () => {
     });
     await user.click(firstCheckpoint);
 
-    expect(scrollIntoViewMock).toHaveBeenCalledWith({
-      behavior: 'smooth',
-      block: 'center',
+    await waitFor(() => {
+      expect(scrollIntoViewMock).toHaveBeenCalledWith({
+        behavior: 'smooth',
+        block: 'start',
+      });
+    });
+  });
+
+  it('scrolls newly submitted user message straight to the top below header', async () => {
+    const user = userEvent.setup();
+    const scrollIntoViewMock = vi.fn();
+    Element.prototype.scrollIntoView = scrollIntoViewMock;
+
+    vi.spyOn(chatApi, 'getChatById').mockResolvedValue({
+      chatId: 'chat-cp-2',
+      messages: [
+        { _id: 'm1', role: 'user', content: 'Earlier question' },
+        { _id: 'a1', role: 'assistant', content: 'Earlier answer' },
+      ],
+    });
+    vi.spyOn(approvalApi, 'listPending').mockResolvedValue([]);
+    vi.spyOn(chatApi, 'streamMessage').mockResolvedValue(undefined);
+
+    const queryClient = new QueryClient({
+      defaultOptions: { queries: { retry: false } },
+    });
+
+    render(
+      <QueryClientProvider client={queryClient}>
+        <MemoryRouter initialEntries={['/chat/chat-cp-2']}>
+          <Routes>
+            <Route path="/chat/:chatId" element={<ChatPage />} />
+          </Routes>
+        </MemoryRouter>
+      </QueryClientProvider>
+    );
+
+    await waitFor(() => {
+      expect(screen.getByText('Earlier question')).toBeInTheDocument();
+    });
+
+    scrollIntoViewMock.mockClear();
+
+    await user.click(screen.getByRole('button', { name: 'Send Test Query' }));
+
+    await waitFor(() => {
+      expect(screen.getByText('New user query')).toBeInTheDocument();
+      expect(scrollIntoViewMock).toHaveBeenCalledWith({
+        behavior: 'smooth',
+        block: 'start',
+      });
+    });
+  });
+
+  it('auto-scrolls to keep streamed content in view when stream exceeds viewport', async () => {
+    const user = userEvent.setup();
+    const scrollIntoViewMock = vi.fn();
+    Element.prototype.scrollIntoView = scrollIntoViewMock;
+
+    // Simulate streamEndRef extending below window.innerHeight
+    vi.spyOn(HTMLElement.prototype, 'getBoundingClientRect').mockImplementation(function (
+      this: HTMLElement
+    ) {
+      if (this.className?.includes('scroll-mb-28')) {
+        return {
+          top: 900,
+          bottom: 1200,
+          left: 0,
+          right: 800,
+          width: 800,
+          height: 300,
+          x: 0,
+          y: 900,
+          toJSON: () => {},
+        };
+      }
+      return {
+        top: 0,
+        bottom: 100,
+        left: 0,
+        right: 800,
+        width: 800,
+        height: 100,
+        x: 0,
+        y: 0,
+        toJSON: () => {},
+      };
+    });
+
+    vi.spyOn(chatApi, 'getChatById').mockResolvedValue({
+      chatId: 'chat-cp-3',
+      messages: [
+        { _id: 'm1', role: 'user', content: 'Earlier question' },
+        { _id: 'a1', role: 'assistant', content: 'Earlier answer' },
+      ],
+    });
+    vi.spyOn(approvalApi, 'listPending').mockResolvedValue([]);
+    vi.spyOn(chatApi, 'streamMessage').mockImplementation(async (_req, callbacks) => {
+      await new Promise((r) => setTimeout(r, 30));
+      callbacks.onToken('Streaming chunk that grows past viewport');
+    });
+
+    const queryClient = new QueryClient({
+      defaultOptions: { queries: { retry: false } },
+    });
+
+    render(
+      <QueryClientProvider client={queryClient}>
+        <MemoryRouter initialEntries={['/chat/chat-cp-3']}>
+          <Routes>
+            <Route path="/chat/:chatId" element={<ChatPage />} />
+          </Routes>
+        </MemoryRouter>
+      </QueryClientProvider>
+    );
+
+    await waitFor(() => {
+      expect(screen.getByText('Earlier question')).toBeInTheDocument();
+    });
+
+    scrollIntoViewMock.mockClear();
+
+    await user.click(screen.getByRole('button', { name: 'Send Test Query' }));
+
+    await waitFor(() => {
+      expect(scrollIntoViewMock).toHaveBeenCalledWith({
+        behavior: 'smooth',
+        block: 'end',
+      });
     });
   });
 });

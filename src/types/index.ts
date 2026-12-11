@@ -1,4 +1,5 @@
 export * from './knowledgeBase';
+export * from './guardrails';
 export * from './ChatThread';
 export * from './search';
 export * from './connector';

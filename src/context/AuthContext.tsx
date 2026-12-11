@@ -3,6 +3,7 @@ import {
   useAuth as useClerkAuth,
   useUser as useClerkUser,
   useSession as useClerkSession,
+  useOrganization as useClerkOrganization,
   useClerk,
 } from '@clerk/react';
 import apiClient from '../api/client';
@@ -16,6 +17,7 @@ export interface AuthContextType {
   sessionStatus: string | null;
   userId: string | null;
   orgId: string | null;
+  orgName: string | null;
   orgRole: string | null;
   orgPermissions: string[];
   isOrganization: boolean;
@@ -46,6 +48,7 @@ const ClerkAuthConsumer: React.FC<{ children: React.ReactNode }> = ({ children }
   } = useClerkAuth();
   const { user } = useClerkUser();
   const { session } = useClerkSession();
+  const { organization } = useClerkOrganization();
   const clerk = useClerk();
   const [token, setToken] = useState<string | null>(null);
 
@@ -105,6 +108,7 @@ const ClerkAuthConsumer: React.FC<{ children: React.ReactNode }> = ({ children }
       sessionStatus: session?.status ?? null,
       userId: userId ?? null,
       orgId: orgId ?? null,
+      orgName: organization?.name ?? null,
       orgRole: orgRole ?? null,
       orgPermissions: [],
       isOrganization: Boolean(orgId),
@@ -114,7 +118,7 @@ const ClerkAuthConsumer: React.FC<{ children: React.ReactNode }> = ({ children }
       signOut,
       openUserProfile,
     }),
-    [isLoaded, isSignedIn, session?.status, userId, orgId, orgRole, has, user, token, getToken, signOut, openUserProfile]
+    [isLoaded, isSignedIn, session?.status, userId, orgId, organization?.name, orgRole, has, user, token, getToken, signOut, openUserProfile]
   );
 
   return <AuthContext.Provider value={contextValue}>{children}</AuthContext.Provider>;
@@ -132,6 +136,7 @@ const FallbackAuthProvider: React.FC<{ children: React.ReactNode }> = ({ childre
       sessionStatus: null,
       userId: null,
       orgId: null,
+      orgName: null,
       orgRole: null,
       orgPermissions: [],
       isOrganization: false,

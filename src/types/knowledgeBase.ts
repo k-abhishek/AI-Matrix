@@ -109,6 +109,19 @@ export interface IngestTextDocumentDTO {
   metadata?: Record<string, unknown>;
 }
 
+export type RetrievalScanStatus = 'VERIFIED_CLEAN' | 'FLAGGED_SANITIZED' | string;
+
+export interface RetrievedKnowledgeChunk {
+  content: string;
+  score: number;
+  title?: string;
+  url?: string;
+  trustLevel?: string;
+  provenanceSource?: string;
+  scanStatus?: RetrievalScanStatus;
+  untrustedData?: boolean;
+}
+
 export interface Crawler {
   id: string;
   name: string;
@@ -129,6 +142,24 @@ export interface Crawler {
     crawlRuns: number;
     crawledPages: number;
   };
+}
+
+export interface CreateKnowledgeBaseWithCrawlerDTO {
+  name: string;
+  description?: string;
+  sitemapUrl?: string;
+  sitemapXml?: string;
+  maxPages?: number;
+  maxConcurrency?: number;
+  includePatterns?: string[];
+  excludePatterns?: string[];
+  autoStart?: boolean;
+}
+
+export interface CreateKnowledgeBaseWithCrawlerResponse {
+  knowledgeBase: KnowledgeBaseDTO;
+  crawler: Crawler;
+  crawlRun?: CrawlRun | null;
 }
 
 export interface CreateCrawlerDto {

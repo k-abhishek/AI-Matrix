@@ -7,6 +7,7 @@ import {
   useClerk,
 } from '@clerk/react';
 import apiClient from '../api/client';
+import { useUserStore } from '../store/userStore';
 
 export type AppUser = ReturnType<typeof useClerkUser>['user'];
 
@@ -91,10 +92,39 @@ const ClerkAuthConsumer: React.FC<{ children: React.ReactNode }> = ({ children }
     try {
       await clerkSignOut();
       setToken(null);
+      useUserStore.getState().clearUserInfo();
     } catch (err) {
       console.error('[AuthContext] Error during sign out:', err);
     }
   }, [clerkSignOut]);
+
+  // Keep Zustand userStore synchronized with Clerk user and organization state
+  useEffect(() => {
+    useUserStore.getState().setUserInfo({
+      isLoaded: isLoaded ?? false,
+      isSignedIn: isSignedIn ?? false,
+      userId: userId ?? null,
+      fullName: user?.fullName ?? null,
+      firstName: user?.firstName ?? null,
+      email: user?.primaryEmailAddress?.emailAddress ?? null,
+      imageUrl: user?.imageUrl ?? null,
+      orgId: orgId ?? null,
+      orgName: organization?.name ?? null,
+      orgRole: orgRole ?? null,
+      isOrganization: Boolean(orgId),
+    });
+  }, [
+    isLoaded,
+    isSignedIn,
+    userId,
+    user?.fullName,
+    user?.firstName,
+    user?.primaryEmailAddress?.emailAddress,
+    user?.imageUrl,
+    orgId,
+    organization?.name,
+    orgRole,
+  ]);
 
   const openUserProfile = useCallback(() => {
     clerk?.openUserProfile?.();
@@ -128,6 +158,10 @@ const ClerkAuthConsumer: React.FC<{ children: React.ReactNode }> = ({ children }
  * Fallback provider when Clerk publishable key is not present.
  */
 const FallbackAuthProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
+  useEffect(() => {
+    useUserStore.getState().setUserInfo({ isLoaded: true, isSignedIn: false });
+  }, []);
+
   const contextValue = useMemo<AuthContextType>(
     () => ({
       isLoaded: true,

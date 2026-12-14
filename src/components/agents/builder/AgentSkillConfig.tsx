@@ -305,7 +305,7 @@ export const AgentSkillConfig: React.FC<AgentSkillConfigProps> = ({
                     >
                       {isSelected ? (
                         <>
-                          <CheckCircle2 className="h-3 w-3 mr-1 text-emerald-600" />
+                          <CheckCircle2 className="h-3 w-3 mr-1 text-success" />
                           Selected
                         </>
                       ) : isWorkflowFuture ? (

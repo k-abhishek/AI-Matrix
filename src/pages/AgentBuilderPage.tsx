@@ -515,7 +515,7 @@ export const AgentBuilderPage: React.FC = () => {
                 </Badge>
               )}
               {isDirty && (
-                <Badge variant="outline" className="text-[10px] text-amber-600">
+                <Badge variant="warning" className="text-[10px]">
                   Unsaved changes
                 </Badge>
               )}

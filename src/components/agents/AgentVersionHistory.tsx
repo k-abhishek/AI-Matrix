@@ -98,8 +98,8 @@ export const AgentVersionHistory: React.FC<AgentVersionHistoryProps> = ({
                     </Badge>
                     {isActive && (
                       <Badge
-                        variant="outline"
-                        className="text-[10px] border-emerald-500/30 bg-emerald-500/10 text-emerald-700 dark:text-emerald-400 gap-1"
+                        variant="success"
+                        className="text-[10px] gap-1"
                       >
                         <CheckCircle2 className="h-2.5 w-2.5" />
                         Active

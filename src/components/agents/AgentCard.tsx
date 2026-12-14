@@ -91,8 +91,8 @@ export const AgentCard: React.FC<AgentCardProps> = ({
                   </Badge>
                 ) : isPublished ? (
                   <Badge
-                    variant="default"
-                    className="text-[10px] px-1.5 py-0 bg-emerald-600 hover:bg-emerald-600/90 text-white"
+                    variant="success"
+                    className="text-[10px] px-1.5 py-0"
                   >
                     Published
                   </Badge>

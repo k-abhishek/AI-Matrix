@@ -6,6 +6,7 @@ export * from './connector';
 export * from './agent';
 export * from './skill';
 export * from './run';
+export * from './memory';
 
 // Retained for backward compatibility
 export type HealthData = {

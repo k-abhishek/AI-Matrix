@@ -171,12 +171,8 @@ export const AgentKnowledgeConfig: React.FC<AgentKnowledgeConfigProps> = ({
                               {kb.scope}
                             </Badge>
                             <Badge
-                              variant={kb.status === 'ACTIVE' ? 'default' : 'secondary'}
-                              className={`text-[10px] ${
-                                kb.status === 'ACTIVE'
-                                  ? 'bg-emerald-600/15 text-emerald-700 dark:text-emerald-400 border-emerald-500/30'
-                                  : ''
-                              }`}
+                              variant={kb.status === 'ACTIVE' ? 'success' : 'secondary'}
+                              className="text-[10px]"
                             >
                               {kb.status === 'ACTIVE' ? 'Ready' : kb.status}
                             </Badge>
@@ -345,7 +341,7 @@ export const AgentKnowledgeConfig: React.FC<AgentKnowledgeConfigProps> = ({
                     >
                       {isAttached ? (
                         <>
-                          <CheckCircle2 className="h-3 w-3 mr-1 text-emerald-600" />
+                          <CheckCircle2 className="h-3 w-3 mr-1 text-success" />
                           Connected
                         </>
                       ) : (

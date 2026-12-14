@@ -150,7 +150,7 @@ export const AgentBasicInfo: React.FC<AgentBasicInfoProps> = ({
           </div>
 
           {visibility === 'WORKSPACE' && !isOrganization && (
-            <div className="mt-2.5 flex items-center gap-2 rounded-lg border border-amber-500/30 bg-amber-500/10 px-3 py-2 text-xs text-amber-700 dark:text-amber-300">
+            <div className="mt-2.5 flex items-center gap-2 rounded-lg border border-warning/30 bg-warning/10 px-3 py-2 text-xs text-warning">
               <Info className="h-4 w-4 shrink-0" />
               <span>
                 You are currently in a personal account context. Switch to a Clerk

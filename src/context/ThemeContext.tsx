@@ -1,5 +1,6 @@
 import React, { createContext, useContext, useState, useEffect, useMemo, useCallback } from 'react';
 import { useBroadcastChannel } from '../hooks/useBroadcastChannel';
+import { useUserStore } from '../store/userStore';
 
 export type Theme = 'light' | 'dark';
 
@@ -46,6 +47,7 @@ export const ThemeProvider: React.FC<{ children: React.ReactNode }> = ({ childre
       root.classList.remove('dark');
       localStorage.setItem(THEME_STORAGE_KEY, 'light');
     }
+    useUserStore.getState().setTheme(theme);
   }, [theme]);
 
   const setTheme = useCallback(

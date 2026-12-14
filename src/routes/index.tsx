@@ -21,6 +21,7 @@ const SearchPage = lazy(() => import("../pages/SearchPage"));
 const AgentsPage = lazy(() => import("../pages/AgentsPage"));
 const AgentBuilderPage = lazy(() => import("../pages/AgentBuilderPage"));
 const AgentPlaygroundPage = lazy(() => import("../pages/AgentPlaygroundPage"));
+const UserSettingsPage = lazy(() => import("../pages/UserSettingsPage"));
 const NotFoundPage = lazy(() => import("../pages/NotFoundPage"));
 
 const router = createBrowserRouter([
@@ -67,6 +68,8 @@ const router = createBrowserRouter([
         ),
       },
       { path: "/about", element: <AboutPage /> },
+      { path: "/settings", element: <UserSettingsPage /> },
+      { path: "/settings/memory", element: <UserSettingsPage /> },
       { path: "/not-found", element: <NotFoundPage /> },
       { path: "*", element: <Navigate to="/not-found" replace /> },
     ],

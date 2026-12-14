@@ -1,6 +1,6 @@
 import React, { useState, useRef, useEffect } from "react";
-import { Link } from "react-router-dom";
-import { ChevronsUpDown, Settings, LogOut, User, Sparkles, LogIn } from "lucide-react";
+import { Link, useNavigate } from "react-router-dom";
+import { ChevronsUpDown, Settings, LogOut, User, Sparkles, LogIn, Brain } from "lucide-react";
 import { Show, useUser, useClerk } from "@clerk/react";
 import { cn } from "../utils/cn";
 
@@ -17,6 +17,7 @@ const ClerkProfileContent: React.FC<{ isCollapsed: boolean; className?: string }
 }) => {
   const { user } = useUser();
   const { openUserProfile, signOut } = useClerk();
+  const navigate = useNavigate();
   const [isOpen, setIsOpen] = useState(false);
   const menuRef = useRef<HTMLDivElement>(null);
   const buttonRef = useRef<HTMLButtonElement>(null);
@@ -155,6 +156,18 @@ const ClerkProfileContent: React.FC<{ isCollapsed: boolean; className?: string }
 
           {/* Action items */}
           <div className="p-1">
+            <button
+              type="button"
+              role="menuitem"
+              onClick={() => {
+                setIsOpen(false);
+                navigate("/settings/memory");
+              }}
+              className="flex w-full items-center gap-2.5 rounded-md px-2.5 py-1.5 text-xs text-foreground transition-colors hover:bg-accent hover:text-accent-foreground outline-none focus:bg-accent"
+            >
+              <Brain className="h-3.5 w-3.5 text-muted-foreground" />
+              <span>My AI Memory</span>
+            </button>
             <button
               type="button"
               role="menuitem"

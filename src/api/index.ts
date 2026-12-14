@@ -7,4 +7,5 @@ export * from './connector';
 export * from './agent';
 export * from './skill';
 export * from './run';
+export * from './memory';
 

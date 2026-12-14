@@ -4,6 +4,13 @@ import { Bot, Plus, Search, X, ArrowUpDown } from 'lucide-react';
 import PageHeader from '../components/ui/PageHeader';
 import { Button } from '../components/ui/button';
 import { Input } from '../components/ui/input';
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from '../components/ui/select';
 import Skeleton from '../components/ui/Skeleton';
 import ErrorMessage from '../components/ui/ErrorMessage';
 import {
@@ -142,7 +149,7 @@ export const AgentsPage: React.FC = () => {
                 key={vis}
                 type="button"
                 onClick={() => setVisibilityFilter(vis)}
-                className={`px-2.5 py-1 rounded-md font-medium transition-colors ${
+                className={`px-2.5 py-1 rounded-md font-medium transition-colors outline-none focus-visible:ring-2 focus-visible:ring-ring ${
                   visibilityFilter === vis
                     ? 'bg-background text-foreground shadow-xs'
                     : 'text-muted-foreground hover:text-foreground'
@@ -160,7 +167,7 @@ export const AgentsPage: React.FC = () => {
                 key={status}
                 type="button"
                 onClick={() => setStatusFilter(status)}
-                className={`px-2.5 py-1 rounded-md font-medium transition-colors ${
+                className={`px-2.5 py-1 rounded-md font-medium transition-colors outline-none focus-visible:ring-2 focus-visible:ring-ring ${
                   statusFilter === status
                     ? 'bg-background text-foreground shadow-xs'
                     : 'text-muted-foreground hover:text-foreground'
@@ -172,19 +179,20 @@ export const AgentsPage: React.FC = () => {
           </div>
 
           {/* Sort */}
-          <div className="inline-flex items-center gap-1.5 rounded-lg border border-border bg-background px-2.5 py-1 text-xs">
-            <ArrowUpDown className="h-3.5 w-3.5 text-muted-foreground" />
-            <select
+          <Select value={sortBy} onValueChange={(v) => setSortBy(v as SortOption)}>
+            <SelectTrigger
               aria-label="Sort agents"
-              value={sortBy}
-              onChange={(e) => setSortBy(e.target.value as SortOption)}
-              className="bg-transparent text-foreground outline-none cursor-pointer"
+              className="h-8 w-auto gap-1.5 rounded-lg border-border bg-background px-2.5 text-xs shadow-none"
             >
-              <option value="updated_desc">Last updated</option>
-              <option value="name_asc">Name (A–Z)</option>
-              <option value="name_desc">Name (Z–A)</option>
-            </select>
-          </div>
+              <ArrowUpDown className="h-3.5 w-3.5 text-muted-foreground shrink-0" />
+              <SelectValue />
+            </SelectTrigger>
+            <SelectContent align="end">
+              <SelectItem value="updated_desc">Last updated</SelectItem>
+              <SelectItem value="name_asc">Name (A–Z)</SelectItem>
+              <SelectItem value="name_desc">Name (Z–A)</SelectItem>
+            </SelectContent>
+          </Select>
         </div>
       </div>
 

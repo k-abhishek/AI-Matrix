@@ -199,16 +199,16 @@ export const AgentToolConfig: React.FC<AgentToolConfigProps> = ({
                       </Badge>
                       {connected ? (
                         <Badge
-                          variant="outline"
-                          className="text-[10px] border-emerald-500/30 bg-emerald-500/10 text-emerald-700 dark:text-emerald-400 gap-1"
+                          variant="success"
+                          className="text-[10px] gap-1"
                         >
                           <CheckCircle2 className="h-2.5 w-2.5" />
                           Connected
                         </Badge>
                       ) : (
                         <Badge
-                          variant="outline"
-                          className="text-[10px] border-amber-500/30 bg-amber-500/10 text-amber-700 dark:text-amber-400 gap-1"
+                          variant="warning"
+                          className="text-[10px] gap-1"
                         >
                           <AlertTriangle className="h-2.5 w-2.5" />
                           Not connected
@@ -279,7 +279,7 @@ export const AgentToolConfig: React.FC<AgentToolConfigProps> = ({
                     <div className="flex flex-col justify-between gap-2.5">
                       <div>
                         <span className="flex items-center gap-1.5 text-[11px] font-semibold text-muted-foreground mb-1.5">
-                          <ShieldAlert className="h-3.5 w-3.5 text-amber-500" />
+                          <ShieldAlert className="h-3.5 w-3.5 text-warning" />
                           Approval Policy
                         </span>
                         <div className="grid grid-cols-1 gap-1.5" role="radiogroup" aria-label="Approval policy">
@@ -349,7 +349,7 @@ export const AgentToolConfig: React.FC<AgentToolConfigProps> = ({
                     />
 
                     {scope === 'WORKSPACE_SHARED' && !connected && (
-                      <div className="sm:col-span-2 flex items-center justify-between gap-2 rounded-lg border border-amber-500/30 bg-amber-500/10 px-3 py-2 text-xs text-amber-700 dark:text-amber-300">
+                      <div className="sm:col-span-2 flex items-center justify-between gap-2 rounded-lg border border-warning/30 bg-warning/10 px-3 py-2 text-xs text-warning">
                         <span>
                           No active workspace connection for {def.name}. Connect it before
                           publishing or running.

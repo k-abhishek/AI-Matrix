@@ -69,7 +69,7 @@ export const AgentPublishDialog: React.FC<AgentPublishDialogProps> = ({
           ) : validation ? (
             <div className="space-y-2.5">
               {validation.valid ? (
-                <div className="flex items-center gap-2 rounded-xl border border-emerald-500/30 bg-emerald-500/10 p-3 text-xs text-emerald-700 dark:text-emerald-400">
+                <div className="flex items-center gap-2 rounded-xl border border-success/30 bg-success/10 p-3 text-xs text-success">
                   <CheckCircle2 className="h-4 w-4 shrink-0" />
                   <span className="font-medium">
                     Validation passed. Ready to publish.
@@ -90,12 +90,12 @@ export const AgentPublishDialog: React.FC<AgentPublishDialogProps> = ({
               )}
 
               {validation.warnings.length > 0 && (
-                <div className="rounded-xl border border-amber-500/30 bg-amber-500/10 p-3.5 space-y-1.5">
-                  <div className="flex items-center gap-2 text-xs font-semibold text-amber-700 dark:text-amber-400">
+                <div className="rounded-xl border border-warning/30 bg-warning/10 p-3.5 space-y-1.5">
+                  <div className="flex items-center gap-2 text-xs font-semibold text-warning">
                     <AlertTriangle className="h-4 w-4 shrink-0" />
                     <span>Warnings</span>
                   </div>
-                  <ul className="list-disc pl-5 space-y-1 text-xs text-amber-700 dark:text-amber-300">
+                  <ul className="list-disc pl-5 space-y-1 text-xs text-warning">
                     {validation.warnings.map((w, i) => (
                       <li key={i}>{w}</li>
                     ))}

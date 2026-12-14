@@ -83,12 +83,12 @@ export function getAgentModelLabel(agent: AgentDTO): string {
 }
 
 const AVATAR_PALETTES = [
-  'bg-blue-500/15 text-blue-600 dark:text-blue-400 border-blue-500/30',
-  'bg-violet-500/15 text-violet-600 dark:text-violet-400 border-violet-500/30',
-  'bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 border-emerald-500/30',
-  'bg-amber-500/15 text-amber-600 dark:text-amber-400 border-amber-500/30',
-  'bg-rose-500/15 text-rose-600 dark:text-rose-400 border-rose-500/30',
-  'bg-cyan-500/15 text-cyan-600 dark:text-cyan-400 border-cyan-500/30',
+  'bg-primary/10 text-primary border-primary/25',
+  'bg-info/10 text-info border-info/25',
+  'bg-success/10 text-success border-success/25',
+  'bg-warning/10 text-warning border-warning/25',
+  'bg-secondary text-secondary-foreground border-border',
+  'bg-accent text-accent-foreground border-border',
 ];
 
 export function getAgentAvatarPalette(seed: string): string {

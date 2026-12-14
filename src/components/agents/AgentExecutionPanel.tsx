@@ -54,18 +54,18 @@ export const AgentExecutionPanel: React.FC<AgentExecutionPanelProps> = ({
   const renderIcon = (type: PlaygroundActivityType) => {
     switch (type) {
       case 'skill_load':
-        return <Sparkles className="h-3.5 w-3.5 text-violet-500" />;
+        return <Sparkles className="h-3.5 w-3.5 text-primary" />;
       case 'searching_kb':
-        return <BookOpen className="h-3.5 w-3.5 text-blue-500" />;
+        return <BookOpen className="h-3.5 w-3.5 text-info" />;
       case 'tool_start':
       case 'tool_end':
-        return <Wrench className="h-3.5 w-3.5 text-amber-500" />;
+        return <Wrench className="h-3.5 w-3.5 text-warning" />;
       case 'approval_required':
-        return <ShieldAlert className="h-3.5 w-3.5 text-amber-600" />;
+        return <ShieldAlert className="h-3.5 w-3.5 text-warning" />;
       case 'generating':
         return <Loader2 className="h-3.5 w-3.5 animate-spin text-primary" />;
       case 'completed':
-        return <CheckCircle2 className="h-3.5 w-3.5 text-emerald-500" />;
+        return <CheckCircle2 className="h-3.5 w-3.5 text-success" />;
       case 'failed':
         return <XCircle className="h-3.5 w-3.5 text-destructive" />;
     }

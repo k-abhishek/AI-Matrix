@@ -492,12 +492,17 @@ export function useChatStream({
     onResetTopAnchor,
   ]);
 
+  const handleStop = useCallback(() => {
+    abortControllerRef.current?.abort();
+  }, []);
+
   return {
     isLoading,
     isResolvingApproval,
     isFetchingThread,
     error,
     handleSend,
+    handleStop,
     handleResolveApproval,
   };
 }

@@ -6,6 +6,8 @@ export interface ChatPromptBarProps {
   value: string;
   onChange: (value: string) => void;
   onSubmit: (value: string) => void;
+  onStop?: () => void;
+  busy?: boolean;
   selectedAgentId: string | null;
   agentLocked: boolean;
   onAgentChange: (agentId: string | null) => void;
@@ -16,6 +18,8 @@ export const ChatPromptBar: React.FC<ChatPromptBarProps> = ({
   value,
   onChange,
   onSubmit,
+  onStop,
+  busy = false,
   selectedAgentId,
   agentLocked,
   onAgentChange,
@@ -32,6 +36,8 @@ export const ChatPromptBar: React.FC<ChatPromptBarProps> = ({
           value={value}
           onChange={onChange}
           onSubmit={onSubmit}
+          onStop={onStop}
+          busy={busy}
           selectedAgentId={selectedAgentId}
           agentLocked={agentLocked}
           onAgentChange={onAgentChange}

@@ -42,6 +42,7 @@ const ChatPage: React.FC = () => {
     isFetchingThread,
     error,
     handleSend,
+    handleStop,
     handleResolveApproval,
   } = useChatStream({
     chatId,
@@ -99,6 +100,8 @@ const ChatPage: React.FC = () => {
         value={prompt}
         onChange={setPrompt}
         onSubmit={handleSend}
+        onStop={handleStop}
+        busy={isLoading}
         selectedAgentId={pinnedAgentId}
         agentLocked={Boolean(chatId)}
         onAgentChange={setSelectedAgentId}

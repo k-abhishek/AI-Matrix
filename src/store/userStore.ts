@@ -21,6 +21,7 @@ export interface UserInfo {
 
 export interface UserSettings {
   theme: Theme;
+  locale: string;
   memoryTab: MemorySettingsTab;
   persona: UserMemoryPersona | null;
   personaLastSyncedAt: string | null;
@@ -35,6 +36,7 @@ export interface UserState {
   clearUserInfo: () => void;
   updateSettings: (updates: Partial<UserSettings>) => void;
   setTheme: (theme: Theme) => void;
+  setLocale: (locale: string) => void;
   setMemoryTab: (tab: MemorySettingsTab) => void;
   setPersona: (persona: UserMemoryPersona | null) => void;
   resetSettings: () => void;
@@ -57,6 +59,7 @@ const INITIAL_USER_INFO: UserInfo = {
 
 const INITIAL_SETTINGS: UserSettings = {
   theme: 'light',
+  locale: 'en-US',
   memoryTab: 'imports',
   persona: null,
   personaLastSyncedAt: null,
@@ -132,6 +135,13 @@ export const useUserStore = create<UserState>()(
             : { settings: { ...state.settings, theme } }
         ),
 
+      setLocale: (locale) =>
+        set((state) =>
+          state.settings.locale === locale
+            ? state
+            : { settings: { ...state.settings, locale } }
+        ),
+
       setMemoryTab: (memoryTab) =>
         set((state) =>
           state.settings.memoryTab === memoryTab
@@ -163,18 +173,20 @@ export const useUserStore = create<UserState>()(
       partialize: (state) => ({
         settings: {
           theme: state.settings.theme,
+          locale: state.settings.locale,
           memoryTab: state.settings.memoryTab,
         },
       }),
       merge: (persistedState, currentState) => {
         const persisted = persistedState as
-          | { settings?: Partial<Pick<UserSettings, 'theme' | 'memoryTab'>> }
+          | { settings?: Partial<Pick<UserSettings, 'theme' | 'locale' | 'memoryTab'>> }
           | undefined;
         return {
           ...currentState,
           settings: {
             ...currentState.settings,
             ...(persisted?.settings?.theme ? { theme: persisted.settings.theme } : {}),
+            ...(persisted?.settings?.locale ? { locale: persisted.settings.locale } : {}),
             ...(persisted?.settings?.memoryTab
               ? { memoryTab: persisted.settings.memoryTab }
               : {}),

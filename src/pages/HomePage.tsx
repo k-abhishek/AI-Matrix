@@ -93,7 +93,7 @@ const HomePage: React.FC = () => {
       </motion.h1>
 
       {/* Prompt Input Box */}
-      <div className="bg-sidebar/30 w-full max-w-2xl rounded-2xl p-1 pt-0 text-left backdrop-blur-md">
+      <div className="relative z-20 bg-sidebar/30 w-full max-w-2xl rounded-2xl p-1 pt-0 text-left backdrop-blur-md">
         <div className="flex items-center gap-2 px-4 py-2 text-xs text-muted-foreground">
           <span>you can show any notification here</span>
           <span>•</span>

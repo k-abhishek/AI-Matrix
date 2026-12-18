@@ -9,10 +9,19 @@
     "dev": "vite",
     "test": "vitest run",
     "test:watch": "vitest",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "i18n:extract": "tsx scripts/i18n/extract.ts",
+    "i18n:sync": "tsx scripts/i18n/sync.ts",
+    "i18n:watch": "tsx scripts/i18n/sync.ts --watch",
+    "i18n:validate": "tsx scripts/i18n/validate.ts",
+    "i18n:analyze": "tsx scripts/i18n/analyze.ts",
+    "i18n:map": "tsx scripts/i18n/generate-map.ts",
+    "i18n:compile": "lingui compile"
   },
   "dependencies": {
     "@clerk/react": "^6.19.3",
+    "@lingui/core": "^6.13.0",
+    "@lingui/react": "^6.13.0",
     "@microsoft/fetch-event-source": "^2.0.1",
     "@radix-ui/react-select": "^2.4.1",
     "@radix-ui/react-tooltip": "^1.4.1",
@@ -39,6 +48,8 @@
     "zustand": "^5.1.0"
   },
   "devDependencies": {
+    "@lingui/cli": "^6.13.0",
+    "@lingui/format-json": "^6.13.0",
     "@testing-library/jest-dom": "^6.9.1",
     "@testing-library/react": "^16.3.3",
     "@testing-library/user-event": "^14.6.13",
@@ -51,6 +62,7 @@
     "msw": "^2.15.0",
     "postcss": "^8.4.38",
     "tailwindcss": "^3.4.4",
+    "tsx": "^4.23.16",
     "typescript": "^5.4.5",
     "vite": "^5.3.1",
     "vitest": "^2.1.9"

@@ -1,8 +1,8 @@
 import React, { useState, useRef, useMemo, useCallback } from "react";
-import { useNavigate } from "react-router-dom";
+import { useLocation, useNavigate } from "react-router-dom";
 import { useQuery } from "@tanstack/react-query";
 import { motion } from "motion/react";
-import { Globe, Bot, MessageSquare, Search } from "lucide-react";
+import { Globe, Bot, MessageSquare, Search, Send } from "lucide-react";
 import { cn } from "../utils/cn";
 import { agentApi } from "../api";
 import PromptBar, { type PromptBarModel } from "./PromptBar";
@@ -26,6 +26,7 @@ export interface PromptInputProps {
   onChange?: (value: string) => void;
   onSubmit?: (value: string) => void;
   onStop?: () => void;
+  menuPlacement?: "top" | "bottom";
 }
 
 export const PromptInput: React.FC<PromptInputProps> = ({
@@ -44,6 +45,7 @@ export const PromptInput: React.FC<PromptInputProps> = ({
   onChange,
   onSubmit,
   onStop,
+  menuPlacement,
 }) => {
   const [internalValue, setInternalValue] = useState(defaultValue);
   const [internalMode, setInternalMode] = useState<PromptMode>(defaultMode);
@@ -53,9 +55,14 @@ export const PromptInput: React.FC<PromptInputProps> = ({
     null,
   );
   const navigate = useNavigate();
+  const { pathname } = useLocation();
+  const resolvedMenuPlacement =
+    menuPlacement ?? (pathname === "/" ? "bottom" : "top");
 
   const isAgentControlled = controlledAgentId !== undefined;
-  const currentAgentId = isAgentControlled ? controlledAgentId : internalAgentId;
+  const currentAgentId = isAgentControlled
+    ? controlledAgentId
+    : internalAgentId;
 
   const { data: agents = [] } = useQuery<AgentDTO[]>({
     queryKey: ["agents", "ACTIVE"],
@@ -241,7 +248,9 @@ export const PromptInput: React.FC<PromptInputProps> = ({
         submitIcon={
           currentMode === "search" && !busy ? (
             <Search className="h-4 w-4" />
-          ) : undefined
+          ) : (
+            <Send className="h-3.5 w-3.5" />
+          )
         }
         submitLabel={
           busy ? "Stop" : currentMode === "search" ? "Search" : "Send message"
@@ -249,6 +258,7 @@ export const PromptInput: React.FC<PromptInputProps> = ({
         onAttach={handleAttach}
         onSend={handleSend}
         onStop={onStop}
+        menuPlacement={resolvedMenuPlacement}
       />
     </>
   );

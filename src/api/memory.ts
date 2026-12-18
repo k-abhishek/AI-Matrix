@@ -1,15 +1,19 @@
 import apiClient from './client';
 import type {
   ApiResponse,
-  ApproveAllSafeResponse,
   CreateMemoryImportPayload,
   MemoryImportCandidate,
   MemoryImportJob,
   MemoryImportProvider,
   MemoryPreviewParams,
   MemoryPreviewResponse,
+  PersonaCommunicationStyle,
+  PersonaInteractionPatterns,
+  PersonaProfessionalContext,
+  PersonaProvenanceEntry,
+  PersonaResponsePreferences,
+  PersonaWorkingStyle,
   ToggleAdaptiveLearningPayload,
-  UpdateCandidatePayload,
   UpdatePersonaPayload,
   UserMemoryPersona,
 } from '../types';
@@ -19,6 +23,67 @@ function unwrap<T>(res: ApiResponse<T> | T): T {
     return (res as ApiResponse<T>).data as T;
   }
   return res as T;
+}
+
+function toStringArray(value: unknown): string[] {
+  if (Array.isArray(value)) {
+    return value.map((item) => String(item).trim()).filter(Boolean);
+  }
+  if (typeof value === 'string') {
+    return value
+      .split(/\r?\n/)
+      .map((line) => line.trim())
+      .filter(Boolean);
+  }
+  return [];
+}
+
+function normalizeProvider(raw: MemoryImportProvider): MemoryImportProvider {
+  const providerKey = raw.provider ?? raw.id ?? '';
+  const displayName = raw.displayName ?? raw.name ?? providerKey;
+  return {
+    ...raw,
+    provider: providerKey,
+    displayName,
+    supportedFormats: toStringArray(raw.supportedFormats),
+    exportInstructions: toStringArray(raw.exportInstructions),
+  };
+}
+
+function toPersonaText(value: unknown): string {
+  if (value == null) return '';
+  if (typeof value === 'string') return value;
+  if (typeof value === 'number' || typeof value === 'boolean') return String(value);
+  if (Array.isArray(value)) {
+    return value.map(toPersonaText).filter(Boolean).join(', ');
+  }
+  if (typeof value === 'object') {
+    const obj = value as Record<string, unknown>;
+    const preferredKeys = [
+      'value',
+      'text',
+      'content',
+      'summary',
+      'description',
+      'label',
+      'name',
+      'style',
+      'preferences',
+    ];
+    for (const key of preferredKeys) {
+      if (typeof obj[key] === 'string' && obj[key].trim()) {
+        return obj[key] as string;
+      }
+    }
+    const entries = Object.entries(obj)
+      .map(([k, v]) => {
+        const formatted = toPersonaText(v);
+        return formatted ? `${k}: ${formatted}` : '';
+      })
+      .filter(Boolean);
+    return entries.join('\n');
+  }
+  return '';
 }
 
 function normalizeJob(raw: MemoryImportJob & { id?: string }): MemoryImportJob {
@@ -34,6 +99,113 @@ function normalizeJob(raw: MemoryImportJob & { id?: string }): MemoryImportJob {
   };
 }
 
+function isRecord(value: unknown): value is Record<string, unknown> {
+  return Boolean(value) && typeof value === 'object' && !Array.isArray(value);
+}
+
+function normalizeCommunicationStyle(value: unknown): PersonaCommunicationStyle | string {
+  if (typeof value === 'string') return value;
+  if (!isRecord(value)) return {};
+  return {
+    ...value,
+    preferredTerminology: toStringArray(value.preferredTerminology),
+    explanationStyle: typeof value.explanationStyle === 'string' ? value.explanationStyle : undefined,
+  };
+}
+
+function normalizeResponsePreferences(value: unknown): PersonaResponsePreferences | string {
+  if (typeof value === 'string') return value;
+  if (!isRecord(value)) return {};
+  return {
+    ...value,
+    preferredFormat: toStringArray(value.preferredFormat),
+    prefersCodeExamples:
+      typeof value.prefersCodeExamples === 'boolean' ? value.prefersCodeExamples : undefined,
+  };
+}
+
+function normalizeWorkingStyle(value: unknown): PersonaWorkingStyle | string {
+  if (typeof value === 'string') return value;
+  if (!isRecord(value)) return {};
+  return {
+    ...value,
+    problemSolvingApproach:
+      typeof value.problemSolvingApproach === 'string' ? value.problemSolvingApproach : undefined,
+    decisionMakingStyle:
+      typeof value.decisionMakingStyle === 'string' ? value.decisionMakingStyle : undefined,
+  };
+}
+
+function normalizeProfessionalContext(value: unknown): PersonaProfessionalContext | string {
+  if (typeof value === 'string') return value;
+  if (!isRecord(value)) return {};
+  return {
+    ...value,
+    role: typeof value.role === 'string' ? value.role : undefined,
+    expertiseAreas: toStringArray(value.expertiseAreas),
+    technologies: toStringArray(value.technologies),
+    currentFocusAreas: toStringArray(value.currentFocusAreas),
+  };
+}
+
+function normalizeInteractionPatterns(value: unknown): PersonaInteractionPatterns | undefined {
+  if (!isRecord(value)) return undefined;
+  return {
+    ...value,
+    commonRequestTypes: toStringArray(value.commonRequestTypes),
+    frequentlyRequestedFormats: toStringArray(value.frequentlyRequestedFormats),
+  };
+}
+
+function deriveLatestUpdatedAt(
+  explicitUpdatedAt: unknown,
+  attributeProvenance: unknown
+): string | undefined {
+  if (typeof explicitUpdatedAt === 'string' && explicitUpdatedAt.trim()) {
+    return explicitUpdatedAt;
+  }
+  if (!isRecord(attributeProvenance)) return undefined;
+  let latestMs = 0;
+  let latestIso: string | undefined;
+  for (const entry of Object.values(attributeProvenance)) {
+    if (!isRecord(entry) || typeof entry.updatedAt !== 'string') continue;
+    const ms = Date.parse(entry.updatedAt);
+    if (!Number.isNaN(ms) && ms > latestMs) {
+      latestMs = ms;
+      latestIso = entry.updatedAt;
+    }
+  }
+  return latestIso;
+}
+
+function normalizePersona(raw: unknown): UserMemoryPersona {
+  const data = isRecord(raw) ? raw : {};
+  const attributeProvenance = isRecord(data.attributeProvenance)
+    ? (data.attributeProvenance as Record<string, PersonaProvenanceEntry>)
+    : undefined;
+  const provenance =
+    (data.provenance as PersonaProvenanceEntry[] | Record<string, unknown> | undefined) ??
+    attributeProvenance;
+
+  return {
+    userId: typeof data.userId === 'string' ? data.userId : undefined,
+    workspaceId: typeof data.workspaceId === 'string' ? data.workspaceId : undefined,
+    communicationStyle: normalizeCommunicationStyle(data.communicationStyle),
+    responsePreferences: normalizeResponsePreferences(data.responsePreferences),
+    workingStyle: normalizeWorkingStyle(data.workingStyle),
+    interests: Array.isArray(data.interests)
+      ? data.interests.map(toPersonaText).filter(Boolean)
+      : [],
+    professionalContext: normalizeProfessionalContext(data.professionalContext),
+    interactionPatterns: normalizeInteractionPatterns(data.interactionPatterns),
+    adaptiveLearningEnabled: Boolean(data.adaptiveLearningEnabled ?? true),
+    provenance,
+    attributeProvenance,
+    version: typeof data.version === 'number' ? data.version : undefined,
+    updatedAt: deriveLatestUpdatedAt(data.updatedAt, attributeProvenance),
+  };
+}
+
 export const memoryApi = {
   // 1. Import from Another AI
   getImportProviders: async (): Promise<MemoryImportProvider[]> => {
@@ -43,8 +215,8 @@ export const memoryApi = {
       | { providers: MemoryImportProvider[] }
     >('/memory/imports/providers');
     const data = unwrap(res);
-    if (Array.isArray(data)) return data;
-    if (data && Array.isArray(data.providers)) return data.providers;
+    if (Array.isArray(data)) return data.map(normalizeProvider);
+    if (data && Array.isArray(data.providers)) return data.providers.map(normalizeProvider);
     return [];
   },
 
@@ -132,45 +304,12 @@ export const memoryApi = {
     };
   },
 
-  updateCandidate: async (
-    importJobId: string,
-    importId: string,
-    payload: UpdateCandidatePayload
-  ): Promise<MemoryImportCandidate> => {
-    const res = await apiClient.patch<
-      ApiResponse<MemoryImportCandidate> | MemoryImportCandidate
-    >(
-      `/memory/imports/${encodeURIComponent(importJobId)}/candidates/${encodeURIComponent(
-        importId
-      )}`,
-      payload
-    );
-    return unwrap(res);
-  },
-
-  approveAllSafe: async (importJobId: string): Promise<ApproveAllSafeResponse> => {
-    const res = await apiClient.post<
-      ApiResponse<ApproveAllSafeResponse> | ApproveAllSafeResponse
-    >(`/memory/imports/${encodeURIComponent(importJobId)}/approve`);
-    return unwrap(res);
-  },
-
   // 4. My AI Persona & Privacy Controls
   getPersona: async (): Promise<UserMemoryPersona> => {
     const res = await apiClient.get<ApiResponse<UserMemoryPersona> | UserMemoryPersona>(
       '/memory/persona'
     );
-    const data = unwrap(res);
-    return {
-      communicationStyle: data?.communicationStyle ?? '',
-      responsePreferences: data?.responsePreferences ?? '',
-      workingStyle: data?.workingStyle ?? '',
-      interests: Array.isArray(data?.interests) ? data.interests : [],
-      professionalContext: data?.professionalContext ?? '',
-      adaptiveLearningEnabled: Boolean(data?.adaptiveLearningEnabled ?? true),
-      provenance: data?.provenance,
-      updatedAt: data?.updatedAt,
-    };
+    return normalizePersona(unwrap(res));
   },
 
   updatePersona: async (payload: UpdatePersonaPayload): Promise<UserMemoryPersona> => {
@@ -178,7 +317,7 @@ export const memoryApi = {
       '/memory/persona',
       payload
     );
-    return unwrap(res);
+    return normalizePersona(unwrap(res));
   },
 
   toggleAdaptiveLearning: async (
@@ -188,7 +327,7 @@ export const memoryApi = {
       '/memory/persona/learning',
       payload
     );
-    return unwrap(res);
+    return normalizePersona(unwrap(res));
   },
 
   exportPersona: async (): Promise<Record<string, unknown>> => {
@@ -202,7 +341,7 @@ export const memoryApi = {
     const res = await apiClient.post<ApiResponse<UserMemoryPersona> | UserMemoryPersona>(
       '/memory/persona/reset'
     );
-    return unwrap(res);
+    return normalizePersona(unwrap(res));
   },
 };
 

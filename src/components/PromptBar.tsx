@@ -99,6 +99,7 @@ export interface PromptBarProps {
   pressScale?: number;
   className?: string;
   fieldClassName?: string;
+  menuPlacement?: 'top' | 'bottom';
 }
 
 type Row = {
@@ -263,11 +264,14 @@ const PromptBar: React.FC<PromptBarProps> = ({
   tilt = 8,
   pressScale = 0.96,
   className = '',
-  fieldClassName = ''
+  fieldClassName = '',
+  menuPlacement = 'top'
 }) => {
   const reduce = useReducedMotion();
   const rootRef = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLTextAreaElement>(null);
+  const modelTriggerRef = useRef<HTMLButtonElement>(null);
+  const suppressFocusCloseRef = useRef(false);
   const glowRef = useRef<HTMLSpanElement>(null);
   const sparkRef = useRef<HTMLCanvasElement>(null);
   const typing = useRef({ energy: 0, strokes: 0 });
@@ -300,6 +304,7 @@ const PromptBar: React.FC<PromptBarProps> = ({
 
   const [plusOpen, setPlusOpen] = useState(false);
   const [modelOpen, setModelOpen] = useState(false);
+  const [modelPlacement, setModelPlacement] = useState<'below' | 'above'>('below');
   const [effortOpen, setEffortOpen] = useState(false);
   const [effortIndex, setEffortIndex] = useState(() => {
     const i = efforts.indexOf(defaultEffort);
@@ -326,8 +331,11 @@ const PromptBar: React.FC<PromptBarProps> = ({
   const level = efforts[effortIndex] ?? '';
   const maxed = efforts.length > 1 && effortIndex === efforts.length - 1;
 
-  const focusInput = () => {
-    if (!disabled) inputRef.current?.focus({ preventScroll: true });
+  const focusInput = (keepMenus = false) => {
+    if (disabled) return;
+    if (keepMenus) suppressFocusCloseRef.current = true;
+    inputRef.current?.focus({ preventScroll: true });
+    suppressFocusCloseRef.current = false;
   };
   const closeMenus = useCallback(() => {
     setPlusOpen(false);
@@ -356,6 +364,15 @@ const PromptBar: React.FC<PromptBarProps> = ({
   }, [open, cursor, list]);
   useEffect(() => {
     if (!open) lastOpen.current = null;
+  }, [open]);
+
+  useLayoutEffect(() => {
+    if (open !== 'model') return;
+    const rect = modelTriggerRef.current?.getBoundingClientRect();
+    if (!rect) return;
+    const spaceBelow = window.innerHeight - rect.bottom;
+    const spaceAbove = rect.top;
+    setModelPlacement(spaceBelow < 220 && spaceAbove > spaceBelow ? 'above' : 'below');
   }, [open]);
 
   useEffect(() => {
@@ -610,6 +627,70 @@ const PromptBar: React.FC<PromptBarProps> = ({
 
   const widthCss = typeof width === 'number' ? `${width}px` : width;
 
+  const renderMenuRows = () => (
+    <>
+      <span
+        ref={glowRef}
+        className="pointer-events-none absolute left-1 right-1 rounded-lg bg-[color-mix(in_srgb,var(--pb-ink)_8%,transparent)] opacity-0 transition-[top,height,opacity] duration-[220ms,220ms,150ms] ease-[cubic-bezier(0.23,1,0.32,1)] motion-reduce:transition-opacity"
+        aria-hidden="true"
+      />
+      {list.map((row, i) => (
+        <button
+          key={row.key}
+          ref={el => {
+            rowRefs.current[i] = el;
+          }}
+          type="button"
+          role="option"
+          aria-selected={i === cursor}
+          className="relative z-[1] flex h-9 w-full cursor-pointer items-center gap-2.5 rounded-lg border-0 bg-transparent px-2 text-left font-inherit text-inherit outline-none [-webkit-tap-highlight-color:transparent]"
+          onMouseDown={e => e.preventDefault()}
+          onPointerEnter={() => setActive(i)}
+          onClick={() => pick(row)}
+        >
+          {open === 'at' || (open === 'model' && row.icon) ? (
+            <span className="inline-flex w-5 flex-none justify-center text-[color-mix(in_srgb,var(--pb-ink)_70%,transparent)]">
+              {renderIcon(row.icon, 15)}
+            </span>
+          ) : null}
+          <span
+            className={cn(
+              row.description ? 'flex-none' : 'min-w-0 flex-1',
+              'truncate text-[13px] font-medium'
+            )}
+          >
+            {row.name}
+          </span>
+          {row.description ? (
+            <span className="min-w-0 flex-1 truncate text-xs text-[color-mix(in_srgb,var(--pb-ink)_55%,transparent)]">
+              {row.description}
+            </span>
+          ) : null}
+          {open === 'model' ? (
+            <>
+              {row.tag ? (
+                <span className="ml-auto flex-none text-[11px] text-[color-mix(in_srgb,var(--pb-ink)_55%,transparent)]">
+                  {row.tag}
+                </span>
+              ) : null}
+              <span
+                className="inline-flex w-4 flex-none justify-center opacity-0 data-[on]:opacity-100"
+                data-on={row.key === model?.key ? '' : undefined}
+              >
+                <Check size={13} strokeWidth={2.5} />
+              </span>
+            </>
+          ) : null}
+        </button>
+      ))}
+      {list.length === 0 ? (
+        <div className="flex h-9 items-center px-2 text-xs text-[color-mix(in_srgb,var(--pb-ink)_55%,transparent)]">
+          No matches for “{query}”
+        </div>
+      ) : null}
+    </>
+  );
+
   return (
     <div
       ref={rootRef}
@@ -631,20 +712,23 @@ const PromptBar: React.FC<PromptBarProps> = ({
         } as CSSProperties
       }
     >
-      {open ? (
+      {open && open !== 'model' ? (
         <motion.div
-          initial={reduce ? false : { opacity: 0, y: 4, scale: 0.98 }}
+          initial={reduce ? false : { opacity: 0, y: menuPlacement === 'bottom' ? -4 : 4, scale: 0.98 }}
           animate={{ opacity: 1, y: 0, scale: 1 }}
           transition={reduce ? { duration: 0 } : { duration: 0.18, ease: EASE_OUT }}
           className={cn(
-            'absolute bottom-[calc(100%+8px)] left-0 right-0 z-30 rounded-xl border border-border bg-[var(--pb-menu)] p-1 text-[var(--pb-ink)] shadow-[0_10px_30px_-10px_rgba(0,0,0,0.25),0_1px_2px_rgba(0,0,0,0.08)]',
-            open === 'model' && 'right-auto w-[240px] max-h-[280px] overflow-y-auto origin-bottom-left',
-            open === 'effort' && 'right-auto w-[248px] px-3.5 pt-3 pb-3.5 origin-bottom-left',
-            open !== 'model' && open !== 'effort' && 'origin-bottom'
+            'absolute left-0 right-0 z-30 rounded-xl border border-border bg-[var(--pb-menu)] p-1 text-[var(--pb-ink)] shadow-[0_10px_30px_-10px_rgba(0,0,0,0.25),0_1px_2px_rgba(0,0,0,0.08)]',
+            menuPlacement === 'bottom' ? 'top-[calc(100%+8px)]' : 'bottom-[calc(100%+8px)]',
+            open === 'effort' &&
+              (menuPlacement === 'bottom'
+                ? 'right-auto w-[248px] px-3.5 pt-3 pb-3.5 origin-top-left'
+                : 'right-auto w-[248px] px-3.5 pt-3 pb-3.5 origin-bottom-left'),
+            open !== 'effort' && (menuPlacement === 'bottom' ? 'origin-top' : 'origin-bottom')
           )}
           role={open === 'effort' ? 'dialog' : 'listbox'}
           aria-label={
-            open === 'at' ? 'Sources' : open === 'slash' ? 'Commands' : open === 'model' ? 'Agents' : 'Effort'
+            open === 'at' ? 'Sources' : open === 'slash' ? 'Commands' : 'Effort'
           }
           data-kind={open}
         >
@@ -716,60 +800,7 @@ const PromptBar: React.FC<PromptBarProps> = ({
               </div>
             </>
           ) : (
-            <>
-              <span
-                ref={glowRef}
-                className="pointer-events-none absolute left-1 right-1 rounded-lg bg-[color-mix(in_srgb,var(--pb-ink)_8%,transparent)] opacity-0 transition-[top,height,opacity] duration-[220ms,220ms,150ms] ease-[cubic-bezier(0.23,1,0.32,1)] motion-reduce:transition-opacity"
-                aria-hidden="true"
-              />
-              {list.map((row, i) => (
-                <button
-                  key={row.key}
-                  ref={el => {
-                    rowRefs.current[i] = el;
-                  }}
-                  type="button"
-                  role="option"
-                  aria-selected={i === cursor}
-                  className="relative z-[1] flex h-9 w-full cursor-pointer items-center gap-2.5 rounded-lg border-0 bg-transparent px-2 text-left font-inherit text-inherit outline-none [-webkit-tap-highlight-color:transparent]"
-                  onMouseDown={e => e.preventDefault()}
-                  onPointerEnter={() => setActive(i)}
-                  onClick={() => pick(row)}
-                >
-                  {open === 'at' || (open === 'model' && row.icon) ? (
-                    <span className="inline-flex w-5 flex-none justify-center text-[color-mix(in_srgb,var(--pb-ink)_70%,transparent)]">
-                      {renderIcon(row.icon, 15)}
-                    </span>
-                  ) : null}
-                  <span className="flex-none truncate text-[13px] font-medium">{row.name}</span>
-                  {row.description ? (
-                    <span className="min-w-0 flex-1 truncate text-xs text-[color-mix(in_srgb,var(--pb-ink)_55%,transparent)]">
-                      {row.description}
-                    </span>
-                  ) : null}
-                  {open === 'model' ? (
-                    <>
-                      {row.tag ? (
-                        <span className="ml-auto flex-none text-[11px] text-[color-mix(in_srgb,var(--pb-ink)_55%,transparent)]">
-                          {row.tag}
-                        </span>
-                      ) : null}
-                      <span
-                        className="inline-flex w-4 flex-none justify-center opacity-0 data-[on]:opacity-100"
-                        data-on={row.key === model?.key ? '' : undefined}
-                      >
-                        <Check size={13} strokeWidth={2.5} />
-                      </span>
-                    </>
-                  ) : null}
-                </button>
-              ))}
-              {list.length === 0 ? (
-                <div className="flex h-9 items-center px-2 text-xs text-[color-mix(in_srgb,var(--pb-ink)_55%,transparent)]">
-                  No matches for “{query}”
-                </div>
-              ) : null}
-            </>
+            renderMenuRows()
           )}
         </motion.div>
       ) : null}
@@ -784,7 +815,10 @@ const PromptBar: React.FC<PromptBarProps> = ({
         onPointerDown={e => {
           if (e.target === e.currentTarget || e.target === inputRef.current) closeMenus();
         }}
-        onClick={focusInput}
+        onClick={e => {
+          if (e.target instanceof Element && e.target.closest('button')) return;
+          focusInput();
+        }}
       >
         <span
           aria-hidden="true"
@@ -843,7 +877,10 @@ const PromptBar: React.FC<PromptBarProps> = ({
             closeMenus();
             setActive(0);
           }}
-          onFocus={closeMenus}
+          onFocus={() => {
+            if (suppressFocusCloseRef.current) return;
+            closeMenus();
+          }}
           onKeyDown={onKeyDown}
         />
 
@@ -861,7 +898,7 @@ const PromptBar: React.FC<PromptBarProps> = ({
               setEffortOpen(false);
               setActive(0);
               setPlusOpen(v => !v);
-              focusInput();
+              focusInput(true);
             }}
           >
             <Plus size={16} strokeWidth={2} />
@@ -872,32 +909,58 @@ const PromptBar: React.FC<PromptBarProps> = ({
           <span className="flex-1" />
 
           {models.length > 0 ? (
-            <button
-              type="button"
-              className="inline-flex h-7 flex-none cursor-pointer items-center gap-[5px] rounded-lg border-0 bg-transparent px-2 text-xs font-medium text-[color-mix(in_srgb,var(--pb-ink)_70%,transparent)] outline-none select-none touch-manipulation [-webkit-tap-highlight-color:transparent] transition-[background-color,color] duration-150 hover:enabled:bg-[color-mix(in_srgb,var(--pb-ink)_8%,transparent)] hover:enabled:text-[var(--pb-ink)] data-[on]:bg-[color-mix(in_srgb,var(--pb-ink)_8%,transparent)] data-[on]:text-[var(--pb-ink)] disabled:cursor-not-allowed disabled:opacity-55"
-              disabled={disabled || modelLocked}
-              title={modelLocked ? modelLockedTitle : undefined}
-              aria-label="Select agent"
-              aria-expanded={modelOpen}
-              data-on={modelOpen ? '' : undefined}
-              onMouseDown={e => e.preventDefault()}
-              onClick={() => {
-                if (modelLocked || disabled) return;
-                setPlusOpen(false);
-                setEffortOpen(false);
-                setActive(Math.max(0, models.indexOf(model)));
-                setModelOpen(v => !v);
-                focusInput();
-              }}
-            >
-              {model?.icon ? renderIcon(model.icon, 14) : null}
-              <span className="hidden sm:inline max-w-[140px] truncate">{model?.name}</span>
-              {modelLocked ? (
-                <Lock size={12} strokeWidth={2.2} />
-              ) : (
-                <ChevronDown size={13} strokeWidth={2.2} />
-              )}
-            </button>
+            <div className="relative flex-none">
+              <button
+                ref={modelTriggerRef}
+                type="button"
+                className="inline-flex h-7 flex-none cursor-pointer items-center gap-[5px] rounded-lg border-0 bg-transparent px-2 text-xs font-medium text-[color-mix(in_srgb,var(--pb-ink)_70%,transparent)] outline-none select-none touch-manipulation [-webkit-tap-highlight-color:transparent] transition-[background-color,color] duration-150 hover:enabled:bg-[color-mix(in_srgb,var(--pb-ink)_8%,transparent)] hover:enabled:text-[var(--pb-ink)] data-[on]:bg-[color-mix(in_srgb,var(--pb-ink)_8%,transparent)] data-[on]:text-[var(--pb-ink)] disabled:cursor-not-allowed disabled:opacity-55"
+                disabled={disabled || modelLocked}
+                title={modelLocked ? modelLockedTitle : undefined}
+                aria-label="Select agent"
+                aria-expanded={modelOpen}
+                data-on={modelOpen ? '' : undefined}
+                onMouseDown={e => e.preventDefault()}
+                onClick={() => {
+                  if (modelLocked || disabled) return;
+                  setPlusOpen(false);
+                  setEffortOpen(false);
+                  setActive(Math.max(0, models.indexOf(model)));
+                  setModelOpen(v => !v);
+                  focusInput(true);
+                }}
+              >
+                {model?.icon ? renderIcon(model.icon, 14) : null}
+                <span className="hidden sm:inline max-w-[140px] truncate">{model?.name}</span>
+                {modelLocked ? (
+                  <Lock size={12} strokeWidth={2.2} />
+                ) : (
+                  <ChevronDown size={13} strokeWidth={2.2} />
+                )}
+              </button>
+
+              {open === 'model' ? (
+                <motion.div
+                  initial={
+                    reduce
+                      ? false
+                      : { opacity: 0, y: modelPlacement === 'below' ? -4 : 4, scale: 0.98 }
+                  }
+                  animate={{ opacity: 1, y: 0, scale: 1 }}
+                  transition={reduce ? { duration: 0 } : { duration: 0.18, ease: EASE_OUT }}
+                  className={cn(
+                    'absolute right-0 z-30 w-[260px] max-w-[calc(100vw-32px)] max-h-[280px] overflow-y-auto overflow-x-hidden rounded-xl border border-border bg-[var(--pb-menu)] p-1 text-[var(--pb-ink)] shadow-[0_10px_30px_-10px_rgba(0,0,0,0.25),0_1px_2px_rgba(0,0,0,0.08)]',
+                    modelPlacement === 'below'
+                      ? 'top-[calc(100%+8px)] origin-top-right'
+                      : 'bottom-[calc(100%+8px)] origin-bottom-right'
+                  )}
+                  role="listbox"
+                  aria-label="Agents"
+                  data-kind="model"
+                >
+                  {renderMenuRows()}
+                </motion.div>
+              ) : null}
+            </div>
           ) : null}
 
           {efforts.length > 0 ? (
@@ -914,7 +977,7 @@ const PromptBar: React.FC<PromptBarProps> = ({
                 setPlusOpen(false);
                 setModelOpen(false);
                 setEffortOpen(v => !v);
-                focusInput();
+                focusInput(true);
               }}
             >
               <Sparkles size={13} strokeWidth={2} />

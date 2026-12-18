@@ -9,37 +9,54 @@ import {
   Settings,
   ArrowUpRight,
 } from 'lucide-react';
+import { Trans, useLingui } from '@lingui/react/macro';
 import { Button } from '../components/ui/button';
 
-const QUICK_LINKS = [
-  {
-    to: '/chat',
-    label: 'Chat',
-    description: 'Start or resume a conversation',
-    icon: MessageSquare,
-  },
-  {
-    to: '/agents',
-    label: 'Agents',
-    description: 'Manage and run your AI agents',
-    icon: Bot,
-  },
-  {
-    to: '/knowledge-base',
-    label: 'Knowledge Base',
-    description: 'Browse indexed documents and sources',
-    icon: BookOpen,
-  },
-  {
-    to: '/settings',
-    label: 'Settings',
-    description: 'Memory imports, persona, and privacy',
-    icon: Settings,
-  },
-] as const;
-
 const NotFoundPage: React.FC = () => {
+  const { t } = useLingui();
   const navigate = useNavigate();
+
+  const quickLinks = [
+    {
+      to: '/chat',
+      label: t({ id: 'notFound.links.chat.label', message: 'Chat' }),
+      description: t({
+        id: 'notFound.links.chat.description',
+        message: 'Start or resume a conversation',
+      }),
+      icon: MessageSquare,
+    },
+    {
+      to: '/agents',
+      label: t({ id: 'notFound.links.agents.label', message: 'Agents' }),
+      description: t({
+        id: 'notFound.links.agents.description',
+        message: 'Manage and run your AI agents',
+      }),
+      icon: Bot,
+    },
+    {
+      to: '/knowledge-base',
+      label: t({
+        id: 'notFound.links.knowledgeBase.label',
+        message: 'Knowledge Base',
+      }),
+      description: t({
+        id: 'notFound.links.knowledgeBase.description',
+        message: 'Browse indexed documents and sources',
+      }),
+      icon: BookOpen,
+    },
+    {
+      to: '/settings',
+      label: t({ id: 'notFound.links.settings.label', message: 'Settings' }),
+      description: t({
+        id: 'notFound.links.settings.description',
+        message: 'Memory imports, persona, and privacy',
+      }),
+      icon: Settings,
+    },
+  ] as const;
 
   return (
     <div className="flex flex-1 flex-col items-center justify-center px-6 py-12">
@@ -53,10 +70,12 @@ const NotFoundPage: React.FC = () => {
             404
           </p>
           <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-foreground">
-            This route doesn&apos;t exist
+            <Trans id="notFound.heading">This route doesn&apos;t exist</Trans>
           </h1>
           <p className="text-sm text-muted-foreground max-w-md leading-relaxed">
-            The address may be mistyped or the page has moved. Return to your previous view or jump straight to a workspace section.
+            <Trans id="notFound.description">
+              The address may be mistyped or the page has moved. Return to your previous view or jump straight to a workspace section.
+            </Trans>
           </p>
         </div>
 
@@ -65,23 +84,25 @@ const NotFoundPage: React.FC = () => {
           <Button asChild>
             <Link to="/">
               <Home className="h-4 w-4" />
-              Back to Home
+              <Trans id="notFound.backToHome">Back to Home</Trans>
             </Link>
           </Button>
 
           <Button type="button" variant="outline" onClick={() => navigate(-1)}>
             <ArrowLeft className="h-4 w-4" />
-            Go back
+            <Trans id="notFound.goBack">Go back</Trans>
           </Button>
         </div>
 
         {/* Quick workspace destinations */}
         <div className="border-t border-border pt-6 space-y-3">
           <h2 className="text-xs font-medium text-muted-foreground">
-            Workspace destinations
+            <Trans id="notFound.destinationsHeading">
+              Workspace destinations
+            </Trans>
           </h2>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-            {QUICK_LINKS.map(({ to, label, description, icon: Icon }) => (
+            {quickLinks.map(({ to, label, description, icon: Icon }) => (
               <Link
                 key={to}
                 to={to}

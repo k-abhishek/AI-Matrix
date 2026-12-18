@@ -2,7 +2,6 @@ import React, { useState } from 'react';
 import { Brain, Upload } from 'lucide-react';
 import { MemoryImportPanel } from './MemoryImportPanel';
 import { ImportJobsPanel } from './ImportJobsPanel';
-import { ImportPreviewPanel } from './ImportPreviewPanel';
 import { PersonaPrivacyPanel } from './PersonaPrivacyPanel';
 import { useUserStore } from '../../../store/userStore';
 import { cn } from '../../../utils/cn';
@@ -33,7 +32,7 @@ export const MemorySettingsSection: React.FC = () => {
           )}
         >
           <Upload className="h-3.5 w-3.5" />
-          Import & Review Memories
+          Import Memories
         </button>
 
         <button
@@ -67,13 +66,6 @@ export const MemorySettingsSection: React.FC = () => {
             selectedJobId={selectedJobId}
             onSelectJob={setSelectedJobId}
           />
-
-          {selectedJobId && (
-            <ImportPreviewPanel
-              importJobId={selectedJobId}
-              onClose={() => setSelectedJobId(null)}
-            />
-          )}
         </div>
       ) : (
         <PersonaPrivacyPanel />

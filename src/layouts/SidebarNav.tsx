@@ -10,6 +10,7 @@ import {
   Bot,
   ShieldCheck,
 } from "lucide-react";
+import { useLingui } from "@lingui/react/macro";
 import { cn } from "../utils/cn";
 import { SearchChatModal } from "../components/chat/SearchChatModal";
 import { useChatStore } from "../store";
@@ -69,6 +70,7 @@ export const SidebarNav: React.FC<SidebarNavProps> = ({
   className,
   setIsCollapsed,
 }) => {
+  const { t } = useLingui();
   const location = useLocation();
   const navigate = useNavigate();
   const [isSearchOpen, setIsSearchOpen] = useState(false);
@@ -98,13 +100,46 @@ export const SidebarNav: React.FC<SidebarNavProps> = ({
     }
   };
 
-  const homeItem = navigationItems[0];
-  const otherItems = navigationItems.slice(1);
+  const localizedNavItems: NavItem[] = [
+    {
+      title: t({ id: "nav.home", message: "Home" }),
+      href: "/",
+      icon: Home,
+    },
+    {
+      title: t({ id: "nav.agents", message: "Agents" }),
+      href: "/agents",
+      icon: Bot,
+    },
+    {
+      title: t({ id: "nav.knowledgeBase", message: "Knowledge Base" }),
+      href: "/knowledge-base",
+      icon: BookOpen,
+    },
+    {
+      title: t({ id: "nav.connectors", message: "Connectors" }),
+      href: "/connector",
+      icon: Plug,
+    },
+    {
+      title: t({ id: "nav.people", message: "People" }),
+      href: "/org",
+      icon: User,
+    },
+    {
+      title: t({ id: "nav.about", message: "About" }),
+      href: "/about",
+      icon: Info,
+    },
+  ];
+
+  const homeItem = localizedNavItems[0];
+  const otherItems = localizedNavItems.slice(1);
   const visibleItems = canViewGuardrails
     ? [
         ...otherItems.slice(0, 4),
         {
-          title: "Guardrails",
+          title: t({ id: "nav.guardrails", message: "Guardrails" }),
           href: "/guardrails",
           icon: ShieldCheck,
         },

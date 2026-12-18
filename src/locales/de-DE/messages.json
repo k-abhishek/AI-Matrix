@@ -1,0 +1,646 @@
+{
+  "nav.about": {
+    "translation": "",
+    "message": "About",
+    "origin": [
+      [
+        "src/layouts/SidebarNav.tsx"
+      ]
+    ],
+    "obsolete": false,
+    "extra": {
+      "sourceHash": "4efca0d10c5f",
+      "status": "untranslated"
+    }
+  },
+  "nav.agents": {
+    "translation": "",
+    "message": "Agents",
+    "origin": [
+      [
+        "src/layouts/SidebarNav.tsx"
+      ]
+    ],
+    "obsolete": false,
+    "extra": {
+      "sourceHash": "279b44d2ab4b",
+      "status": "untranslated"
+    }
+  },
+  "nav.connectors": {
+    "translation": "",
+    "message": "Connectors",
+    "origin": [
+      [
+        "src/layouts/SidebarNav.tsx"
+      ]
+    ],
+    "obsolete": false,
+    "extra": {
+      "sourceHash": "c3d2e79ebdd0",
+      "status": "untranslated"
+    }
+  },
+  "nav.guardrails": {
+    "translation": "",
+    "message": "Guardrails",
+    "origin": [
+      [
+        "src/layouts/SidebarNav.tsx"
+      ]
+    ],
+    "obsolete": false,
+    "extra": {
+      "sourceHash": "443f975eefe8",
+      "status": "untranslated"
+    }
+  },
+  "nav.home": {
+    "translation": "",
+    "message": "Home",
+    "origin": [
+      [
+        "src/layouts/SidebarNav.tsx"
+      ]
+    ],
+    "obsolete": false,
+    "extra": {
+      "sourceHash": "3a78695388b3",
+      "status": "untranslated"
+    }
+  },
+  "nav.knowledgeBase": {
+    "translation": "",
+    "message": "Knowledge Base",
+    "origin": [
+      [
+        "src/layouts/SidebarNav.tsx"
+      ]
+    ],
+    "obsolete": false,
+    "extra": {
+      "sourceHash": "12bbbbf8f137",
+      "status": "untranslated"
+    }
+  },
+  "nav.people": {
+    "translation": "",
+    "message": "People",
+    "origin": [
+      [
+        "src/layouts/SidebarNav.tsx"
+      ]
+    ],
+    "obsolete": false,
+    "extra": {
+      "sourceHash": "7db20897053b",
+      "status": "untranslated"
+    }
+  },
+  "notFound.backToHome": {
+    "translation": "",
+    "message": "Back to Home",
+    "origin": [
+      [
+        "src/pages/NotFoundPage.tsx"
+      ]
+    ],
+    "obsolete": false,
+    "extra": {
+      "sourceHash": "eec784267763",
+      "status": "untranslated"
+    }
+  },
+  "notFound.description": {
+    "translation": "",
+    "message": "The address may be mistyped or the page has moved. Return to your previous view or jump straight to a workspace section.",
+    "origin": [
+      [
+        "src/pages/NotFoundPage.tsx"
+      ]
+    ],
+    "obsolete": false,
+    "extra": {
+      "sourceHash": "af4639b46729",
+      "status": "untranslated"
+    }
+  },
+  "notFound.destinationsHeading": {
+    "translation": "",
+    "message": "Workspace destinations",
+    "origin": [
+      [
+        "src/pages/NotFoundPage.tsx"
+      ]
+    ],
+    "obsolete": false,
+    "extra": {
+      "sourceHash": "9b15492b538c",
+      "status": "untranslated"
+    }
+  },
+  "notFound.goBack": {
+    "translation": "",
+    "message": "Go back",
+    "origin": [
+      [
+        "src/pages/NotFoundPage.tsx"
+      ]
+    ],
+    "obsolete": false,
+    "extra": {
+      "sourceHash": "6aadac2f2b7a",
+      "status": "untranslated"
+    }
+  },
+  "notFound.heading": {
+    "translation": "",
+    "message": "This route doesn&apos;t exist",
+    "origin": [
+      [
+        "src/pages/NotFoundPage.tsx"
+      ]
+    ],
+    "obsolete": false,
+    "extra": {
+      "sourceHash": "8426ba563125",
+      "status": "untranslated"
+    }
+  },
+  "notFound.links.agents.description": {
+    "translation": "",
+    "message": "Manage and run your AI agents",
+    "origin": [
+      [
+        "src/pages/NotFoundPage.tsx"
+      ]
+    ],
+    "obsolete": false,
+    "extra": {
+      "sourceHash": "6124e0aa66e0",
+      "status": "untranslated"
+    }
+  },
+  "notFound.links.agents.label": {
+    "translation": "",
+    "message": "Agents",
+    "origin": [
+      [
+        "src/pages/NotFoundPage.tsx"
+      ]
+    ],
+    "obsolete": false,
+    "extra": {
+      "sourceHash": "279b44d2ab4b",
+      "status": "untranslated"
+    }
+  },
+  "notFound.links.chat.description": {
+    "translation": "",
+    "message": "Start or resume a conversation",
+    "origin": [
+      [
+        "src/pages/NotFoundPage.tsx"
+      ]
+    ],
+    "obsolete": false,
+    "extra": {
+      "sourceHash": "af2a7ced4e40",
+      "status": "untranslated"
+    }
+  },
+  "notFound.links.chat.label": {
+    "translation": "",
+    "message": "Chat",
+    "origin": [
+      [
+        "src/pages/NotFoundPage.tsx"
+      ]
+    ],
+    "obsolete": false,
+    "extra": {
+      "sourceHash": "460b3a7da007",
+      "status": "untranslated"
+    }
+  },
+  "notFound.links.knowledgeBase.description": {
+    "translation": "",
+    "message": "Browse indexed documents and sources",
+    "origin": [
+      [
+        "src/pages/NotFoundPage.tsx"
+      ]
+    ],
+    "obsolete": false,
+    "extra": {
+      "sourceHash": "c5a6db02d6eb",
+      "status": "untranslated"
+    }
+  },
+  "notFound.links.knowledgeBase.label": {
+    "translation": "",
+    "message": "Knowledge Base",
+    "origin": [
+      [
+        "src/pages/NotFoundPage.tsx"
+      ]
+    ],
+    "obsolete": false,
+    "extra": {
+      "sourceHash": "12bbbbf8f137",
+      "status": "untranslated"
+    }
+  },
+  "notFound.links.settings.description": {
+    "translation": "",
+    "message": "Memory imports, persona, and privacy",
+    "origin": [
+      [
+        "src/pages/NotFoundPage.tsx"
+      ]
+    ],
+    "obsolete": false,
+    "extra": {
+      "sourceHash": "3a6c14327c29",
+      "status": "untranslated"
+    }
+  },
+  "notFound.links.settings.label": {
+    "translation": "",
+    "message": "Settings",
+    "origin": [
+      [
+        "src/pages/NotFoundPage.tsx"
+      ]
+    ],
+    "obsolete": false,
+    "extra": {
+      "sourceHash": "74a883a037bc",
+      "status": "untranslated"
+    }
+  },
+  "profile.accountProfile": {
+    "translation": "",
+    "message": "Account Profile",
+    "origin": [
+      [
+        "src/layouts/UserProfile.tsx"
+      ]
+    ],
+    "obsolete": false,
+    "extra": {
+      "sourceHash": "f4fc7a166611",
+      "status": "untranslated"
+    }
+  },
+  "profile.logOut": {
+    "translation": "",
+    "message": "Log out",
+    "origin": [
+      [
+        "src/layouts/UserProfile.tsx"
+      ]
+    ],
+    "obsolete": false,
+    "extra": {
+      "sourceHash": "49616145514e",
+      "status": "untranslated"
+    }
+  },
+  "profile.settings": {
+    "translation": "",
+    "message": "Settings",
+    "origin": [
+      [
+        "src/layouts/UserProfile.tsx"
+      ]
+    ],
+    "obsolete": false,
+    "extra": {
+      "sourceHash": "74a883a037bc",
+      "status": "untranslated"
+    }
+  },
+  "profile.signIn": {
+    "translation": "",
+    "message": "Sign In",
+    "origin": [
+      [
+        "src/layouts/UserProfile.tsx"
+      ]
+    ],
+    "obsolete": false,
+    "extra": {
+      "sourceHash": "bcc0bcc9140b",
+      "status": "untranslated"
+    }
+  },
+  "settings.eyebrow": {
+    "translation": "",
+    "message": "User Settings",
+    "origin": [
+      [
+        "src/pages/UserSettingsPage.tsx"
+      ]
+    ],
+    "obsolete": false,
+    "extra": {
+      "sourceHash": "818ed0c87562",
+      "status": "untranslated"
+    }
+  },
+  "settings.memory.description": {
+    "translation": "",
+    "message": "Import memories from other AI assistants, review and approve extracted facts before saving, and manage your personal AI persona and privacy controls.",
+    "origin": [
+      [
+        "src/pages/UserSettingsPage.tsx"
+      ]
+    ],
+    "obsolete": false,
+    "extra": {
+      "sourceHash": "3824ab2e3218",
+      "status": "untranslated"
+    }
+  },
+  "settings.memory.sectionAriaLabel": {
+    "translation": "",
+    "message": "My AI Memory settings",
+    "origin": [
+      [
+        "src/pages/UserSettingsPage.tsx"
+      ]
+    ],
+    "obsolete": false,
+    "extra": {
+      "sourceHash": "46487c5935bb",
+      "status": "untranslated"
+    }
+  },
+  "settings.memory.sectionTitle": {
+    "translation": "",
+    "message": "Memory & Persona Controls",
+    "origin": [
+      [
+        "src/pages/UserSettingsPage.tsx"
+      ]
+    ],
+    "obsolete": false,
+    "extra": {
+      "sourceHash": "f620871011bd",
+      "status": "untranslated"
+    }
+  },
+  "settings.memory.title": {
+    "translation": "",
+    "message": "My AI Memory",
+    "origin": [
+      [
+        "src/pages/UserSettingsPage.tsx"
+      ]
+    ],
+    "obsolete": false,
+    "extra": {
+      "sourceHash": "71b4eab0b43d",
+      "status": "untranslated"
+    }
+  },
+  "settings.navigationAriaLabel": {
+    "translation": "",
+    "message": "Settings navigation",
+    "origin": [
+      [
+        "src/pages/UserSettingsPage.tsx"
+      ]
+    ],
+    "obsolete": false,
+    "extra": {
+      "sourceHash": "b22070ae779f",
+      "status": "untranslated"
+    }
+  },
+  "settings.preferences.appearanceDescription": {
+    "translation": "",
+    "message": "Select your preferred color theme for the workspace interface.",
+    "origin": [
+      [
+        "src/components/settings/preferences/PreferencesSettingsSection.tsx"
+      ]
+    ],
+    "obsolete": false,
+    "extra": {
+      "sourceHash": "6a406f865042",
+      "status": "untranslated"
+    }
+  },
+  "settings.preferences.appearanceLabel": {
+    "translation": "",
+    "message": "Appearance",
+    "origin": [
+      [
+        "src/components/settings/preferences/PreferencesSettingsSection.tsx"
+      ]
+    ],
+    "obsolete": false,
+    "extra": {
+      "sourceHash": "3907fa7f8072",
+      "status": "untranslated"
+    }
+  },
+  "settings.preferences.description": {
+    "translation": "",
+    "message": "Customize your workspace appearance, notification behavior, and personal assistant defaults.",
+    "origin": [
+      [
+        "src/pages/UserSettingsPage.tsx"
+      ]
+    ],
+    "obsolete": false,
+    "extra": {
+      "sourceHash": "60a7cc938436",
+      "status": "untranslated"
+    }
+  },
+  "settings.preferences.languageDescription": {
+    "translation": "",
+    "message": "Choose your preferred language and regional formatting for dates, numbers, and assistant responses.",
+    "origin": [
+      [
+        "src/components/settings/preferences/PreferencesSettingsSection.tsx"
+      ]
+    ],
+    "obsolete": false,
+    "extra": {
+      "sourceHash": "42751a46625f",
+      "status": "untranslated"
+    }
+  },
+  "settings.preferences.languageLabel": {
+    "translation": "",
+    "message": "Language & Locale",
+    "origin": [
+      [
+        "src/components/settings/preferences/PreferencesSettingsSection.tsx"
+      ]
+    ],
+    "obsolete": false,
+    "extra": {
+      "sourceHash": "740d368fb23b",
+      "status": "untranslated"
+    }
+  },
+  "settings.preferences.localeAriaLabel": {
+    "translation": "",
+    "message": "Locale",
+    "origin": [
+      [
+        "src/components/settings/preferences/PreferencesSettingsSection.tsx"
+      ]
+    ],
+    "obsolete": false,
+    "extra": {
+      "sourceHash": "ca3dc612f47e",
+      "status": "untranslated"
+    }
+  },
+  "settings.preferences.localeUpdated": {
+    "translation": "",
+    "message": "Locale updated to ${localeLabel}",
+    "origin": [
+      [
+        "src/components/settings/preferences/PreferencesSettingsSection.tsx"
+      ]
+    ],
+    "obsolete": false,
+    "extra": {
+      "sourceHash": "e3732f67087d",
+      "status": "untranslated"
+    }
+  },
+  "settings.preferences.sectionAriaLabel": {
+    "translation": "",
+    "message": "User Preferences settings",
+    "origin": [
+      [
+        "src/pages/UserSettingsPage.tsx"
+      ]
+    ],
+    "obsolete": false,
+    "extra": {
+      "sourceHash": "4da78f6670b8",
+      "status": "untranslated"
+    }
+  },
+  "settings.preferences.sectionTitle": {
+    "translation": "",
+    "message": "General Preferences",
+    "origin": [
+      [
+        "src/pages/UserSettingsPage.tsx"
+      ]
+    ],
+    "obsolete": false,
+    "extra": {
+      "sourceHash": "127c3f97b7a6",
+      "status": "untranslated"
+    }
+  },
+  "settings.preferences.selectLocalePlaceholder": {
+    "translation": "",
+    "message": "Select locale",
+    "origin": [
+      [
+        "src/components/settings/preferences/PreferencesSettingsSection.tsx"
+      ]
+    ],
+    "obsolete": false,
+    "extra": {
+      "sourceHash": "dbdf6ea747f2",
+      "status": "untranslated"
+    }
+  },
+  "settings.preferences.themeAriaLabel": {
+    "translation": "",
+    "message": "Workspace theme",
+    "origin": [
+      [
+        "src/components/settings/preferences/PreferencesSettingsSection.tsx"
+      ]
+    ],
+    "obsolete": false,
+    "extra": {
+      "sourceHash": "e80a5935ba7e",
+      "status": "untranslated"
+    }
+  },
+  "settings.preferences.themeDark": {
+    "translation": "",
+    "message": "Dark",
+    "origin": [
+      [
+        "src/components/settings/preferences/PreferencesSettingsSection.tsx"
+      ]
+    ],
+    "obsolete": false,
+    "extra": {
+      "sourceHash": "60acc53f13a5",
+      "status": "untranslated"
+    }
+  },
+  "settings.preferences.themeLight": {
+    "translation": "",
+    "message": "Light",
+    "origin": [
+      [
+        "src/components/settings/preferences/PreferencesSettingsSection.tsx"
+      ]
+    ],
+    "obsolete": false,
+    "extra": {
+      "sourceHash": "dbcd5e7bb7a0",
+      "status": "untranslated"
+    }
+  },
+  "settings.preferences.title": {
+    "translation": "",
+    "message": "Preferences",
+    "origin": [
+      [
+        "src/pages/UserSettingsPage.tsx"
+      ]
+    ],
+    "obsolete": false,
+    "extra": {
+      "sourceHash": "66962f72a088",
+      "status": "untranslated"
+    }
+  },
+  "settings.tabs.memory": {
+    "translation": "",
+    "message": "Memory",
+    "origin": [
+      [
+        "src/pages/UserSettingsPage.tsx"
+      ]
+    ],
+    "obsolete": false,
+    "extra": {
+      "sourceHash": "c3963aedaac6",
+      "status": "untranslated"
+    }
+  },
+  "settings.tabs.preferences": {
+    "translation": "",
+    "message": "Preferences",
+    "origin": [
+      [
+        "src/pages/UserSettingsPage.tsx"
+      ]
+    ],
+    "obsolete": false,
+    "extra": {
+      "sourceHash": "66962f72a088",
+      "status": "untranslated"
+    }
+  }
+}

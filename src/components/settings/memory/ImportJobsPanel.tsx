@@ -2,8 +2,6 @@ import React, { useState } from 'react';
 import {
   AlertCircle,
   CheckCircle2,
-  Clock,
-  Eye,
   History,
   RefreshCw,
   Trash2,
@@ -37,11 +35,11 @@ function getStatusBadgeProps(status: MemoryImportJobStatus): {
       icon: <CheckCircle2 className="h-3 w-3" />,
     };
   }
-  if (upper === 'AWAITING_APPROVAL') {
+  if (upper === 'PARTIALLY_COMPLETED') {
     return {
-      label: 'AWAITING_APPROVAL',
+      label: 'PARTIALLY_COMPLETED',
       className: 'bg-warning/10 text-warning border-warning/25',
-      icon: <Clock className="h-3 w-3" />,
+      icon: <AlertCircle className="h-3 w-3" />,
     };
   }
   if (upper === 'FAILED') {
@@ -151,11 +149,7 @@ export const ImportJobsPanel: React.FC<ImportJobsPanelProps> = ({
           {mergedJobs.map((job) => {
             const badge = getStatusBadgeProps(job.status);
             const isSelected = selectedJobId === job.importJobId;
-            const upperStatus = String(job.status).toUpperCase();
-            const canCancel =
-              isImportJobActive(job.status) || upperStatus === 'AWAITING_APPROVAL';
-            const canReview =
-              upperStatus === 'AWAITING_APPROVAL' || job.totalCandidates > 0;
+            const canCancel = isImportJobActive(job.status);
 
             return (
               <div
@@ -195,19 +189,6 @@ export const ImportJobsPanel: React.FC<ImportJobsPanelProps> = ({
                   </div>
 
                   <div className="flex flex-wrap items-center gap-2 shrink-0">
-                    {canReview && (
-                      <Button
-                        type="button"
-                        size="sm"
-                        variant={isSelected ? 'default' : 'outline'}
-                        onClick={() => onSelectJob(job.importJobId)}
-                        className="gap-1.5"
-                      >
-                        <Eye className="h-3.5 w-3.5" />
-                        {isSelected ? 'Reviewing' : 'Review Candidates'}
-                      </Button>
-                    )}
-
                     {canCancel && (
                       <Button
                         type="button"

@@ -69,6 +69,7 @@ const router = createBrowserRouter([
       },
       { path: "/about", element: <AboutPage /> },
       { path: "/settings", element: <UserSettingsPage /> },
+      { path: "/settings/preferences", element: <UserSettingsPage /> },
       { path: "/settings/memory", element: <UserSettingsPage /> },
       { path: "/not-found", element: <NotFoundPage /> },
       { path: "*", element: <Navigate to="/not-found" replace /> },

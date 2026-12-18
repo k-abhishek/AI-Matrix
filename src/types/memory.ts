@@ -1,20 +1,21 @@
 export type MemoryImportProviderId =
-  | 'chatgpt'
   | 'openai'
-  | 'claude'
   | 'anthropic'
-  | 'gemini'
   | 'google'
-  | 'generic'
+  | 'generic_json'
+  | 'markdown'
+  | 'plain_text'
   | (string & {});
 
 export interface MemoryImportProvider {
-  id: MemoryImportProviderId;
-  name: string;
+  provider: MemoryImportProviderId;
+  displayName: string;
+  exportInstructions: string | string[];
   description?: string;
-  supportedFormats: string[];
-  exportInstructions: string[];
+  supportedFormats?: string[];
   privacyNote?: string;
+  id?: MemoryImportProviderId;
+  name?: string;
 }
 
 export interface CreateMemoryImportPayload {
@@ -30,8 +31,8 @@ export type MemoryImportJobStatus =
   | 'PROCESSING'
   | 'SCANNING'
   | 'PARSING'
-  | 'AWAITING_APPROVAL'
   | 'COMPLETED'
+  | 'PARTIALLY_COMPLETED'
   | 'FAILED'
   | 'CANCELLED'
   | (string & {});
@@ -96,45 +97,71 @@ export interface MemoryPreviewResponse {
   categories?: string[];
 }
 
-export interface UpdateCandidatePayload {
-  action?: 'approve' | 'reject' | 'edit';
-  status?: CandidateReviewStatus;
-  content?: string;
-  category?: string;
-}
-
-export interface ApproveAllSafeResponse {
-  importJobId: string;
-  approvedCount: number;
-  importedCount?: number;
-  status?: MemoryImportJobStatus;
-}
-
 export interface PersonaProvenanceEntry {
   source: string;
   field?: string;
   summary?: string;
   updatedAt?: string;
   confidence?: number;
+  observationCount?: number;
+  userConfirmed?: boolean;
+  sourceProvider?: string;
+}
+
+export interface PersonaCommunicationStyle {
+  preferredTerminology?: string[];
+  explanationStyle?: string;
+  [key: string]: unknown;
+}
+
+export interface PersonaResponsePreferences {
+  preferredFormat?: string[];
+  prefersCodeExamples?: boolean;
+  [key: string]: unknown;
+}
+
+export interface PersonaWorkingStyle {
+  problemSolvingApproach?: string;
+  decisionMakingStyle?: string;
+  [key: string]: unknown;
+}
+
+export interface PersonaProfessionalContext {
+  role?: string;
+  expertiseAreas?: string[];
+  technologies?: string[];
+  currentFocusAreas?: string[];
+  [key: string]: unknown;
+}
+
+export interface PersonaInteractionPatterns {
+  commonRequestTypes?: string[];
+  frequentlyRequestedFormats?: string[];
+  [key: string]: unknown;
 }
 
 export interface UserMemoryPersona {
-  communicationStyle: string;
-  responsePreferences: string;
-  workingStyle: string;
+  userId?: string;
+  workspaceId?: string;
+  communicationStyle: PersonaCommunicationStyle | string;
+  responsePreferences: PersonaResponsePreferences | string;
+  workingStyle: PersonaWorkingStyle | string;
   interests: string[];
-  professionalContext: string;
+  professionalContext: PersonaProfessionalContext | string;
+  interactionPatterns?: PersonaInteractionPatterns;
   adaptiveLearningEnabled: boolean;
   provenance?: PersonaProvenanceEntry[] | Record<string, unknown>;
+  attributeProvenance?: Record<string, PersonaProvenanceEntry>;
+  version?: number;
   updatedAt?: string;
 }
 
 export interface UpdatePersonaPayload {
-  communicationStyle?: string;
-  responsePreferences?: string;
-  workingStyle?: string;
+  communicationStyle?: PersonaCommunicationStyle | string;
+  responsePreferences?: PersonaResponsePreferences | string;
+  workingStyle?: PersonaWorkingStyle | string;
   interests?: string[];
-  professionalContext?: string;
+  professionalContext?: PersonaProfessionalContext | string;
 }
 
 export interface ToggleAdaptiveLearningPayload {

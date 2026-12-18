@@ -6,7 +6,6 @@ import type {
   MemoryImportJobStatus,
   MemoryPreviewParams,
   ToggleAdaptiveLearningPayload,
-  UpdateCandidatePayload,
   UpdatePersonaPayload,
 } from '../types';
 
@@ -90,6 +89,10 @@ export function useCreateMemoryImport() {
     mutationFn: (payload: CreateMemoryImportPayload) => memoryApi.createImport(payload),
     onSuccess: (job) => {
       queryClient.invalidateQueries({ queryKey: memoryKeys.imports });
+      queryClient.invalidateQueries({
+        queryKey: memoryKeys.persona,
+        refetchType: 'all',
+      });
       if (job?.importJobId) {
         queryClient.setQueryData(memoryKeys.importJob(job.importJobId), job);
       }
@@ -114,49 +117,12 @@ export function useDeleteMemoryImport() {
     mutationFn: (importJobId: string) => memoryApi.deleteImport(importJobId),
     onSuccess: (_res, importJobId) => {
       queryClient.invalidateQueries({ queryKey: memoryKeys.imports });
+      queryClient.invalidateQueries({
+        queryKey: memoryKeys.persona,
+        refetchType: 'all',
+      });
       queryClient.removeQueries({ queryKey: memoryKeys.importJob(importJobId) });
       queryClient.removeQueries({ queryKey: ['memory', 'imports', 'preview', importJobId] });
-    },
-  });
-}
-
-export function useUpdateImportCandidate() {
-  const queryClient = useQueryClient();
-  return useMutation({
-    mutationFn: ({
-      importJobId,
-      importId,
-      payload,
-    }: {
-      importJobId: string;
-      importId: string;
-      payload: UpdateCandidatePayload;
-    }) => memoryApi.updateCandidate(importJobId, importId, payload),
-    onSuccess: (_data, variables) => {
-      queryClient.invalidateQueries({
-        queryKey: ['memory', 'imports', 'preview', variables.importJobId],
-      });
-      queryClient.invalidateQueries({
-        queryKey: memoryKeys.importJob(variables.importJobId),
-      });
-      queryClient.invalidateQueries({ queryKey: memoryKeys.imports });
-    },
-  });
-}
-
-export function useApproveAllSafeCandidates() {
-  const queryClient = useQueryClient();
-  return useMutation({
-    mutationFn: (importJobId: string) => memoryApi.approveAllSafe(importJobId),
-    onSuccess: (_data, importJobId) => {
-      queryClient.invalidateQueries({
-        queryKey: ['memory', 'imports', 'preview', importJobId],
-      });
-      queryClient.invalidateQueries({
-        queryKey: memoryKeys.importJob(importJobId),
-      });
-      queryClient.invalidateQueries({ queryKey: memoryKeys.imports });
-      queryClient.invalidateQueries({ queryKey: memoryKeys.persona });
     },
   });
 }

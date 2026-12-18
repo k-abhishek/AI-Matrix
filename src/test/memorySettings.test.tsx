@@ -6,6 +6,7 @@ import { MemoryRouter } from 'react-router-dom';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { TooltipProvider } from '../components/ui/tooltip';
 import UserSettingsPage from '../pages/UserSettingsPage';
+import { useUserStore } from '../store/userStore';
 
 vi.mock('../components/ui/PageHeader', () => ({
   default: ({
@@ -53,8 +54,6 @@ const { mockMemoryApi, mockAgentApi, mockAuthState } = vi.hoisted(() => ({
     cancelImport: vi.fn(),
     deleteImport: vi.fn(),
     getImportPreview: vi.fn(),
-    updateCandidate: vi.fn(),
-    approveAllSafe: vi.fn(),
     getPersona: vi.fn(),
     updatePersona: vi.fn(),
     toggleAdaptiveLearning: vi.fn(),
@@ -99,6 +98,7 @@ function renderSettingsPage() {
 describe('My AI Memory Settings', () => {
   beforeEach(() => {
     vi.clearAllMocks();
+    useUserStore.getState().setMemoryTab('imports');
 
     mockAgentApi.list.mockResolvedValue([
       { id: 'agent-1', name: 'Research Assistant' },
@@ -140,7 +140,7 @@ describe('My AI Memory Settings', () => {
         importJobId: 'job-1',
         filename: 'chatgpt-export.json',
         provider: 'chatgpt',
-        status: 'AWAITING_APPROVAL',
+        status: 'COMPLETED',
         filesScanned: 3,
         totalCandidates: 12,
         duplicateCount: 2,
@@ -155,7 +155,7 @@ describe('My AI Memory Settings', () => {
       importJobId: 'job-1',
       filename: 'chatgpt-export.json',
       provider: 'chatgpt',
-      status: 'AWAITING_APPROVAL',
+      status: 'COMPLETED',
       filesScanned: 3,
       totalCandidates: 12,
       duplicateCount: 2,
@@ -210,19 +210,19 @@ describe('My AI Memory Settings', () => {
     });
   });
 
-  it('displays provider instructions without credential inputs and uploads a text file', async () => {
+  it('displays provider instructions without credential inputs, uploads a text file, and refreshes persona', async () => {
     const user = userEvent.setup();
     mockMemoryApi.createImport.mockResolvedValue({
       importJobId: 'job-new',
       filename: 'notes.md',
       provider: 'claude',
-      status: 'AWAITING_APPROVAL',
+      status: 'COMPLETED',
       filesScanned: 1,
       totalCandidates: 2,
       duplicateCount: 0,
       conflictCount: 0,
       rejectedCount: 0,
-      importedCount: 0,
+      importedCount: 2,
       createdAt: '2026-12-14T12:30:00Z',
     });
 
@@ -258,11 +258,47 @@ describe('My AI Memory Settings', () => {
         targetAgentId: undefined,
         contentText: '# Memory\nLikes clean code.',
       });
+      // Immediately invalidates/refetches imports
+      expect(mockMemoryApi.listImports.mock.calls.length).toBeGreaterThanOrEqual(2);
+    });
+
+    // Switching to Persona tab loads the updated persona
+    await user.click(screen.getByRole('tab', { name: /My AI Persona & Privacy/i }));
+    await waitFor(() => {
+      expect(mockMemoryApi.getPersona).toHaveBeenCalled();
     });
   });
 
-  it('displays import job counts, supports cancel and delete', async () => {
+  it('displays import job counts, supports cancel for active jobs and delete', async () => {
     const user = userEvent.setup();
+    mockMemoryApi.listImports.mockResolvedValueOnce([
+      {
+        importJobId: 'job-1',
+        filename: 'chatgpt-export.json',
+        provider: 'chatgpt',
+        status: 'PROCESSING',
+        filesScanned: 3,
+        totalCandidates: 12,
+        duplicateCount: 2,
+        conflictCount: 1,
+        rejectedCount: 0,
+        importedCount: 4,
+        createdAt: '2026-12-14T10:00:00Z',
+      },
+    ]);
+    mockMemoryApi.getImportJob.mockResolvedValueOnce({
+      importJobId: 'job-1',
+      filename: 'chatgpt-export.json',
+      provider: 'chatgpt',
+      status: 'PROCESSING',
+      filesScanned: 3,
+      totalCandidates: 12,
+      duplicateCount: 2,
+      conflictCount: 1,
+      rejectedCount: 0,
+      importedCount: 4,
+      createdAt: '2026-12-14T10:00:00Z',
+    });
     mockMemoryApi.cancelImport.mockResolvedValue({
       importJobId: 'job-1',
       filename: 'chatgpt-export.json',
@@ -280,7 +316,7 @@ describe('My AI Memory Settings', () => {
     renderSettingsPage();
 
     expect(await screen.findByText('chatgpt-export.json')).toBeInTheDocument();
-    expect(screen.getByText('AWAITING_APPROVAL')).toBeInTheDocument();
+    expect(screen.getByText('PROCESSING')).toBeInTheDocument();
     expect(screen.getByText('12')).toBeInTheDocument(); // totalCandidates
     expect(screen.getByText('3')).toBeInTheDocument(); // filesScanned
 
@@ -296,58 +332,22 @@ describe('My AI Memory Settings', () => {
     });
   });
 
-  it('reviews, edits, approves, rejects candidates, and approves all safe', async () => {
+  it('displays read-only Imported Items summary without approval or edit buttons', async () => {
     const user = userEvent.setup();
-    mockMemoryApi.updateCandidate.mockResolvedValue({
-      importId: 'cand-1',
-      content: 'Updated preference',
-      category: 'response_preferences',
-      conflictDecision: 'NEW_MEMORY',
-      status: 'APPROVED',
-    });
-    mockMemoryApi.approveAllSafe.mockResolvedValue({
-      importJobId: 'job-1',
-      approvedCount: 5,
-    });
 
     renderSettingsPage();
 
-    await user.click(await screen.findByRole('button', { name: /Review Candidates/i }));
+    await user.click(await screen.findByRole('button', { name: /View Imported Items/i }));
 
     expect(
       await screen.findByText('Prefers concise TypeScript examples with Vitest unit tests.')
     ).toBeInTheDocument();
     expect(screen.getByText('Existing memory:')).toBeInTheDocument();
 
-    // Edit candidate 1
-    await user.click(screen.getByRole('button', { name: /Edit candidate cand-1/i }));
-    const textarea = screen.getByLabelText('Edit candidate content');
-    await user.clear(textarea);
-    await user.type(textarea, 'Updated preference');
-    await user.click(screen.getByRole('button', { name: /Save Changes/i }));
-
-    await waitFor(() => {
-      expect(mockMemoryApi.updateCandidate).toHaveBeenCalledWith('job-1', 'cand-1', {
-        action: 'edit',
-        content: 'Updated preference',
-        category: 'response_preferences',
-      });
-    });
-
-    // Reject candidate 2
-    await user.click(screen.getByRole('button', { name: /Reject candidate cand-2/i }));
-    await waitFor(() => {
-      expect(mockMemoryApi.updateCandidate).toHaveBeenCalledWith('job-1', 'cand-2', {
-        action: 'reject',
-        status: 'REJECTED',
-      });
-    });
-
-    // Approve All Safe
-    await user.click(screen.getByRole('button', { name: /Approve All Safe/i }));
-    await waitFor(() => {
-      expect(mockMemoryApi.approveAllSafe).toHaveBeenCalledWith('job-1');
-    });
+    expect(screen.queryByRole('button', { name: /Approve All Safe/i })).not.toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: /Approve candidate/i })).not.toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: /Reject candidate/i })).not.toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: /Edit candidate/i })).not.toBeInTheDocument();
   });
 
   it('edits persona, displays provenance, toggles adaptive learning, exports, and resets', async () => {
@@ -392,23 +392,36 @@ describe('My AI Memory Settings', () => {
     expect(await screen.findByDisplayValue('Direct and technical')).toBeInTheDocument();
     expect(screen.getByText('chatgpt-import')).toBeInTheDocument();
 
-    // Edit communication style & add interest
-    const commInput = screen.getByLabelText('Communication Style');
+    // Edit explanation style & add interest
+    const commInput = screen.getByLabelText('Explanation Style');
     await user.clear(commInput);
     await user.type(commInput, 'Very concise');
 
     const interestInput = screen.getByLabelText('Interests & Focus Areas');
     await user.type(interestInput, 'Rust');
-    await user.click(screen.getByRole('button', { name: /^Add$/i }));
+    await user.click(screen.getByRole('button', { name: /Add Interests & Focus Areas/i }));
 
     await user.click(screen.getByRole('button', { name: /Save Persona/i }));
     await waitFor(() => {
       expect(mockMemoryApi.updatePersona).toHaveBeenCalledWith({
-        communicationStyle: 'Very concise',
-        responsePreferences: 'Concise bullet points',
-        workingStyle: 'Test-driven',
+        communicationStyle: {
+          preferredTerminology: [],
+          explanationStyle: 'Very concise',
+        },
+        responsePreferences: {
+          preferredFormat: ['Concise bullet points'],
+          prefersCodeExamples: false,
+        },
+        workingStyle: {
+          problemSolvingApproach: 'Test-driven',
+        },
         interests: ['React', 'AI Systems', 'Rust'],
-        professionalContext: 'Senior Frontend Engineer',
+        professionalContext: {
+          role: 'Senior Frontend Engineer',
+          expertiseAreas: [],
+          technologies: [],
+          currentFocusAreas: [],
+        },
       });
     });
 
@@ -437,5 +450,92 @@ describe('My AI Memory Settings', () => {
     await waitFor(() => {
       expect(mockMemoryApi.resetPersona).toHaveBeenCalled();
     });
+  });
+
+  it('normalizes string or non-array exportInstructions without crashing', async () => {
+    mockMemoryApi.getImportProviders.mockResolvedValueOnce([
+      {
+        provider: 'openai',
+        displayName: 'ChatGPT / OpenAI',
+        exportInstructions: 'Step 1: Open Settings.\nStep 2: Export data.',
+      },
+    ]);
+
+    const user = userEvent.setup();
+    renderSettingsPage();
+
+    await user.click(screen.getByRole('tab', { name: /Import Memories/i }));
+
+    expect(await screen.findByText('Step 1: Open Settings.')).toBeInTheDocument();
+    expect(screen.getByText('Step 2: Export data.')).toBeInTheDocument();
+  });
+
+  it('renders structured persona fields, interaction patterns, version, and attributeProvenance', async () => {
+    mockMemoryApi.getPersona.mockResolvedValueOnce({
+      userId: 'user_123',
+      workspaceId: 'org_123',
+      version: 59,
+      communicationStyle: {
+        preferredTerminology: ['AST'],
+        explanationStyle: 'Direct and concise',
+      },
+      responsePreferences: {
+        preferredFormat: ['implementation_plans', 'phased_prompts'],
+        prefersCodeExamples: true,
+      },
+      workingStyle: {
+        problemSolvingApproach: 'Iterative prototyping',
+      },
+      interests: [
+        'Ubuntu Server 24.04 CPU-only home AI server for Ollama and Hermes',
+      ],
+      professionalContext: {
+        role: 'Senior Frontend Engineer',
+        technologies: ['Ollama', 'TypeScript', 'React'],
+        currentFocusAreas: ['AI/ML Engineering'],
+        expertiseAreas: ['You build AI-powered software and practical web products.'],
+      },
+      interactionPatterns: {
+        commonRequestTypes: ['architecture_review'],
+        frequentlyRequestedFormats: [],
+      },
+      attributeProvenance: {
+        'professionalContext.technologies': {
+          source: 'IMPORTED_CONFIRMED',
+          confidence: 1,
+          observationCount: 20,
+          userConfirmed: true,
+          sourceProvider: 'openai',
+          updatedAt: '2026-12-15T09:03:16.687Z',
+        },
+      },
+      adaptiveLearningEnabled: true,
+    });
+
+    const user = userEvent.setup();
+    renderSettingsPage();
+
+    await user.click(screen.getByRole('tab', { name: /My AI Persona & Privacy/i }));
+
+    expect(await screen.findByText('v59')).toBeInTheDocument();
+    expect(screen.getByDisplayValue('Direct and concise')).toBeInTheDocument();
+    expect(screen.getByDisplayValue('Senior Frontend Engineer')).toBeInTheDocument();
+    expect(screen.getByDisplayValue('Iterative prototyping')).toBeInTheDocument();
+    expect(screen.getByText('implementation plans')).toBeInTheDocument();
+    expect(screen.getByText('phased prompts')).toBeInTheDocument();
+    expect(screen.getByText('Ollama')).toBeInTheDocument();
+    expect(screen.getByText('AI/ML Engineering')).toBeInTheDocument();
+    expect(
+      screen.getByText('You build AI-powered software and practical web products.')
+    ).toBeInTheDocument();
+    expect(
+      screen.getByText('Ubuntu Server 24.04 CPU-only home AI server for Ollama and Hermes')
+    ).toBeInTheDocument();
+    expect(screen.getByText('architecture review')).toBeInTheDocument();
+    expect(screen.getByText('IMPORTED_CONFIRMED')).toBeInTheDocument();
+    expect(screen.getByText('openai')).toBeInTheDocument();
+    expect(screen.getByText('20 obs')).toBeInTheDocument();
+    expect(screen.getByText('Confirmed')).toBeInTheDocument();
+    expect(screen.queryByDisplayValue('[object Object]')).not.toBeInTheDocument();
   });
 });

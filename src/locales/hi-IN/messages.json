@@ -1,6 +1,6 @@
 {
   "nav.about": {
-    "translation": "",
+    "translation": "परिचय",
     "message": "About",
     "origin": [
       [
@@ -10,11 +10,11 @@
     "obsolete": false,
     "extra": {
       "sourceHash": "4efca0d10c5f",
-      "status": "untranslated"
+      "status": "translated"
     }
   },
   "nav.agents": {
-    "translation": "",
+    "translation": "एजेंट",
     "message": "Agents",
     "origin": [
       [
@@ -24,11 +24,11 @@
     "obsolete": false,
     "extra": {
       "sourceHash": "279b44d2ab4b",
-      "status": "untranslated"
+      "status": "translated"
     }
   },
   "nav.connectors": {
-    "translation": "",
+    "translation": "कनेक्टर्स",
     "message": "Connectors",
     "origin": [
       [
@@ -38,11 +38,11 @@
     "obsolete": false,
     "extra": {
       "sourceHash": "c3d2e79ebdd0",
-      "status": "untranslated"
+      "status": "translated"
     }
   },
   "nav.guardrails": {
-    "translation": "",
+    "translation": "गार्डरेल्स",
     "message": "Guardrails",
     "origin": [
       [
@@ -52,11 +52,11 @@
     "obsolete": false,
     "extra": {
       "sourceHash": "443f975eefe8",
-      "status": "untranslated"
+      "status": "translated"
     }
   },
   "nav.home": {
-    "translation": "",
+    "translation": "होम",
     "message": "Home",
     "origin": [
       [
@@ -66,11 +66,11 @@
     "obsolete": false,
     "extra": {
       "sourceHash": "3a78695388b3",
-      "status": "untranslated"
+      "status": "translated"
     }
   },
   "nav.knowledgeBase": {
-    "translation": "",
+    "translation": "नॉलेज बेस",
     "message": "Knowledge Base",
     "origin": [
       [
@@ -80,11 +80,11 @@
     "obsolete": false,
     "extra": {
       "sourceHash": "12bbbbf8f137",
-      "status": "untranslated"
+      "status": "translated"
     }
   },
   "nav.people": {
-    "translation": "",
+    "translation": "लोग",
     "message": "People",
     "origin": [
       [
@@ -94,11 +94,11 @@
     "obsolete": false,
     "extra": {
       "sourceHash": "7db20897053b",
-      "status": "untranslated"
+      "status": "translated"
     }
   },
   "notFound.backToHome": {
-    "translation": "",
+    "translation": "होम पर वापस जाएँ",
     "message": "Back to Home",
     "origin": [
       [
@@ -108,11 +108,11 @@
     "obsolete": false,
     "extra": {
       "sourceHash": "eec784267763",
-      "status": "untranslated"
+      "status": "translated"
     }
   },
   "notFound.description": {
-    "translation": "",
+    "translation": "पता गलत टाइप किया गया हो सकता है या पृष्ठ स्थानांतरित हो गया है। अपने पिछले दृश्य पर लौटें या सीधे कार्यक्षेत्र अनुभाग पर जाएँ।",
     "message": "The address may be mistyped or the page has moved. Return to your previous view or jump straight to a workspace section.",
     "origin": [
       [
@@ -122,11 +122,11 @@
     "obsolete": false,
     "extra": {
       "sourceHash": "af4639b46729",
-      "status": "untranslated"
+      "status": "translated"
     }
   },
   "notFound.destinationsHeading": {
-    "translation": "",
+    "translation": "कार्यक्षेत्र गंतव्य",
     "message": "Workspace destinations",
     "origin": [
       [
@@ -136,11 +136,11 @@
     "obsolete": false,
     "extra": {
       "sourceHash": "9b15492b538c",
-      "status": "untranslated"
+      "status": "translated"
     }
   },
   "notFound.goBack": {
-    "translation": "",
+    "translation": "वापस जाएँ",
     "message": "Go back",
     "origin": [
       [
@@ -150,11 +150,11 @@
     "obsolete": false,
     "extra": {
       "sourceHash": "6aadac2f2b7a",
-      "status": "untranslated"
+      "status": "translated"
     }
   },
   "notFound.heading": {
-    "translation": "",
+    "translation": "यह रूट मौजूद नहीं है",
     "message": "This route doesn&apos;t exist",
     "origin": [
       [
@@ -164,11 +164,11 @@
     "obsolete": false,
     "extra": {
       "sourceHash": "8426ba563125",
-      "status": "untranslated"
+      "status": "translated"
     }
   },
   "notFound.links.agents.description": {
-    "translation": "",
+    "translation": "अपने AI एजेंट प्रबंधित करें और चलाएँ",
     "message": "Manage and run your AI agents",
     "origin": [
       [
@@ -178,11 +178,11 @@
     "obsolete": false,
     "extra": {
       "sourceHash": "6124e0aa66e0",
-      "status": "untranslated"
+      "status": "translated"
     }
   },
   "notFound.links.agents.label": {
-    "translation": "",
+    "translation": "एजेंट",
     "message": "Agents",
     "origin": [
       [
@@ -192,11 +192,11 @@
     "obsolete": false,
     "extra": {
       "sourceHash": "279b44d2ab4b",
-      "status": "untranslated"
+      "status": "translated"
     }
   },
   "notFound.links.chat.description": {
-    "translation": "",
+    "translation": "बातचीत शुरू करें या फिर से खोलें",
     "message": "Start or resume a conversation",
     "origin": [
       [
@@ -206,11 +206,11 @@
     "obsolete": false,
     "extra": {
       "sourceHash": "af2a7ced4e40",
-      "status": "untranslated"
+      "status": "translated"
     }
   },
   "notFound.links.chat.label": {
-    "translation": "",
+    "translation": "चैट",
     "message": "Chat",
     "origin": [
       [
@@ -220,11 +220,11 @@
     "obsolete": false,
     "extra": {
       "sourceHash": "460b3a7da007",
-      "status": "untranslated"
+      "status": "translated"
     }
   },
   "notFound.links.knowledgeBase.description": {
-    "translation": "",
+    "translation": "अनुक्रमित दस्तावेज़ और स्रोत ब्राउज़ करें",
     "message": "Browse indexed documents and sources",
     "origin": [
       [
@@ -234,11 +234,11 @@
     "obsolete": false,
     "extra": {
       "sourceHash": "c5a6db02d6eb",
-      "status": "untranslated"
+      "status": "translated"
     }
   },
   "notFound.links.knowledgeBase.label": {
-    "translation": "",
+    "translation": "नॉलेज बेस",
     "message": "Knowledge Base",
     "origin": [
       [
@@ -248,11 +248,11 @@
     "obsolete": false,
     "extra": {
       "sourceHash": "12bbbbf8f137",
-      "status": "untranslated"
+      "status": "translated"
     }
   },
   "notFound.links.settings.description": {
-    "translation": "",
+    "translation": "मेमोरी आयात, व्यक्तित्व और गोपनीयता",
     "message": "Memory imports, persona, and privacy",
     "origin": [
       [
@@ -262,11 +262,11 @@
     "obsolete": false,
     "extra": {
       "sourceHash": "3a6c14327c29",
-      "status": "untranslated"
+      "status": "translated"
     }
   },
   "notFound.links.settings.label": {
-    "translation": "",
+    "translation": "सेटिंग्स",
     "message": "Settings",
     "origin": [
       [
@@ -276,11 +276,11 @@
     "obsolete": false,
     "extra": {
       "sourceHash": "74a883a037bc",
-      "status": "untranslated"
+      "status": "translated"
     }
   },
   "profile.accountProfile": {
-    "translation": "",
+    "translation": "खाता प्रोफ़ाइल",
     "message": "Account Profile",
     "origin": [
       [
@@ -290,11 +290,11 @@
     "obsolete": false,
     "extra": {
       "sourceHash": "f4fc7a166611",
-      "status": "untranslated"
+      "status": "translated"
     }
   },
   "profile.logOut": {
-    "translation": "",
+    "translation": "लॉग आउट",
     "message": "Log out",
     "origin": [
       [
@@ -304,11 +304,11 @@
     "obsolete": false,
     "extra": {
       "sourceHash": "49616145514e",
-      "status": "untranslated"
+      "status": "translated"
     }
   },
   "profile.settings": {
-    "translation": "",
+    "translation": "सेटिंग्स",
     "message": "Settings",
     "origin": [
       [
@@ -318,11 +318,11 @@
     "obsolete": false,
     "extra": {
       "sourceHash": "74a883a037bc",
-      "status": "untranslated"
+      "status": "translated"
     }
   },
   "profile.signIn": {
-    "translation": "",
+    "translation": "साइन इन करें",
     "message": "Sign In",
     "origin": [
       [
@@ -332,11 +332,11 @@
     "obsolete": false,
     "extra": {
       "sourceHash": "bcc0bcc9140b",
-      "status": "untranslated"
+      "status": "translated"
     }
   },
   "settings.eyebrow": {
-    "translation": "",
+    "translation": "उपयोगकर्ता सेटिंग्स",
     "message": "User Settings",
     "origin": [
       [
@@ -346,11 +346,11 @@
     "obsolete": false,
     "extra": {
       "sourceHash": "818ed0c87562",
-      "status": "untranslated"
+      "status": "translated"
     }
   },
   "settings.memory.description": {
-    "translation": "",
+    "translation": "अन्य AI सहायकों से मेमोरी आयात करें, सहेजने से पहले निकाले गए तथ्यों की समीक्षा करें और अपनी व्यक्तिगत AI प्रोफ़ाइल व गोपनीयता नियंत्रण प्रबंधित करें।",
     "message": "Import memories from other AI assistants, review and approve extracted facts before saving, and manage your personal AI persona and privacy controls.",
     "origin": [
       [
@@ -360,11 +360,11 @@
     "obsolete": false,
     "extra": {
       "sourceHash": "3824ab2e3218",
-      "status": "untranslated"
+      "status": "translated"
     }
   },
   "settings.memory.sectionAriaLabel": {
-    "translation": "",
+    "translation": "मेरी AI मेमोरी सेटिंग्स",
     "message": "My AI Memory settings",
     "origin": [
       [
@@ -374,11 +374,11 @@
     "obsolete": false,
     "extra": {
       "sourceHash": "46487c5935bb",
-      "status": "untranslated"
+      "status": "translated"
     }
   },
   "settings.memory.sectionTitle": {
-    "translation": "",
+    "translation": "मेमोरी और पर्सोना नियंत्रण",
     "message": "Memory & Persona Controls",
     "origin": [
       [
@@ -388,11 +388,11 @@
     "obsolete": false,
     "extra": {
       "sourceHash": "f620871011bd",
-      "status": "untranslated"
+      "status": "translated"
     }
   },
   "settings.memory.title": {
-    "translation": "",
+    "translation": "मेरी AI मेमोरी",
     "message": "My AI Memory",
     "origin": [
       [
@@ -402,11 +402,11 @@
     "obsolete": false,
     "extra": {
       "sourceHash": "71b4eab0b43d",
-      "status": "untranslated"
+      "status": "translated"
     }
   },
   "settings.navigationAriaLabel": {
-    "translation": "",
+    "translation": "सेटिंग्स नेविगेशन",
     "message": "Settings navigation",
     "origin": [
       [
@@ -416,11 +416,11 @@
     "obsolete": false,
     "extra": {
       "sourceHash": "b22070ae779f",
-      "status": "untranslated"
+      "status": "translated"
     }
   },
   "settings.preferences.appearanceDescription": {
-    "translation": "",
+    "translation": "कार्यक्षेत्र इंटरफ़ेस के लिए अपनी पसंदीदा रंग थीम चुनें।",
     "message": "Select your preferred color theme for the workspace interface.",
     "origin": [
       [
@@ -430,11 +430,11 @@
     "obsolete": false,
     "extra": {
       "sourceHash": "6a406f865042",
-      "status": "untranslated"
+      "status": "translated"
     }
   },
   "settings.preferences.appearanceLabel": {
-    "translation": "",
+    "translation": "दिखावट",
     "message": "Appearance",
     "origin": [
       [
@@ -444,11 +444,11 @@
     "obsolete": false,
     "extra": {
       "sourceHash": "3907fa7f8072",
-      "status": "untranslated"
+      "status": "translated"
     }
   },
   "settings.preferences.description": {
-    "translation": "",
+    "translation": "अपने कार्यक्षेत्र की दिखावट, सूचना व्यवहार और व्यक्तिगत सहायक डिफ़ॉल्ट अनुकूलित करें।",
     "message": "Customize your workspace appearance, notification behavior, and personal assistant defaults.",
     "origin": [
       [
@@ -458,11 +458,11 @@
     "obsolete": false,
     "extra": {
       "sourceHash": "60a7cc938436",
-      "status": "untranslated"
+      "status": "translated"
     }
   },
   "settings.preferences.languageDescription": {
-    "translation": "",
+    "translation": "दिनांक, संख्या और सहायक उत्तरों के लिए अपनी पसंदीदा भाषा और क्षेत्रीय प्रारूप चुनें।",
     "message": "Choose your preferred language and regional formatting for dates, numbers, and assistant responses.",
     "origin": [
       [
@@ -472,11 +472,11 @@
     "obsolete": false,
     "extra": {
       "sourceHash": "42751a46625f",
-      "status": "untranslated"
+      "status": "translated"
     }
   },
   "settings.preferences.languageLabel": {
-    "translation": "",
+    "translation": "भाषा और लोकेल",
     "message": "Language & Locale",
     "origin": [
       [
@@ -486,11 +486,11 @@
     "obsolete": false,
     "extra": {
       "sourceHash": "740d368fb23b",
-      "status": "untranslated"
+      "status": "translated"
     }
   },
   "settings.preferences.localeAriaLabel": {
-    "translation": "",
+    "translation": "लोकेल",
     "message": "Locale",
     "origin": [
       [
@@ -500,11 +500,11 @@
     "obsolete": false,
     "extra": {
       "sourceHash": "ca3dc612f47e",
-      "status": "untranslated"
+      "status": "translated"
     }
   },
   "settings.preferences.localeUpdated": {
-    "translation": "",
+    "translation": "लोकेल ${localeLabel} पर अपडेट किया गया",
     "message": "Locale updated to ${localeLabel}",
     "origin": [
       [
@@ -514,11 +514,11 @@
     "obsolete": false,
     "extra": {
       "sourceHash": "e3732f67087d",
-      "status": "untranslated"
+      "status": "translated"
     }
   },
   "settings.preferences.sectionAriaLabel": {
-    "translation": "",
+    "translation": "उपयोगकर्ता प्राथमिकताएँ सेटिंग्स",
     "message": "User Preferences settings",
     "origin": [
       [
@@ -528,11 +528,11 @@
     "obsolete": false,
     "extra": {
       "sourceHash": "4da78f6670b8",
-      "status": "untranslated"
+      "status": "translated"
     }
   },
   "settings.preferences.sectionTitle": {
-    "translation": "",
+    "translation": "सामान्य प्राथमिकताएँ",
     "message": "General Preferences",
     "origin": [
       [
@@ -542,11 +542,11 @@
     "obsolete": false,
     "extra": {
       "sourceHash": "127c3f97b7a6",
-      "status": "untranslated"
+      "status": "translated"
     }
   },
   "settings.preferences.selectLocalePlaceholder": {
-    "translation": "",
+    "translation": "लोकेल चुनें",
     "message": "Select locale",
     "origin": [
       [
@@ -556,11 +556,11 @@
     "obsolete": false,
     "extra": {
       "sourceHash": "dbdf6ea747f2",
-      "status": "untranslated"
+      "status": "translated"
     }
   },
   "settings.preferences.themeAriaLabel": {
-    "translation": "",
+    "translation": "कार्यक्षेत्र थीम",
     "message": "Workspace theme",
     "origin": [
       [
@@ -570,11 +570,11 @@
     "obsolete": false,
     "extra": {
       "sourceHash": "e80a5935ba7e",
-      "status": "untranslated"
+      "status": "translated"
     }
   },
   "settings.preferences.themeDark": {
-    "translation": "",
+    "translation": "डार्क",
     "message": "Dark",
     "origin": [
       [
@@ -584,11 +584,11 @@
     "obsolete": false,
     "extra": {
       "sourceHash": "60acc53f13a5",
-      "status": "untranslated"
+      "status": "translated"
     }
   },
   "settings.preferences.themeLight": {
-    "translation": "",
+    "translation": "लाइट",
     "message": "Light",
     "origin": [
       [
@@ -598,11 +598,11 @@
     "obsolete": false,
     "extra": {
       "sourceHash": "dbcd5e7bb7a0",
-      "status": "untranslated"
+      "status": "translated"
     }
   },
   "settings.preferences.title": {
-    "translation": "",
+    "translation": "प्राथमिकताएँ",
     "message": "Preferences",
     "origin": [
       [
@@ -612,11 +612,11 @@
     "obsolete": false,
     "extra": {
       "sourceHash": "66962f72a088",
-      "status": "untranslated"
+      "status": "translated"
     }
   },
   "settings.tabs.memory": {
-    "translation": "",
+    "translation": "मेमोरी",
     "message": "Memory",
     "origin": [
       [
@@ -626,11 +626,11 @@
     "obsolete": false,
     "extra": {
       "sourceHash": "c3963aedaac6",
-      "status": "untranslated"
+      "status": "translated"
     }
   },
   "settings.tabs.preferences": {
-    "translation": "",
+    "translation": "प्राथमिकताएँ",
     "message": "Preferences",
     "origin": [
       [
@@ -640,7 +640,7 @@
     "obsolete": false,
     "extra": {
       "sourceHash": "66962f72a088",
-      "status": "untranslated"
+      "status": "translated"
     }
   }
 }

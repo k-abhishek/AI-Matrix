@@ -12,6 +12,7 @@
     "typecheck": "tsc --noEmit",
     "i18n:extract": "tsx scripts/i18n/extract.ts",
     "i18n:sync": "tsx scripts/i18n/sync.ts",
+    "i18n:translate": "tsx scripts/i18n/translate.ts",
     "i18n:watch": "tsx scripts/i18n/sync.ts --watch",
     "i18n:validate": "tsx scripts/i18n/validate.ts",
     "i18n:analyze": "tsx scripts/i18n/analyze.ts",

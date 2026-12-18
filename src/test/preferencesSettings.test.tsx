@@ -42,7 +42,7 @@ describe('PreferencesSettingsSection', () => {
 
     expect(useUserStore.getState().settings.locale).toBe('hi-IN');
 
-    const darkRadio = screen.getByRole('radio', { name: /Dark/i });
+    const darkRadio = screen.getByRole('radio', { name: /Dark|डार्क/i });
     await user.click(darkRadio);
 
     expect(useUserStore.getState().settings.theme).toBe('dark');

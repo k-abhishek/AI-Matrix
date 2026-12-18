@@ -17,7 +17,7 @@ type CatalogEntry = {
 type RawJsonCatalog = Record<string, CatalogEntry | string>;
 
 const compiledCatalogModules = import.meta.glob<{ messages: Messages }>(
-  '../locales/*/messages.mjs',
+  '../locales/*/messages.js',
 );
 const jsonCatalogModules = import.meta.glob<{ default: RawJsonCatalog }>(
   '../locales/*/messages.json',
@@ -40,7 +40,7 @@ function normalizeJsonCatalog(raw: RawJsonCatalog): Messages {
 }
 
 async function importCatalogMessages(catalogLocale: string): Promise<Messages> {
-  const compiledKey = `../locales/${catalogLocale}/messages.mjs`;
+  const compiledKey = `../locales/${catalogLocale}/messages.js`;
   const compiledLoader = compiledCatalogModules[compiledKey];
   if (compiledLoader) {
     try {

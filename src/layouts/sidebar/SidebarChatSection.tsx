@@ -1,6 +1,7 @@
 import React, { useState } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
 import { MessageSquare, ChevronDown, Search, Plus } from "lucide-react";
+import { Trans, useLingui } from "@lingui/react/macro";
 import { cn } from "../../utils/cn";
 import {
   Collapsible,
@@ -31,6 +32,7 @@ export const SidebarChatSection: React.FC<SidebarChatSectionProps> = ({
   onDeleteChat,
   setIsCollapsed,
 }) => {
+  const { t } = useLingui();
   const location = useLocation();
   const navigate = useNavigate();
   const [isChatOpen, setIsChatOpen] = useState(true);
@@ -76,7 +78,9 @@ export const SidebarChatSection: React.FC<SidebarChatSectionProps> = ({
             />
           </button>
         </TooltipTrigger>
-        <TooltipContent side="right">Chat</TooltipContent>
+        <TooltipContent side="right">
+          <Trans id="sidebar.chat.title">Chat</Trans>
+        </TooltipContent>
       </Tooltip>
     );
   }
@@ -109,7 +113,9 @@ export const SidebarChatSection: React.FC<SidebarChatSectionProps> = ({
                   : "text-muted-foreground group-hover:text-foreground",
               )}
             />
-            <span className="truncate tracking-tight text-sm ">Chat</span>
+            <span className="truncate tracking-tight text-sm ">
+              <Trans id="sidebar.chat.title">Chat</Trans>
+            </span>
           </button>
         </CollapsibleTrigger>
 
@@ -118,8 +124,14 @@ export const SidebarChatSection: React.FC<SidebarChatSectionProps> = ({
           <button
             type="button"
             onClick={handleOpenSearch}
-            title="Search conversations"
-            aria-label="Search conversations"
+            title={t({
+              id: "sidebar.chat.searchConversations",
+              message: "Search conversations",
+            })}
+            aria-label={t({
+              id: "sidebar.chat.searchConversations",
+              message: "Search conversations",
+            })}
             className="p-1 rounded-md text-muted-foreground hover:bg-accent hover:text-foreground transition-colors outline-none focus-visible:ring-1 focus-visible:ring-sidebar-ring cursor-pointer"
           >
             <Search className="h-3.5 w-3.5" />
@@ -127,8 +139,14 @@ export const SidebarChatSection: React.FC<SidebarChatSectionProps> = ({
           <button
             type="button"
             onClick={handleNewChat}
-            title="New conversation"
-            aria-label="New conversation"
+            title={t({
+              id: "sidebar.chat.newConversation",
+              message: "New conversation",
+            })}
+            aria-label={t({
+              id: "sidebar.chat.newConversation",
+              message: "New conversation",
+            })}
             className="p-1 rounded-md text-muted-foreground hover:bg-accent hover:text-foreground transition-colors outline-none focus-visible:ring-1 focus-visible:ring-sidebar-ring cursor-pointer"
           >
             <Plus className="h-3.5 w-3.5" />
@@ -160,7 +178,7 @@ export const SidebarChatSection: React.FC<SidebarChatSectionProps> = ({
           ))
         ) : (
           <div className="px-2 py-1.5 text-xs text-muted-foreground/80 italic">
-            No conversations yet
+            <Trans id="sidebar.chat.empty">No conversations yet</Trans>
           </div>
         )}
       </CollapsibleContent>

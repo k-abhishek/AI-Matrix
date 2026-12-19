@@ -5,6 +5,7 @@ import { MemoryRouter } from 'react-router-dom';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import PromptBar from '../components/PromptBar';
 import PromptInput from '../components/PromptInput';
+import { I18nProvider } from '../i18n/I18nProvider';
 
 const sampleModels = [
   { key: '__default__', name: 'Default Agent', tag: 'Default' },
@@ -91,11 +92,13 @@ describe('PromptBar menus and click handling', () => {
         defaultOptions: { queries: { retry: false } },
       });
       return render(
-        <QueryClientProvider client={qc}>
-          <MemoryRouter initialEntries={[initialEntry]}>
-            <PromptInput />
-          </MemoryRouter>
-        </QueryClientProvider>
+        <I18nProvider>
+          <QueryClientProvider client={qc}>
+            <MemoryRouter initialEntries={[initialEntry]}>
+              <PromptInput />
+            </MemoryRouter>
+          </QueryClientProvider>
+        </I18nProvider>
       );
     };
 

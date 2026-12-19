@@ -1,5 +1,6 @@
 import React, { useState, useMemo } from "react";
 import { Search, X, MessageSquare, ArrowRight, Trash2 } from "lucide-react";
+import { Trans, useLingui } from "@lingui/react/macro";
 import {
   Dialog,
   DialogContent,
@@ -25,6 +26,7 @@ export const SearchChatModal: React.FC<SearchChatModalProps> = ({
   onSelectChat,
   onDeleteChat,
 }) => {
+  const { t } = useLingui();
   const [searchQuery, setSearchQuery] = useState("");
 
   const filteredConversations = useMemo(() => {
@@ -48,10 +50,12 @@ export const SearchChatModal: React.FC<SearchChatModalProps> = ({
       <DialogContent className="sm:max-w-xl p-0 overflow-hidden border border-border shadow-xl">
         <DialogHeader className="px-4 pt-4 pb-2">
           <DialogTitle className="text-base font-semibold">
-            Search Conversations
+            <Trans id="chat.searchModal.title">Search Conversations</Trans>
           </DialogTitle>
           <DialogDescription className="text-xs text-muted-foreground">
-            Search through all your previous chats and select one to resume.
+            <Trans id="chat.searchModal.description">
+              Search through all your previous chats and select one to resume.
+            </Trans>
           </DialogDescription>
         </DialogHeader>
 
@@ -64,7 +68,10 @@ export const SearchChatModal: React.FC<SearchChatModalProps> = ({
               autoFocus
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              placeholder="Search conversations by title..."
+              placeholder={t({
+                id: "chat.searchModal.placeholder",
+                message: "Search conversations by title...",
+              })}
               className="w-full h-10 pl-9 pr-9 text-sm bg-muted/60"
             />
             {searchQuery && (
@@ -72,7 +79,10 @@ export const SearchChatModal: React.FC<SearchChatModalProps> = ({
                 type="button"
                 onClick={() => setSearchQuery("")}
                 className="absolute right-3 p-0.5 rounded text-muted-foreground hover:text-foreground"
-                aria-label="Clear search"
+                aria-label={t({
+                  id: "chat.searchModal.clearSearch",
+                  message: "Clear search",
+                })}
               >
                 <X className="h-3.5 w-3.5" />
               </button>
@@ -94,20 +104,35 @@ export const SearchChatModal: React.FC<SearchChatModalProps> = ({
                     <MessageSquare className="h-3.5 w-3.5" />
                   </div>
                   <span className="truncate font-medium text-foreground text-xs md:text-sm">
-                    {chat.title || "Untitled Conversation"}
+                    {chat.title ||
+                      t({
+                        id: "chat.searchModal.untitled",
+                        message: "Untitled Conversation",
+                      })}
                   </span>
                 </div>
                 <div className="flex items-center gap-1 shrink-0">
                   {onDeleteChat && (
                     <button
                       type="button"
-                      title="Delete conversation"
-                      aria-label="Delete conversation"
+                      title={t({
+                        id: "chat.searchModal.deleteTitle",
+                        message: "Delete conversation",
+                      })}
+                      aria-label={t({
+                        id: "chat.searchModal.deleteTitle",
+                        message: "Delete conversation",
+                      })}
                       onClick={(e) => {
                         e.stopPropagation();
                         onDeleteChat({
                           chatId: chat.chatId,
-                          title: chat.title || "Untitled Conversation",
+                          title:
+                            chat.title ||
+                            t({
+                              id: "chat.searchModal.untitled",
+                              message: "Untitled Conversation",
+                            }),
                         });
                       }}
                       className="opacity-0 group-hover:opacity-100 p-1 rounded text-muted-foreground hover:text-destructive hover:bg-destructive/10 transition-all cursor-pointer"
@@ -123,10 +148,17 @@ export const SearchChatModal: React.FC<SearchChatModalProps> = ({
             <div className="py-8 text-center text-xs text-muted-foreground">
               {searchQuery ? (
                 <span>
-                  No conversations found matching &quot;{searchQuery}&quot;
+                  {t({
+                    id: "chat.searchModal.noMatches",
+                    message: `No conversations found matching "${searchQuery}"`,
+                  })}
                 </span>
               ) : (
-                <span>No conversations recorded yet.</span>
+                <span>
+                  <Trans id="chat.searchModal.empty">
+                    No conversations recorded yet.
+                  </Trans>
+                </span>
               )}
             </div>
           )}

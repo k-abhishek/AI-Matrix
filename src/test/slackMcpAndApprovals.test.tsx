@@ -4,6 +4,7 @@ import userEvent from '@testing-library/user-event';
 import { describe, it, expect, vi, beforeEach } from 'vitest';
 import { MemoryRouter } from 'react-router-dom';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
+import { I18nProvider } from '../i18n/I18nProvider';
 
 import CreateConnectionModal from '../components/connectors/CreateConnectionModal';
 import ConnectionCard from '../components/connectors/ConnectionCard';
@@ -54,9 +55,11 @@ function createWrapper() {
     },
   });
   return ({ children }: { children: React.ReactNode }) => (
-    <QueryClientProvider client={queryClient}>
-      <MemoryRouter>{children}</MemoryRouter>
-    </QueryClientProvider>
+    <I18nProvider>
+      <QueryClientProvider client={queryClient}>
+        <MemoryRouter>{children}</MemoryRouter>
+      </QueryClientProvider>
+    </I18nProvider>
   );
 }
 
@@ -349,16 +352,18 @@ describe('HITL Approval Edit & Approve flow & ApprovalInbox', () => {
     const futureExpiry = new Date(Date.now() + 5 * 60 * 1000).toISOString();
 
     render(
-      <ApprovalCard
-        approvalId="appr-1"
-        toolName="slack_post_message"
-        connectorName="Slack"
-        targetSummary="#engineering"
-        parameters={{ channel: '#engineering', text: 'Original message' }}
-        expiresAt={futureExpiry}
-        status="PENDING"
-        onResolve={onResolve}
-      />,
+      <I18nProvider>
+        <ApprovalCard
+          approvalId="appr-1"
+          toolName="slack_post_message"
+          connectorName="Slack"
+          targetSummary="#engineering"
+          parameters={{ channel: '#engineering', text: 'Original message' }}
+          expiresAt={futureExpiry}
+          status="PENDING"
+          onResolve={onResolve}
+        />
+      </I18nProvider>,
     );
 
     expect(screen.getByText('slack_post_message')).toBeInTheDocument();

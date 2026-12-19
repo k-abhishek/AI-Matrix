@@ -1,5 +1,6 @@
 import React, { useEffect } from "react";
 import { Bell, CheckCircle2, Loader2, RefreshCw, X } from "lucide-react";
+import { Trans, useLingui } from "@lingui/react/macro";
 import { Button } from "../ui/button";
 import { toast } from "../ui/sonner";
 import {
@@ -20,6 +21,7 @@ export const ApprovalInbox: React.FC<ApprovalInboxProps> = ({
   open,
   onOpenChange,
 }) => {
+  const { t } = useLingui();
   const {
     data: approvals = [],
     isLoading,
@@ -112,17 +114,30 @@ export const ApprovalInbox: React.FC<ApprovalInboxProps> = ({
         callbacks,
       });
       toast.success(
-        action === "REJECT" ? "Approval rejected" : "Approval granted",
+        action === "REJECT"
+          ? t({ id: "approvals.toast.rejected", message: "Approval rejected" })
+          : t({ id: "approvals.toast.granted", message: "Approval granted" }),
       );
     } catch (err) {
       if (isActiveChat) {
         chatState.updateApprovalById(approvalId, { status: "PENDING" });
       }
-      toast.error("Failed to resolve approval", {
-        description: err instanceof Error ? err.message : "Please try again.",
-      });
+      toast.error(
+        t({
+          id: "approvals.toast.resolveError",
+          message: "Failed to resolve approval",
+        }),
+        {
+          description:
+            err instanceof Error
+              ? err.message
+              : t({ id: "common.tryAgain", message: "Please try again." }),
+        },
+      );
     }
   };
+
+  const pendingCount = pendingApprovals.length;
 
   return (
     <div
@@ -130,7 +145,10 @@ export const ApprovalInbox: React.FC<ApprovalInboxProps> = ({
       onClick={() => onOpenChange(false)}
       role="dialog"
       aria-modal="true"
-      aria-label="Pending Approvals Inbox"
+      aria-label={t({
+        id: "approvals.inbox.ariaLabel",
+        message: "Pending Approvals Inbox",
+      })}
     >
       <div
         className="relative flex h-full w-full max-w-md flex-col border-l border-border bg-card shadow-2xl"
@@ -144,10 +162,13 @@ export const ApprovalInbox: React.FC<ApprovalInboxProps> = ({
             </div>
             <div>
               <h2 className="text-sm font-semibold text-foreground">
-                Pending Approvals
+                <Trans id="approvals.inbox.title">Pending Approvals</Trans>
               </h2>
               <p className="text-[11px] text-muted-foreground">
-                {pendingApprovals.length} awaiting your decision
+                {t({
+                  id: "approvals.inbox.awaitingCount",
+                  message: `${pendingCount} awaiting your decision`,
+                })}
               </p>
             </div>
           </div>
@@ -158,7 +179,10 @@ export const ApprovalInbox: React.FC<ApprovalInboxProps> = ({
               variant="ghost"
               size="icon"
               onClick={() => refetch()}
-              aria-label="Refresh approvals"
+              aria-label={t({
+                id: "approvals.inbox.refreshAriaLabel",
+                message: "Refresh approvals",
+              })}
               className="h-8 w-8"
             >
               <RefreshCw className="h-3.5 w-3.5" />
@@ -168,7 +192,10 @@ export const ApprovalInbox: React.FC<ApprovalInboxProps> = ({
               variant="ghost"
               size="icon"
               onClick={() => onOpenChange(false)}
-              aria-label="Close approvals inbox"
+              aria-label={t({
+                id: "approvals.inbox.closeAriaLabel",
+                message: "Close approvals inbox",
+              })}
               className="h-8 w-8"
             >
               <X className="h-4 w-4" />
@@ -181,12 +208,18 @@ export const ApprovalInbox: React.FC<ApprovalInboxProps> = ({
           {isLoading ? (
             <div className="flex flex-col items-center justify-center py-16 text-muted-foreground gap-2">
               <Loader2 className="h-5 w-5 animate-spin text-primary" />
-              <span className="text-xs">Loading pending approvals…</span>
+              <span className="text-xs">
+                <Trans id="approvals.inbox.loading">
+                  Loading pending approvals…
+                </Trans>
+              </span>
             </div>
           ) : error ? (
             <div className="rounded-xl border border-destructive/30 bg-destructive/10 p-4 text-center space-y-2">
               <p className="text-xs text-destructive font-medium">
-                Failed to load approvals
+                <Trans id="approvals.inbox.loadError">
+                  Failed to load approvals
+                </Trans>
               </p>
               <Button
                 type="button"
@@ -195,17 +228,19 @@ export const ApprovalInbox: React.FC<ApprovalInboxProps> = ({
                 onClick={() => refetch()}
                 className="text-xs"
               >
-                Retry
+                <Trans id="common.retry">Retry</Trans>
               </Button>
             </div>
           ) : pendingApprovals.length === 0 ? (
             <div className="flex flex-col items-center justify-center py-20 text-center space-y-2">
               <CheckCircle2 className="h-8 w-8 text-emerald-500/70" />
               <p className="text-sm font-medium text-foreground">
-                All caught up
+                <Trans id="approvals.inbox.emptyTitle">All caught up</Trans>
               </p>
               <p className="text-xs text-muted-foreground max-w-xs">
-                There are no pending tool approvals in your workspace right now.
+                <Trans id="approvals.inbox.emptyDescription">
+                  There are no pending tool approvals in your workspace right now.
+                </Trans>
               </p>
             </div>
           ) : (

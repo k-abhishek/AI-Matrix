@@ -4,6 +4,7 @@ import userEvent from '@testing-library/user-event';
 import { vi, describe, it, expect, beforeEach } from 'vitest';
 import { MemoryRouter, Route, Routes } from 'react-router-dom';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
+import { I18nProvider } from '../i18n/I18nProvider';
 
 // Mock motion/react and PageHeader for jsdom
 vi.mock('motion/react', () => ({
@@ -231,9 +232,11 @@ function renderWithQuery(ui: React.ReactElement, route = '/') {
     defaultOptions: { queries: { retry: false }, mutations: { retry: false } },
   });
   return render(
-    <QueryClientProvider client={qc}>
-      <MemoryRouter initialEntries={[route]}>{ui}</MemoryRouter>
-    </QueryClientProvider>
+    <I18nProvider>
+      <QueryClientProvider client={qc}>
+        <MemoryRouter initialEntries={[route]}>{ui}</MemoryRouter>
+      </QueryClientProvider>
+    </I18nProvider>
   );
 }
 

@@ -70,7 +70,7 @@ const NotFoundPage: React.FC = () => {
             404
           </p>
           <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-foreground">
-            <Trans id="notFound.heading">This route doesn&apos;t exist</Trans>
+            <Trans id="notFound.heading">This route doesn't exist</Trans>
           </h1>
           <p className="text-sm text-muted-foreground max-w-md leading-relaxed">
             <Trans id="notFound.description">

@@ -13,8 +13,10 @@ import {
 } from '../hooks/useGuardrails';
 import { toast } from 'sonner';
 import { ShieldCheck } from 'lucide-react';
+import { useLingui } from '@lingui/react/macro';
 
 export const GuardrailsPage: React.FC = () => {
+  const { t } = useLingui();
   const {
     data: config,
     isLoading: isConfigLoading,
@@ -56,9 +58,16 @@ export const GuardrailsPage: React.FC = () => {
     <div className="flex-1 p-6 md:p-8 space-y-8 max-w-6xl mx-auto w-full">
       <PageHeader
         icon={ShieldCheck}
-        eyebrow="Organization Admin Security"
-        title="Guardrails & Security"
-        description="Configure workspace guardrail modes, detection providers, agent-level policies, pending tool approvals, and monitor security events."
+        eyebrow={t({
+          id: 'guardrails.eyebrow',
+          message: 'Organization Admin Security',
+        })}
+        title={t({ id: 'guardrails.title', message: 'Guardrails & Security' })}
+        description={t({
+          id: 'guardrails.description',
+          message:
+            'Configure workspace guardrail modes, detection providers, agent-level policies, pending tool approvals, and monitor security events.',
+        })}
       />
 
       <GuardrailsStatsGrid stats={stats} />

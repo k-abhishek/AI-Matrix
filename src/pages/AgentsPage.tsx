@@ -1,6 +1,7 @@
 import React, { useMemo, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { Bot, Plus, Search, X, ArrowUpDown } from 'lucide-react';
+import { Trans, useLingui } from '@lingui/react/macro';
 import PageHeader from '../components/ui/PageHeader';
 import { Button } from '../components/ui/button';
 import { Input } from '../components/ui/input';
@@ -35,6 +36,7 @@ import type { AgentDTO, AgentStatus, AgentVisibility } from '../types';
 type SortOption = 'updated_desc' | 'name_asc' | 'name_desc';
 
 export const AgentsPage: React.FC = () => {
+  const { t } = useLingui();
   const navigate = useNavigate();
   const auth = useAuthContext();
 
@@ -43,6 +45,7 @@ export const AgentsPage: React.FC = () => {
   const [statusFilter, setStatusFilter] = useState<AgentStatus>('ACTIVE');
   const [sortBy, setSortBy] = useState<SortOption>('updated_desc');
   const [agentToArchive, setAgentToArchive] = useState<AgentDTO | null>(null);
+  const archiveAgentName = agentToArchive?.name ?? '';
 
   const {
     data: agents = [],
@@ -77,29 +80,61 @@ export const AgentsPage: React.FC = () => {
   const handleDuplicate = async (agent: AgentDTO) => {
     try {
       const res = await duplicateMutation.mutateAsync(agent.id);
-      toast.success('Agent duplicated', {
-        description: `Created "${res.agent.name}" as a new draft.`,
-      });
+      const createdName = res.agent.name;
+      toast.success(
+        t({ id: 'agents.toast.duplicatedTitle', message: 'Agent duplicated' }),
+        {
+          description: t({
+            id: 'agents.toast.duplicatedDescription',
+            message: `Created "${createdName}" as a new draft.`,
+          }),
+        },
+      );
       navigate(`/agents/${res.agent.id}`);
     } catch (err) {
-      toast.error('Failed to duplicate agent', {
-        description: err instanceof Error ? err.message : 'Please try again.',
-      });
+      toast.error(
+        t({
+          id: 'agents.toast.duplicateErrorTitle',
+          message: 'Failed to duplicate agent',
+        }),
+        {
+          description:
+            err instanceof Error
+              ? err.message
+              : t({ id: 'common.tryAgain', message: 'Please try again.' }),
+        },
+      );
     }
   };
 
   const handleConfirmArchive = async () => {
     if (!agentToArchive) return;
+    const archivedName = agentToArchive.name;
     try {
       await archiveMutation.mutateAsync(agentToArchive.id);
-      toast.success('Agent archived', {
-        description: `"${agentToArchive.name}" has been archived.`,
-      });
+      toast.success(
+        t({ id: 'agents.toast.archivedTitle', message: 'Agent archived' }),
+        {
+          description: t({
+            id: 'agents.toast.archivedDescription',
+            message: `"${archivedName}" has been archived.`,
+          }),
+        },
+      );
       setAgentToArchive(null);
     } catch (err) {
-      toast.error('Failed to archive agent', {
-        description: err instanceof Error ? err.message : 'Please try again.',
-      });
+      toast.error(
+        t({
+          id: 'agents.toast.archiveErrorTitle',
+          message: 'Failed to archive agent',
+        }),
+        {
+          description:
+            err instanceof Error
+              ? err.message
+              : t({ id: 'common.tryAgain', message: 'Please try again.' }),
+        },
+      );
     }
   };
 
@@ -107,13 +142,16 @@ export const AgentsPage: React.FC = () => {
     <div className="flex-1 flex flex-col p-6 md:p-8 max-w-7xl mx-auto w-full space-y-6">
       <PageHeader
         icon={Bot}
-        eyebrow="Agent Studio"
-        title="Agents"
-        description="Create and manage AI agents tailored to your workflows."
+        eyebrow={t({ id: 'agents.eyebrow', message: 'Agent Studio' })}
+        title={t({ id: 'agents.title', message: 'Agents' })}
+        description={t({
+          id: 'agents.description',
+          message: 'Create and manage AI agents tailored to your workflows.',
+        })}
         actions={
           <Button onClick={() => navigate('/agents/new')}>
             <Plus className="h-4 w-4" />
-            Create Agent
+            <Trans id="agents.createButton">Create Agent</Trans>
           </Button>
         }
       />
@@ -125,15 +163,24 @@ export const AgentsPage: React.FC = () => {
           <Input
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
-            placeholder="Search agents by name or description..."
-            aria-label="Search agents"
+            placeholder={t({
+              id: 'agents.searchPlaceholder',
+              message: 'Search agents by name or description...',
+            })}
+            aria-label={t({
+              id: 'agents.searchAriaLabel',
+              message: 'Search agents',
+            })}
             className="pl-9 pr-8"
           />
           {searchQuery && (
             <button
               type="button"
               onClick={() => setSearchQuery('')}
-              aria-label="Clear search"
+              aria-label={t({
+                id: 'agents.clearSearch',
+                message: 'Clear search',
+              })}
               className="absolute right-2.5 top-1/2 -translate-y-1/2 text-muted-foreground hover:text-foreground"
             >
               <X className="h-3.5 w-3.5" />
@@ -155,7 +202,11 @@ export const AgentsPage: React.FC = () => {
                     : 'text-muted-foreground hover:text-foreground'
                 }`}
               >
-                {vis === 'ALL' ? 'All' : vis === 'PERSONAL' ? 'Personal' : 'Workspace'}
+                {vis === 'ALL'
+                  ? t({ id: 'agents.filter.all', message: 'All' })
+                  : vis === 'PERSONAL'
+                    ? t({ id: 'agents.filter.personal', message: 'Personal' })
+                    : t({ id: 'agents.filter.workspace', message: 'Workspace' })}
               </button>
             ))}
           </div>
@@ -173,7 +224,9 @@ export const AgentsPage: React.FC = () => {
                     : 'text-muted-foreground hover:text-foreground'
                 }`}
               >
-                {status === 'ACTIVE' ? 'Active' : 'Archived'}
+                {status === 'ACTIVE'
+                  ? t({ id: 'agents.filter.active', message: 'Active' })
+                  : t({ id: 'agents.filter.archived', message: 'Archived' })}
               </button>
             ))}
           </div>
@@ -181,16 +234,22 @@ export const AgentsPage: React.FC = () => {
           {/* Sort */}
           <Select value={sortBy} onValueChange={(v) => setSortBy(v as SortOption)}>
             <SelectTrigger
-              aria-label="Sort agents"
+              aria-label={t({ id: 'agents.sortAriaLabel', message: 'Sort agents' })}
               className="h-8 w-auto gap-1.5 rounded-lg border-border bg-background px-2.5 text-xs shadow-none"
             >
               <ArrowUpDown className="h-3.5 w-3.5 text-muted-foreground shrink-0" />
               <SelectValue />
             </SelectTrigger>
             <SelectContent align="end">
-              <SelectItem value="updated_desc">Last updated</SelectItem>
-              <SelectItem value="name_asc">Name (A–Z)</SelectItem>
-              <SelectItem value="name_desc">Name (Z–A)</SelectItem>
+              <SelectItem value="updated_desc">
+                <Trans id="agents.sort.updatedDesc">Last updated</Trans>
+              </SelectItem>
+              <SelectItem value="name_asc">
+                <Trans id="agents.sort.nameAsc">Name (A–Z)</Trans>
+              </SelectItem>
+              <SelectItem value="name_desc">
+                <Trans id="agents.sort.nameDesc">Name (Z–A)</Trans>
+              </SelectItem>
             </SelectContent>
           </Select>
         </div>
@@ -215,8 +274,18 @@ export const AgentsPage: React.FC = () => {
         </div>
       ) : error ? (
         <ErrorMessage
-          title="Failed to load agents"
-          message={error instanceof Error ? error.message : 'Unable to fetch agents.'}
+          title={t({
+            id: 'agents.error.loadTitle',
+            message: 'Failed to load agents',
+          })}
+          message={
+            error instanceof Error
+              ? error.message
+              : t({
+                  id: 'agents.error.loadFallback',
+                  message: 'Unable to fetch agents.',
+                })
+          }
           onRetry={() => refetch()}
         />
       ) : filteredAgents.length === 0 ? (
@@ -226,18 +295,28 @@ export const AgentsPage: React.FC = () => {
           </div>
           <h3 className="text-base font-semibold text-foreground">
             {searchQuery || visibilityFilter !== 'ALL' || statusFilter === 'ARCHIVED'
-              ? 'No matching agents found'
-              : 'No agents yet'}
+              ? t({
+                  id: 'agents.empty.noMatchesTitle',
+                  message: 'No matching agents found',
+                })
+              : t({ id: 'agents.empty.noAgentsTitle', message: 'No agents yet' })}
           </h3>
           <p className="mt-1.5 text-sm text-muted-foreground max-w-md">
             {searchQuery || visibilityFilter !== 'ALL'
-              ? 'Try adjusting your search query or filters.'
-              : 'Create your first AI agent with custom instructions, optional knowledge bases, skills, and authorized tools.'}
+              ? t({
+                  id: 'agents.empty.noMatchesDescription',
+                  message: 'Try adjusting your search query or filters.',
+                })
+              : t({
+                  id: 'agents.empty.noAgentsDescription',
+                  message:
+                    'Create your first AI agent with custom instructions, optional knowledge bases, skills, and authorized tools.',
+                })}
           </p>
           {!searchQuery && statusFilter === 'ACTIVE' && (
             <Button className="mt-5" onClick={() => navigate('/agents/new')}>
               <Plus className="h-4 w-4" />
-              Create Agent
+              <Trans id="agents.createButton">Create Agent</Trans>
             </Button>
           )}
         </div>
@@ -267,12 +346,14 @@ export const AgentsPage: React.FC = () => {
       >
         <DialogContent>
           <DialogHeader>
-            <DialogTitle>Archive Agent</DialogTitle>
+            <DialogTitle>
+              <Trans id="agents.archiveDialog.title">Archive Agent</Trans>
+            </DialogTitle>
             <DialogDescription>
-              Are you sure you want to archive{' '}
-              <span className="font-semibold text-foreground">{agentToArchive?.name}</span>?
-              Archived agents are hidden from active selection, while existing conversations
-              remain readable.
+              {t({
+                id: 'agents.archiveDialog.description',
+                message: `Are you sure you want to archive "${archiveAgentName}"? Archived agents are hidden from active selection, while existing conversations remain readable.`,
+              })}
             </DialogDescription>
           </DialogHeader>
           <DialogFooter>
@@ -282,7 +363,7 @@ export const AgentsPage: React.FC = () => {
               onClick={() => setAgentToArchive(null)}
               disabled={archiveMutation.isPending}
             >
-              Cancel
+              <Trans id="common.cancel">Cancel</Trans>
             </Button>
             <Button
               type="button"
@@ -290,7 +371,15 @@ export const AgentsPage: React.FC = () => {
               onClick={handleConfirmArchive}
               disabled={archiveMutation.isPending}
             >
-              {archiveMutation.isPending ? 'Archiving...' : 'Archive Agent'}
+              {archiveMutation.isPending
+                ? t({
+                    id: 'agents.archiveDialog.archiving',
+                    message: 'Archiving...',
+                  })
+                : t({
+                    id: 'agents.archiveDialog.confirm',
+                    message: 'Archive Agent',
+                  })}
             </Button>
           </DialogFooter>
         </DialogContent>

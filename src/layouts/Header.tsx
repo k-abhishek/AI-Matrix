@@ -1,5 +1,6 @@
 import React from "react";
 import { Menu, Bell, Sun, Moon, PanelLeft } from "lucide-react";
+import { useLingui } from "@lingui/react/macro";
 import { cn } from "../utils/cn";
 import { useThemeContext } from "../context/ThemeContext";
 
@@ -20,6 +21,7 @@ export const Header: React.FC<HeaderProps> = ({
   pendingApprovalsCount = 0,
   className,
 }) => {
+  const { t } = useLingui();
   const { isDark, toggleTheme } = useThemeContext();
 
   // Derive dynamic page title / breadcrumb
@@ -48,7 +50,10 @@ export const Header: React.FC<HeaderProps> = ({
         <button
           type="button"
           onClick={onOpenMobileMenu}
-          aria-label="Open mobile navigation"
+          aria-label={t({
+            id: "header.openMobileNav",
+            message: "Open mobile navigation",
+          })}
           className="flex h-9 w-9 items-center justify-center rounded-md text-muted-foreground transition-colors hover:bg-accent hover:text-foreground md:hidden focus-visible:ring-2 focus-visible:ring-ring outline-none"
         >
           <Menu className="h-4 w-4" />
@@ -59,8 +64,14 @@ export const Header: React.FC<HeaderProps> = ({
           <button
             type="button"
             onClick={onToggleSidebar}
-            aria-label="Expand sidebar"
-            title="Expand sidebar"
+            aria-label={t({
+              id: "header.expandSidebar",
+              message: "Expand sidebar",
+            })}
+            title={t({
+              id: "header.expandSidebar",
+              message: "Expand sidebar",
+            })}
             className="hidden md:flex h-9 w-9 items-center justify-center rounded-md text-muted-foreground transition-colors hover:bg-accent hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring outline-none"
           >
             <PanelLeft className="h-4 w-4" />
@@ -89,8 +100,14 @@ export const Header: React.FC<HeaderProps> = ({
           <button
             type="button"
             onClick={onOpenApprovals}
-            aria-label="Pending Approvals"
-            title="Pending Approvals"
+            aria-label={t({
+              id: "header.pendingApprovals",
+              message: "Pending Approvals",
+            })}
+            title={t({
+              id: "header.pendingApprovals",
+              message: "Pending Approvals",
+            })}
             className="relative flex h-9 w-9 items-center justify-center rounded-md text-muted-foreground transition-colors hover:bg-accent hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring outline-none"
           >
             <Bell className="h-4 w-4" />
@@ -120,7 +137,17 @@ export const Header: React.FC<HeaderProps> = ({
         <button
           type="button"
           onClick={toggleTheme}
-          aria-label={isDark ? "Switch to light mode" : "Switch to dark mode"}
+          aria-label={
+            isDark
+              ? t({
+                  id: "header.switchToLight",
+                  message: "Switch to light mode",
+                })
+              : t({
+                  id: "header.switchToDark",
+                  message: "Switch to dark mode",
+                })
+          }
           className="flex h-9 w-9 items-center justify-center rounded-md text-muted-foreground transition-colors hover:bg-accent hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring outline-none"
         >
           {isDark ? (

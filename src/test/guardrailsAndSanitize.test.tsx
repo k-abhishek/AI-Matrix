@@ -116,6 +116,7 @@ import KnowledgeBasePage from '../pages/KnowledgeBasePage';
 import GuardrailsPage from '../pages/GuardrailsPage';
 import { CreateCrawlerModal } from '../components/crawler/CreateCrawlerModal';
 import { KnowledgeBaseDetailPanel } from '../components/knowledge-base/KnowledgeBaseDetailPanel';
+import { I18nProvider } from '../i18n/I18nProvider';
 
 function createTestQueryClient() {
   return new QueryClient({
@@ -129,9 +130,11 @@ function createTestQueryClient() {
 function renderWithProviders(ui: React.ReactElement, initialEntries = ['/']) {
   const queryClient = createTestQueryClient();
   return render(
-    <QueryClientProvider client={queryClient}>
-      <MemoryRouter initialEntries={initialEntries}>{ui}</MemoryRouter>
-    </QueryClientProvider>
+    <I18nProvider>
+      <QueryClientProvider client={queryClient}>
+        <MemoryRouter initialEntries={initialEntries}>{ui}</MemoryRouter>
+      </QueryClientProvider>
+    </I18nProvider>
   );
 }
 

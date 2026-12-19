@@ -8,6 +8,7 @@ import React, {
 import { useSearchParams, useNavigate } from "react-router-dom";
 import { motion, AnimatePresence } from "motion/react";
 import { AlertCircle, RefreshCw, Sparkles, Inbox } from "lucide-react";
+import { Trans, useLingui } from "@lingui/react/macro";
 import PromptInput, { PromptMode } from "../components/PromptInput";
 import SearchResultCard from "../components/search/SearchResultCard";
 import { Alert, AlertDescription } from "../components/ui/alert";
@@ -54,6 +55,7 @@ function getPaginationItems(
 }
 
 export const SearchPage: React.FC = () => {
+  const { t } = useLingui();
   const [searchParams, setSearchParams] = useSearchParams();
   const navigate = useNavigate();
   const { clearCurrentChat } = useChatStore();
@@ -183,7 +185,10 @@ export const SearchPage: React.FC = () => {
               onModeChange={(m) => setCurrentMode(m)}
               onChange={(val) => setInputVal(val)}
               onSubmit={handleSubmit}
-              placeholder="Search crawled knowledge base..."
+              placeholder={t({
+                id: "search.inputPlaceholder",
+                message: "Search crawled knowledge base...",
+              })}
               className="border border-input/60 bg-background shadow-xs hover:border-input transition-colors"
             />
           </motion.div>
@@ -214,7 +219,7 @@ export const SearchPage: React.FC = () => {
                 className="gap-1.5 h-8 text-xs font-medium shrink-0 ml-4"
               >
                 <RefreshCw className="h-3.5 w-3.5" />
-                Retry
+                <Trans id="common.retry">Retry</Trans>
               </Button>
             </Alert>
           </motion.div>

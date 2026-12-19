@@ -6,6 +6,7 @@ import {
   ShieldAlert,
   XCircle,
 } from "lucide-react";
+import { Trans, useLingui } from "@lingui/react/macro";
 import type { AgentApprovalStatus, ApprovalAction } from "../../types";
 import { cn } from "../../utils/cn";
 import { Textarea } from "../ui/textarea";
@@ -90,6 +91,7 @@ export const ApprovalCard: React.FC<ApprovalCardProps> = ({
   onResolve,
   className,
 }) => {
+  const { t } = useLingui();
   const [isEditing, setIsEditing] = useState(false);
   const [jsonDraft, setJsonDraft] = useState(() =>
     JSON.stringify(parameters ?? {}, null, 2),
@@ -137,7 +139,12 @@ export const ApprovalCard: React.FC<ApprovalCardProps> = ({
         typeof parsed !== "object" ||
         Array.isArray(parsed)
       ) {
-        setJsonError("Parameters must be a valid JSON object.");
+        setJsonError(
+          t({
+            id: "approvals.card.invalidObjectError",
+            message: "Parameters must be a valid JSON object.",
+          }),
+        );
         return;
       }
       setJsonError(null);
@@ -148,7 +155,12 @@ export const ApprovalCard: React.FC<ApprovalCardProps> = ({
       );
       setIsEditing(false);
     } catch {
-      setJsonError("Invalid JSON format. Fix syntax before approving.");
+      setJsonError(
+        t({
+          id: "approvals.card.invalidJsonError",
+          message: "Invalid JSON format. Fix syntax before approving.",
+        }),
+      );
     }
   };
 
@@ -164,7 +176,7 @@ export const ApprovalCard: React.FC<ApprovalCardProps> = ({
         <div className="flex items-center gap-2 text-xs font-semibold min-w-0">
           <ShieldAlert className="h-4 w-4 shrink-0" />
           <span className="truncate">
-            Approval Required:{" "}
+            <Trans id="approvals.card.requiredLabel">Approval Required:</Trans>{" "}
             <span className="font-mono text-foreground">{toolName}</span>
           </span>
           {connectorName && (
@@ -185,7 +197,12 @@ export const ApprovalCard: React.FC<ApprovalCardProps> = ({
             )}
           >
             <Clock className="h-3 w-3" />
-            {countdown === "Expired" ? "Expired" : `Expires in ${countdown}`}
+            {countdown === "Expired"
+              ? t({ id: "approvals.card.expired", message: "Expired" })
+              : t({
+                  id: "approvals.card.expiresIn",
+                  message: `Expires in ${countdown}`,
+                })}
           </span>
         )}
       </div>
@@ -193,7 +210,9 @@ export const ApprovalCard: React.FC<ApprovalCardProps> = ({
       {/* Destination / Target Summary */}
       {resolvedTarget && (
         <div className="text-[11px] text-foreground/90 bg-background/50 border border-border/40 rounded-md px-2.5 py-1.5">
-          <span className="font-semibold text-muted-foreground">Target: </span>
+          <span className="font-semibold text-muted-foreground">
+            <Trans id="approvals.card.targetLabel">Target:</Trans>{" "}
+          </span>
           <span className="font-mono">{resolvedTarget}</span>
         </div>
       )}
@@ -209,11 +228,16 @@ export const ApprovalCard: React.FC<ApprovalCardProps> = ({
             htmlFor={`approval-params-${approvalId}`}
             className="block text-[11px] font-semibold text-foreground"
           >
-            Edit Parameters (JSON)
+            <Trans id="approvals.card.editParamsLabel">
+              Edit Parameters (JSON)
+            </Trans>
           </label>
           <Textarea
             id={`approval-params-${approvalId}`}
-            aria-label="Edit parameters JSON"
+            aria-label={t({
+              id: "approvals.card.editParamsAriaLabel",
+              message: "Edit parameters JSON",
+            })}
             value={jsonDraft}
             onChange={(e) => {
               setJsonDraft(e.target.value);
@@ -251,7 +275,7 @@ export const ApprovalCard: React.FC<ApprovalCardProps> = ({
             className="inline-flex items-center gap-1.5 rounded-lg bg-primary px-3 py-1.5 text-xs font-medium text-primary-foreground hover:bg-primary/90 disabled:opacity-50"
           >
             <CheckCircle2 className="h-3.5 w-3.5" />
-            Approve
+            <Trans id="approvals.card.approve">Approve</Trans>
           </button>
 
           <button
@@ -261,7 +285,15 @@ export const ApprovalCard: React.FC<ApprovalCardProps> = ({
             className="inline-flex items-center gap-1.5 rounded-lg border bg-background px-3 py-1.5 text-xs font-medium text-foreground hover:bg-muted disabled:opacity-50"
           >
             <Pencil className="h-3.5 w-3.5" />
-            {isEditing ? "Confirm Edit & Approve" : "Edit & Approve"}
+            {isEditing
+              ? t({
+                  id: "approvals.card.confirmEditApprove",
+                  message: "Confirm Edit & Approve",
+                })
+              : t({
+                  id: "approvals.card.editApprove",
+                  message: "Edit & Approve",
+                })}
           </button>
 
           {isEditing && (
@@ -275,7 +307,7 @@ export const ApprovalCard: React.FC<ApprovalCardProps> = ({
               }}
               className="inline-flex items-center gap-1 rounded-lg px-2.5 py-1.5 text-xs text-muted-foreground hover:text-foreground"
             >
-              Cancel
+              <Trans id="common.cancel">Cancel</Trans>
             </button>
           )}
 
@@ -286,12 +318,13 @@ export const ApprovalCard: React.FC<ApprovalCardProps> = ({
             className="inline-flex items-center gap-1.5 rounded-lg border border-border bg-background px-3 py-1.5 text-xs font-medium hover:bg-muted disabled:opacity-50"
           >
             <XCircle className="h-3.5 w-3.5" />
-            Reject
+            <Trans id="approvals.card.reject">Reject</Trans>
           </button>
         </div>
       ) : (
         <div className="text-xs text-muted-foreground">
-          Status: <span className="font-medium">{status}</span>
+          <Trans id="approvals.card.statusLabel">Status:</Trans>{" "}
+          <span className="font-medium">{status}</span>
         </div>
       )}
     </div>

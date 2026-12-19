@@ -3,6 +3,7 @@ import { useParams, useSearchParams, useNavigate } from "react-router-dom";
 import { OrgChart } from "d3-org-chart";
 import { orgData } from "../store/org-dummy-data";
 import { ZoomIn, ZoomOut, Maximize2, Users } from "lucide-react";
+import { Trans, useLingui } from "@lingui/react/macro";
 import { Button } from "../components/ui/button";
 
 interface OrgEmployee {
@@ -20,6 +21,7 @@ interface OrgEmployee {
 }
 
 const OrgPage: React.FC = () => {
+  const { t } = useLingui();
   const { id: paramId } = useParams<{ id?: string }>();
   const [searchParams] = useSearchParams();
   const navigate = useNavigate();
@@ -231,10 +233,12 @@ const OrgPage: React.FC = () => {
             size="sm"
             onClick={handleShowAll}
             className="gap-1.5 text-xs h-8"
-            title="Show Whole Org"
+            title={t({ id: "org.showWholeOrg", message: "Show Whole Org" })}
           >
             <Users className="h-4 w-4" />
-            <span>Show Whole Org</span>
+            <span>
+              <Trans id="org.showWholeOrg">Show Whole Org</Trans>
+            </span>
           </Button>
         )}
 
@@ -243,7 +247,7 @@ const OrgPage: React.FC = () => {
           size="icon"
           onClick={handleZoomOut}
           className="h-8 w-8"
-          title="Zoom Out"
+          title={t({ id: "org.zoomOut", message: "Zoom Out" })}
         >
           <ZoomOut className="h-4 w-4" />
         </Button>
@@ -253,7 +257,10 @@ const OrgPage: React.FC = () => {
           size="sm"
           onClick={handleResetZoom}
           className="h-8 min-w-[58px] px-2.5 text-xs font-mono"
-          title="Click to reset zoom to 75%"
+          title={t({
+            id: "org.resetZoomTitle",
+            message: "Click to reset zoom to 75%",
+          })}
         >
           {zoomLevel}%
         </Button>
@@ -263,7 +270,7 @@ const OrgPage: React.FC = () => {
           size="icon"
           onClick={handleZoomIn}
           className="h-8 w-8"
-          title="Zoom In"
+          title={t({ id: "org.zoomIn", message: "Zoom In" })}
         >
           <ZoomIn className="h-4 w-4" />
         </Button>
@@ -273,10 +280,12 @@ const OrgPage: React.FC = () => {
           size="sm"
           onClick={handleFit}
           className="gap-1.5 text-xs h-8"
-          title="Fit to Screen"
+          title={t({ id: "org.fitTitle", message: "Fit to Screen" })}
         >
           <Maximize2 className="h-3.5 w-3.5" />
-          <span>Fit</span>
+          <span>
+            <Trans id="org.fitLabel">Fit</Trans>
+          </span>
         </Button>
       </div>
 

@@ -6,7 +6,9 @@ import {
   ChevronRight,
   ExternalLink,
 } from "lucide-react";
+import { Trans, useLingui } from "@lingui/react/macro";
 import Card from "@/components/ui/Card";
+import { formatDate } from "@/i18n/format";
 import { cn } from "@/utils/cn";
 
 interface Attendee {
@@ -80,21 +82,26 @@ const TYPE_ICON_BG: Record<CalendarEvent["type"], string> = {
   focus: "bg-emerald-500/10 text-emerald-500",
 };
 
-function formatOffset(base: Date, offset: number): string {
+function formatOffset(base: Date, offset: number, locale?: string): string {
   const d = new Date(base);
   d.setDate(d.getDate() + offset);
-  return d.toLocaleDateString("en-US", {
-    weekday: "short",
-    month: "short",
-    day: "numeric",
-  });
+  return formatDate(
+    d,
+    {
+      weekday: "short",
+      month: "short",
+      day: "numeric",
+    },
+    locale,
+  );
 }
 
 const CalendarCard: React.FC = () => {
+  const { i18n, t } = useLingui();
   const today = new Date();
   const [dayOffset, setDayOffset] = useState(0);
 
-  const dayLabel = formatOffset(today, dayOffset);
+  const dayLabel = formatOffset(today, dayOffset, i18n.locale);
 
   return (
     <Card className="p-4 flex-1 flex flex-col gap-3 min-h-0 backdrop-blur-md bg-background/30">
@@ -104,7 +111,7 @@ const CalendarCard: React.FC = () => {
         <div className="flex items-center gap-2 shrink-0">
           <Calendar className="h-4 w-4 text-primary" />
           <span className="text-sm font-semibold text-card-foreground">
-            Schedules
+            <Trans id="home.schedules.title">Schedules</Trans>
           </span>
         </div>
 
@@ -113,7 +120,10 @@ const CalendarCard: React.FC = () => {
           <button
             onClick={() => setDayOffset((o) => o - 1)}
             className="h-6 w-6 flex items-center justify-center rounded-md hover:bg-muted transition-colors text-muted-foreground hover:text-foreground"
-            aria-label="Previous day"
+            aria-label={t({
+              id: "home.schedules.previousDay",
+              message: "Previous day",
+            })}
           >
             <ChevronLeft className="h-3.5 w-3.5" />
           </button>
@@ -123,7 +133,10 @@ const CalendarCard: React.FC = () => {
           <button
             onClick={() => setDayOffset((o) => o + 1)}
             className="h-6 w-6 flex items-center justify-center rounded-md hover:bg-muted transition-colors text-muted-foreground hover:text-foreground"
-            aria-label="Next day"
+            aria-label={t({
+              id: "home.schedules.nextDay",
+              message: "Next day",
+            })}
           >
             <ChevronRight className="h-3.5 w-3.5" />
           </button>
@@ -135,7 +148,10 @@ const CalendarCard: React.FC = () => {
           target="_blank"
           rel="noopener noreferrer"
           className="h-6 w-6 flex items-center justify-center rounded-md hover:bg-muted transition-colors text-muted-foreground hover:text-foreground shrink-0"
-          aria-label="Open calendar"
+          aria-label={t({
+            id: "home.schedules.openCalendar",
+            message: "Open calendar",
+          })}
         >
           <ExternalLink className="h-3.5 w-3.5" />
         </a>
@@ -219,7 +235,7 @@ const CalendarCard: React.FC = () => {
                       className="flex items-center gap-1 text-[11px] font-medium px-2.5 py-1 rounded-lg bg-primary/10 text-primary hover:bg-primary/20 transition-colors border border-primary/20"
                     >
                       <Video className="h-3 w-3" />
-                      Join
+                      <Trans id="home.schedules.join">Join</Trans>
                     </a>
                   )}
                 </div>

@@ -1,5 +1,6 @@
 import React from "react";
 import { Target, ExternalLink } from "lucide-react";
+import { Trans } from "@lingui/react/macro";
 import Card from "@/components/ui/Card";
 import { cn } from "@/utils/cn";
 
@@ -87,7 +88,7 @@ const PriorityCard: React.FC = () => {
         <div className="flex items-center gap-2">
           <Target className="h-4 w-4 text-primary" />
           <span className="text-sm font-semibold text-card-foreground">
-            Tasks
+            <Trans id="home.tasks.title">Tasks</Trans>
           </span>
         </div>
         <div className="flex items-center gap-2">

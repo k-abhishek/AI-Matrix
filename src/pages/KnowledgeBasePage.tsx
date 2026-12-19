@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from "react";
 import { toast } from "sonner";
 import { useNavigate } from "react-router-dom";
+import { Trans, useLingui } from "@lingui/react/macro";
 import Card from "../components/ui/Card";
 import StatusBadge from "../components/ui/StatusBadge";
 import LoadingSpinner from "../components/ui/LoadingSpinner";
@@ -126,6 +127,7 @@ const CrawlerCardItem: React.FC<{
 };
 
 export const KnowledgeBasePage: React.FC = () => {
+  const { t } = useLingui();
   const navigate = useNavigate();
   const [searchQuery, setSearchQuery] = useState("");
   const [isCreateKbModalOpen, setIsCreateKbModalOpen] = useState(false);
@@ -163,9 +165,16 @@ export const KnowledgeBasePage: React.FC = () => {
       {/* Header Banner */}
       <PageHeader
         icon={BookOpen}
-        eyebrow="Documentation & Knowledge Base"
-        title="Knowledge Base"
-        description="Manage knowledge base to index online documentation and knowledge resources directly into your vector database for AI search and RAG workflows."
+        eyebrow={t({
+          id: "knowledgeBase.eyebrow",
+          message: "Documentation & Knowledge Base",
+        })}
+        title={t({ id: "knowledgeBase.title", message: "Knowledge Base" })}
+        description={t({
+          id: "knowledgeBase.description",
+          message:
+            "Manage knowledge base to index online documentation and knowledge resources directly into your vector database for AI search and RAG workflows.",
+        })}
       />
 
       {/* Search Input & Action Buttons */}
@@ -176,7 +185,10 @@ export const KnowledgeBasePage: React.FC = () => {
             type="text"
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
-            placeholder="Search knowledge bases, crawlers, and docs..."
+            placeholder={t({
+              id: "knowledgeBase.searchPlaceholder",
+              message: "Search knowledge bases, crawlers, and docs...",
+            })}
             className="pl-10"
           />
         </div>
@@ -186,7 +198,9 @@ export const KnowledgeBasePage: React.FC = () => {
           className="shrink-0"
         >
           <Plus className="h-4 w-4" />
-          <span>New Knowledge Base</span>
+          <span>
+            <Trans id="knowledgeBase.newButton">New Knowledge Base</Trans>
+          </span>
         </Button>
       </div>
 

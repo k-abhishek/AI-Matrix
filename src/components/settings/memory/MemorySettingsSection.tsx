@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { Brain, Upload } from 'lucide-react';
+import { Trans, useLingui } from '@lingui/react/macro';
 import { MemoryImportPanel } from './MemoryImportPanel';
 import { ImportJobsPanel } from './ImportJobsPanel';
 import { PersonaPrivacyPanel } from './PersonaPrivacyPanel';
@@ -7,6 +8,7 @@ import { useUserStore } from '../../../store/userStore';
 import { cn } from '../../../utils/cn';
 
 export const MemorySettingsSection: React.FC = () => {
+  const { t } = useLingui();
   const activeTab = useUserStore((state) => state.settings.memoryTab);
   const setActiveTab = useUserStore((state) => state.setMemoryTab);
   const [selectedJobId, setSelectedJobId] = useState<string | null>(null);
@@ -16,7 +18,10 @@ export const MemorySettingsSection: React.FC = () => {
       {/* Sub-navigation tabs */}
       <div
         role="tablist"
-        aria-label="My AI Memory sections"
+        aria-label={t({
+          id: 'settings.memory.subtabsAriaLabel',
+          message: 'My AI Memory sections',
+        })}
         className="inline-flex rounded-xl border border-border bg-muted/40 p-1"
       >
         <button
@@ -32,7 +37,7 @@ export const MemorySettingsSection: React.FC = () => {
           )}
         >
           <Upload className="h-3.5 w-3.5" />
-          Import Memories
+          <Trans id="settings.memory.importTab">Import Memories</Trans>
         </button>
 
         <button
@@ -48,7 +53,7 @@ export const MemorySettingsSection: React.FC = () => {
           )}
         >
           <Brain className="h-3.5 w-3.5" />
-          My AI Persona & Privacy
+          <Trans id="settings.memory.personaTab">My AI Persona & Privacy</Trans>
         </button>
       </div>
 

@@ -2,6 +2,7 @@ import React, { useCallback, useEffect, useMemo, useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import { motion } from 'motion/react';
 import { Layers, Plug, Plus, Search, X } from 'lucide-react';
+import { Trans, useLingui } from '@lingui/react/macro';
 import { toast } from '../components/ui/sonner';
 import { Button } from '../components/ui/button';
 import { Input } from '../components/ui/input';
@@ -33,6 +34,7 @@ function isValidTab(value: string | null): value is ConnectorTab {
 // ── Page ───────────────────────────────────────────────────────────────────
 
 export const ConnectorPage: React.FC = () => {
+  const { t } = useLingui();
   const [searchParams, setSearchParams] = useSearchParams();
 
   // ── URL-driven tab ────────────────────────────────────────────────────
@@ -227,8 +229,15 @@ export const ConnectorPage: React.FC = () => {
         <PageHeader
           icon={Plug}
           eyebrow="Integrations & Agent Tools"
-          title="Connectors & Integrations"
-          description="Supercharge your autonomous AI agents with tools, external APIs, databases, and Model Context Protocol (MCP) remote capabilities."
+          title={t({
+            id: 'connectors.title',
+            message: 'Connectors & Integrations',
+          })}
+          description={t({
+            id: 'connectors.description',
+            message:
+              'Supercharge your autonomous AI agents with tools, external APIs, databases, and Model Context Protocol (MCP) remote capabilities.',
+          })}
           borderBottom
           actions={
             <Button
@@ -236,7 +245,9 @@ export const ConnectorPage: React.FC = () => {
               className="h-9 text-xs font-semibold gap-1.5 shadow-sm"
             >
               <Plus className="h-3.5 w-3.5" />
-              <span>New Connection</span>
+              <span>
+                <Trans id="connectors.newConnection">New Connection</Trans>
+              </span>
             </Button>
           }
         />
@@ -258,18 +269,30 @@ export const ConnectorPage: React.FC = () => {
               onChange={(e) => setSearchQuery(e.target.value)}
               placeholder={
                 activeTab === 'connectors'
-                  ? 'Search connectors…'
-                  : 'Search your connections…'
+                  ? t({
+                      id: 'connectors.searchConnectorsPlaceholder',
+                      message: 'Search connectors…',
+                    })
+                  : t({
+                      id: 'connectors.searchConnectionsPlaceholder',
+                      message: 'Search your connections…',
+                    })
               }
               className="w-full rounded-xl bg-background/80 pl-9 pr-8 py-1.5 h-9 text-xs text-foreground placeholder:text-muted-foreground shadow-sm"
-              aria-label="Search"
+              aria-label={t({
+                id: 'connectors.searchAriaLabel',
+                message: 'Search',
+              })}
             />
             {searchQuery && (
               <button
                 type="button"
                 onClick={() => setSearchQuery('')}
                 className="absolute right-2.5 top-1/2 -translate-y-1/2 p-0.5 rounded text-muted-foreground hover:text-foreground transition-colors"
-                aria-label="Clear search"
+                aria-label={t({
+                  id: 'connectors.clearSearch',
+                  message: 'Clear search',
+                })}
               >
                 <X className="h-3.5 w-3.5" />
               </button>

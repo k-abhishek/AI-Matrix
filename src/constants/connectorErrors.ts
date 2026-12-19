@@ -1,3 +1,5 @@
+import { i18n } from '../i18n';
+
 /**
  * Connector error-code → user-friendly message map.
  * Used by the Connect modal and the OAuth return handler.
@@ -29,12 +31,68 @@ export const CONNECTOR_ERROR_MESSAGES: Record<string, string> = {
 export type ConnectorErrorCode = keyof typeof CONNECTOR_ERROR_MESSAGES;
 
 /**
- * Returns a friendly message for a backend error code.
+ * Returns a localized friendly message for a backend error code.
  * Always returns a safe static string – never echoes raw URL params.
  */
 export function getFriendlyErrorMessage(code?: string | null): string {
-  if (!code) return CONNECTOR_ERROR_MESSAGES.UNKNOWN;
-  return CONNECTOR_ERROR_MESSAGES[code] ?? CONNECTOR_ERROR_MESSAGES.UNKNOWN;
+  switch (code) {
+    case 'VALIDATION_ERROR':
+      return i18n._({
+        id: 'connectors.error.validation',
+        message:
+          'The information you entered is invalid. Please check each field and try again.',
+      });
+    case 'INVALID_CREDENTIALS':
+      return i18n._({
+        id: 'connectors.error.invalidCredentials',
+        message: 'Authentication failed. Please verify your credentials.',
+      });
+    case 'BASE_URL_BLOCKED':
+      return i18n._({
+        id: 'connectors.error.baseUrlBlocked',
+        message:
+          'The base URL provided points to a restricted or private address.',
+      });
+    case 'BASE_URL_UNREACHABLE':
+      return i18n._({
+        id: 'connectors.error.baseUrlUnreachable',
+        message: 'Could not resolve or connect to the provided base URL.',
+      });
+    case 'OAUTH_NOT_CONFIGURED':
+      return i18n._({
+        id: 'connectors.error.oauthNotConfigured',
+        message:
+          'OAuth is not configured on the backend. Please use an API Token.',
+      });
+    case 'DISCOVERY_FAILED':
+      return i18n._({
+        id: 'connectors.error.discoveryFailed',
+        message:
+          'The connection was saved but tool discovery failed. Try syncing tools from the Connections tab.',
+      });
+    case 'ACCESS_DENIED':
+      return i18n._({
+        id: 'connectors.error.accessDenied',
+        message:
+          'Access was denied. Please grant the requested permissions to connect.',
+      });
+    case 'OAUTH_EXCHANGE_FAILED':
+      return i18n._({
+        id: 'connectors.error.oauthExchangeFailed',
+        message: 'Could not complete OAuth token exchange. Please try again.',
+      });
+    case 'SESSION_EXPIRED':
+      return i18n._({
+        id: 'connectors.error.sessionExpired',
+        message: 'Your OAuth session expired. Please try connecting again.',
+      });
+    default:
+      return i18n._({
+        id: 'connectors.error.unknown',
+        message:
+          'An unexpected error occurred. Please try again or contact support.',
+      });
+  }
 }
 
 /** Tab identifiers used in the URL ?tab= param */

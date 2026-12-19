@@ -12,6 +12,7 @@ import userEvent from "@testing-library/user-event";
 import { vi, describe, it, expect, beforeEach, afterEach } from "vitest";
 import { MemoryRouter, Route, Routes } from "react-router-dom";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
+import { I18nProvider } from "../i18n/I18nProvider";
 
 // ── Mock heavy UI deps that don't work in jsdom ────────────────────────────
 
@@ -141,14 +142,16 @@ function renderWithProviders(
 ) {
   const qc = makeQueryClient();
   return render(
-    <QueryClientProvider client={qc}>
-      <MemoryRouter initialEntries={[initialUrl]}>
-        <Routes>
-          <Route path="/connector" element={ui} />
-          <Route path="/connectors" element={<div>Redirected</div>} />
-        </Routes>
-      </MemoryRouter>
-    </QueryClientProvider>,
+    <I18nProvider>
+      <QueryClientProvider client={qc}>
+        <MemoryRouter initialEntries={[initialUrl]}>
+          <Routes>
+            <Route path="/connector" element={ui} />
+            <Route path="/connectors" element={<div>Redirected</div>} />
+          </Routes>
+        </MemoryRouter>
+      </QueryClientProvider>
+    </I18nProvider>,
   );
 }
 

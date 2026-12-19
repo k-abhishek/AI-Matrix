@@ -1,4 +1,2085 @@
 {
+  "agents.archiveDialog.archiving": {
+    "translation": "Wird archiviert...",
+    "message": "Archiving...",
+    "origin": [
+      [
+        "src/pages/AgentsPage.tsx"
+      ]
+    ],
+    "obsolete": false,
+    "extra": {
+      "sourceHash": "6f3407113f07",
+      "status": "translated"
+    }
+  },
+  "agents.archiveDialog.confirm": {
+    "translation": "Agent archivieren",
+    "message": "Archive Agent",
+    "origin": [
+      [
+        "src/pages/AgentsPage.tsx"
+      ]
+    ],
+    "obsolete": false,
+    "extra": {
+      "sourceHash": "fb73e1ebb2f2",
+      "status": "translated"
+    }
+  },
+  "agents.archiveDialog.description": {
+    "translation": "Möchten Sie „{archiveAgentName}“ wirklich archivieren? Archivierte Agenten werden ausgeblendet, bestehende Unterhaltungen bleiben lesbar.",
+    "message": "Are you sure you want to archive \"{archiveAgentName}\"? Archived agents are hidden from active selection, while existing conversations remain readable.",
+    "origin": [
+      [
+        "src/pages/AgentsPage.tsx"
+      ]
+    ],
+    "obsolete": false,
+    "extra": {
+      "sourceHash": "6d1812118b55",
+      "status": "translated"
+    }
+  },
+  "agents.archiveDialog.title": {
+    "translation": "Agent archivieren",
+    "message": "Archive Agent",
+    "origin": [
+      [
+        "src/pages/AgentsPage.tsx"
+      ]
+    ],
+    "obsolete": false,
+    "extra": {
+      "sourceHash": "fb73e1ebb2f2",
+      "status": "translated"
+    }
+  },
+  "agents.clearSearch": {
+    "translation": "Suche löschen",
+    "message": "Clear search",
+    "origin": [
+      [
+        "src/pages/AgentsPage.tsx"
+      ]
+    ],
+    "obsolete": false,
+    "extra": {
+      "sourceHash": "3b7ea51793e9",
+      "status": "translated"
+    }
+  },
+  "agents.createButton": {
+    "translation": "Agent erstellen",
+    "message": "Create Agent",
+    "origin": [
+      [
+        "src/pages/AgentsPage.tsx"
+      ]
+    ],
+    "obsolete": false,
+    "extra": {
+      "sourceHash": "5a614e73e098",
+      "status": "translated"
+    }
+  },
+  "agents.description": {
+    "translation": "Erstellen und verwalten Sie KI-Agenten für Ihre Arbeitsabläufe.",
+    "message": "Create and manage AI agents tailored to your workflows.",
+    "origin": [
+      [
+        "src/pages/AgentsPage.tsx"
+      ]
+    ],
+    "obsolete": false,
+    "extra": {
+      "sourceHash": "70f373622ff4",
+      "status": "translated"
+    }
+  },
+  "agents.empty.noAgentsDescription": {
+    "translation": "Erstellen Sie Ihren ersten KI-Agenten mit eigenen Anweisungen, optionalen Wissensdatenbanken, Skills und autorisierten Tools.",
+    "message": "Create your first AI agent with custom instructions, optional knowledge bases, skills, and authorized tools.",
+    "origin": [
+      [
+        "src/pages/AgentsPage.tsx"
+      ]
+    ],
+    "obsolete": false,
+    "extra": {
+      "sourceHash": "cbf188674832",
+      "status": "translated"
+    }
+  },
+  "agents.empty.noAgentsTitle": {
+    "translation": "Noch keine Agenten",
+    "message": "No agents yet",
+    "origin": [
+      [
+        "src/pages/AgentsPage.tsx"
+      ]
+    ],
+    "obsolete": false,
+    "extra": {
+      "sourceHash": "971b61f8cb4d",
+      "status": "translated"
+    }
+  },
+  "agents.empty.noMatchesDescription": {
+    "translation": "Passen Sie Ihre Suchanfrage oder Filter an.",
+    "message": "Try adjusting your search query or filters.",
+    "origin": [
+      [
+        "src/pages/AgentsPage.tsx"
+      ]
+    ],
+    "obsolete": false,
+    "extra": {
+      "sourceHash": "479efc0f6d37",
+      "status": "translated"
+    }
+  },
+  "agents.empty.noMatchesTitle": {
+    "translation": "Keine passenden Agenten gefunden",
+    "message": "No matching agents found",
+    "origin": [
+      [
+        "src/pages/AgentsPage.tsx"
+      ]
+    ],
+    "obsolete": false,
+    "extra": {
+      "sourceHash": "dbb5f21fb63d",
+      "status": "translated"
+    }
+  },
+  "agents.error.loadFallback": {
+    "translation": "Agenten konnten nicht abgerufen werden.",
+    "message": "Unable to fetch agents.",
+    "origin": [
+      [
+        "src/pages/AgentsPage.tsx"
+      ]
+    ],
+    "obsolete": false,
+    "extra": {
+      "sourceHash": "61cbaa964b0b",
+      "status": "translated"
+    }
+  },
+  "agents.error.loadTitle": {
+    "translation": "Fehler beim Laden der Agenten",
+    "message": "Failed to load agents",
+    "origin": [
+      [
+        "src/pages/AgentsPage.tsx"
+      ]
+    ],
+    "obsolete": false,
+    "extra": {
+      "sourceHash": "2e716788d18a",
+      "status": "translated"
+    }
+  },
+  "agents.eyebrow": {
+    "translation": "Agenten-Studio",
+    "message": "Agent Studio",
+    "origin": [
+      [
+        "src/pages/AgentsPage.tsx"
+      ]
+    ],
+    "obsolete": false,
+    "extra": {
+      "sourceHash": "d60cd8123c87",
+      "status": "translated"
+    }
+  },
+  "agents.filter.active": {
+    "translation": "Aktiv",
+    "message": "Active",
+    "origin": [
+      [
+        "src/pages/AgentsPage.tsx"
+      ]
+    ],
+    "obsolete": false,
+    "extra": {
+      "sourceHash": "92340695899b",
+      "status": "translated"
+    }
+  },
+  "agents.filter.all": {
+    "translation": "Alle",
+    "message": "All",
+    "origin": [
+      [
+        "src/pages/AgentsPage.tsx"
+      ]
+    ],
+    "obsolete": false,
+    "extra": {
+      "sourceHash": "a52ace420f21",
+      "status": "translated"
+    }
+  },
+  "agents.filter.archived": {
+    "translation": "Archiviert",
+    "message": "Archived",
+    "origin": [
+      [
+        "src/pages/AgentsPage.tsx"
+      ]
+    ],
+    "obsolete": false,
+    "extra": {
+      "sourceHash": "bdb86505f806",
+      "status": "translated"
+    }
+  },
+  "agents.filter.personal": {
+    "translation": "Persönlich",
+    "message": "Personal",
+    "origin": [
+      [
+        "src/pages/AgentsPage.tsx"
+      ]
+    ],
+    "obsolete": false,
+    "extra": {
+      "sourceHash": "845f9286400f",
+      "status": "translated"
+    }
+  },
+  "agents.filter.workspace": {
+    "translation": "Arbeitsbereich",
+    "message": "Workspace",
+    "origin": [
+      [
+        "src/pages/AgentsPage.tsx"
+      ]
+    ],
+    "obsolete": false,
+    "extra": {
+      "sourceHash": "87bb59ba2f92",
+      "status": "translated"
+    }
+  },
+  "agents.searchAriaLabel": {
+    "translation": "Agenten suchen",
+    "message": "Search agents",
+    "origin": [
+      [
+        "src/pages/AgentsPage.tsx"
+      ]
+    ],
+    "obsolete": false,
+    "extra": {
+      "sourceHash": "212fd04a1d20",
+      "status": "translated"
+    }
+  },
+  "agents.searchPlaceholder": {
+    "translation": "Agenten nach Name oder Beschreibung suchen...",
+    "message": "Search agents by name or description...",
+    "origin": [
+      [
+        "src/pages/AgentsPage.tsx"
+      ]
+    ],
+    "obsolete": false,
+    "extra": {
+      "sourceHash": "2216553d2a24",
+      "status": "translated"
+    }
+  },
+  "agents.sort.nameAsc": {
+    "translation": "Name (A–Z)",
+    "message": "Name (A–Z)",
+    "origin": [
+      [
+        "src/pages/AgentsPage.tsx"
+      ]
+    ],
+    "obsolete": false,
+    "extra": {
+      "sourceHash": "4e2d9e7be43c",
+      "status": "translated"
+    }
+  },
+  "agents.sort.nameDesc": {
+    "translation": "Name (Z–A)",
+    "message": "Name (Z–A)",
+    "origin": [
+      [
+        "src/pages/AgentsPage.tsx"
+      ]
+    ],
+    "obsolete": false,
+    "extra": {
+      "sourceHash": "f401a35b1db3",
+      "status": "translated"
+    }
+  },
+  "agents.sort.updatedDesc": {
+    "translation": "Zuletzt aktualisiert",
+    "message": "Last updated",
+    "origin": [
+      [
+        "src/pages/AgentsPage.tsx"
+      ]
+    ],
+    "obsolete": false,
+    "extra": {
+      "sourceHash": "382ac5f308f7",
+      "status": "translated"
+    }
+  },
+  "agents.sortAriaLabel": {
+    "translation": "Agenten sortieren",
+    "message": "Sort agents",
+    "origin": [
+      [
+        "src/pages/AgentsPage.tsx"
+      ]
+    ],
+    "obsolete": false,
+    "extra": {
+      "sourceHash": "e5e2f09b810d",
+      "status": "translated"
+    }
+  },
+  "agents.title": {
+    "translation": "Agenten",
+    "message": "Agents",
+    "origin": [
+      [
+        "src/pages/AgentsPage.tsx"
+      ]
+    ],
+    "obsolete": false,
+    "extra": {
+      "sourceHash": "279b44d2ab4b",
+      "status": "translated"
+    }
+  },
+  "agents.toast.archiveErrorTitle": {
+    "translation": "Archivierung fehlgeschlagen",
+    "message": "Failed to archive agent",
+    "origin": [
+      [
+        "src/pages/AgentsPage.tsx"
+      ]
+    ],
+    "obsolete": false,
+    "extra": {
+      "sourceHash": "2ca9e0bf3020",
+      "status": "translated"
+    }
+  },
+  "agents.toast.archivedDescription": {
+    "translation": "„{archivedName}“ wurde archiviert.",
+    "message": "\"{archivedName}\" has been archived.",
+    "origin": [
+      [
+        "src/pages/AgentsPage.tsx"
+      ]
+    ],
+    "obsolete": false,
+    "extra": {
+      "sourceHash": "b60e18f288fb",
+      "status": "translated"
+    }
+  },
+  "agents.toast.archivedTitle": {
+    "translation": "Agent archiviert",
+    "message": "Agent archived",
+    "origin": [
+      [
+        "src/pages/AgentsPage.tsx"
+      ]
+    ],
+    "obsolete": false,
+    "extra": {
+      "sourceHash": "af5fb09bb634",
+      "status": "translated"
+    }
+  },
+  "agents.toast.duplicateErrorTitle": {
+    "translation": "Duplizierung fehlgeschlagen",
+    "message": "Failed to duplicate agent",
+    "origin": [
+      [
+        "src/pages/AgentsPage.tsx"
+      ]
+    ],
+    "obsolete": false,
+    "extra": {
+      "sourceHash": "ee1f45283c17",
+      "status": "translated"
+    }
+  },
+  "agents.toast.duplicatedDescription": {
+    "translation": "„{createdName}“ als neuen Entwurf erstellt.",
+    "message": "Created \"{createdName}\" as a new draft.",
+    "origin": [
+      [
+        "src/pages/AgentsPage.tsx"
+      ]
+    ],
+    "obsolete": false,
+    "extra": {
+      "sourceHash": "24f47cfee74c",
+      "status": "translated"
+    }
+  },
+  "agents.toast.duplicatedTitle": {
+    "translation": "Agent dupliziert",
+    "message": "Agent duplicated",
+    "origin": [
+      [
+        "src/pages/AgentsPage.tsx"
+      ]
+    ],
+    "obsolete": false,
+    "extra": {
+      "sourceHash": "eec8cfadc354",
+      "status": "translated"
+    }
+  },
+  "approvals.card.approve": {
+    "translation": "Genehmigen",
+    "message": "Approve",
+    "origin": [
+      [
+        "src/components/approvals/ApprovalCard.tsx"
+      ]
+    ],
+    "obsolete": false,
+    "extra": {
+      "sourceHash": "6007acbe30b2",
+      "status": "translated"
+    }
+  },
+  "approvals.card.confirmEditApprove": {
+    "translation": "Bearbeitung bestätigen & genehmigen",
+    "message": "Confirm Edit & Approve",
+    "origin": [
+      [
+        "src/components/approvals/ApprovalCard.tsx"
+      ]
+    ],
+    "obsolete": false,
+    "extra": {
+      "sourceHash": "552f59ac74d1",
+      "status": "translated"
+    }
+  },
+  "approvals.card.editApprove": {
+    "translation": "Bearbeiten & genehmigen",
+    "message": "Edit & Approve",
+    "origin": [
+      [
+        "src/components/approvals/ApprovalCard.tsx"
+      ]
+    ],
+    "obsolete": false,
+    "extra": {
+      "sourceHash": "37eb6659820c",
+      "status": "translated"
+    }
+  },
+  "approvals.card.editParamsAriaLabel": {
+    "translation": "Parameter-JSON bearbeiten",
+    "message": "Edit parameters JSON",
+    "origin": [
+      [
+        "src/components/approvals/ApprovalCard.tsx"
+      ]
+    ],
+    "obsolete": false,
+    "extra": {
+      "sourceHash": "420258c4e676",
+      "status": "translated"
+    }
+  },
+  "approvals.card.editParamsLabel": {
+    "translation": "Parameter bearbeiten (JSON)",
+    "message": "Edit Parameters (JSON)",
+    "origin": [
+      [
+        "src/components/approvals/ApprovalCard.tsx"
+      ]
+    ],
+    "obsolete": false,
+    "extra": {
+      "sourceHash": "e10138b11805",
+      "status": "translated"
+    }
+  },
+  "approvals.card.expired": {
+    "translation": "Abgelaufen",
+    "message": "Expired",
+    "origin": [
+      [
+        "src/components/approvals/ApprovalCard.tsx"
+      ]
+    ],
+    "obsolete": false,
+    "extra": {
+      "sourceHash": "424a2551d356",
+      "status": "translated"
+    }
+  },
+  "approvals.card.expiresIn": {
+    "translation": "Läuft ab in {countdown}",
+    "message": "Expires in {countdown}",
+    "origin": [
+      [
+        "src/components/approvals/ApprovalCard.tsx"
+      ]
+    ],
+    "obsolete": false,
+    "extra": {
+      "sourceHash": "b98a5efde072",
+      "status": "translated"
+    }
+  },
+  "approvals.card.invalidJsonError": {
+    "translation": "Ungültiges JSON-Format. Syntax vor der Genehmigung korrigieren.",
+    "message": "Invalid JSON format. Fix syntax before approving.",
+    "origin": [
+      [
+        "src/components/approvals/ApprovalCard.tsx"
+      ]
+    ],
+    "obsolete": false,
+    "extra": {
+      "sourceHash": "43b5c7df8ca3",
+      "status": "translated"
+    }
+  },
+  "approvals.card.invalidObjectError": {
+    "translation": "Parameter müssen ein gültiges JSON-Objekt sein.",
+    "message": "Parameters must be a valid JSON object.",
+    "origin": [
+      [
+        "src/components/approvals/ApprovalCard.tsx"
+      ]
+    ],
+    "obsolete": false,
+    "extra": {
+      "sourceHash": "77c3ee3cf37f",
+      "status": "translated"
+    }
+  },
+  "approvals.card.reject": {
+    "translation": "Ablehnen",
+    "message": "Reject",
+    "origin": [
+      [
+        "src/components/approvals/ApprovalCard.tsx"
+      ]
+    ],
+    "obsolete": false,
+    "extra": {
+      "sourceHash": "ab604a360777",
+      "status": "translated"
+    }
+  },
+  "approvals.card.requiredLabel": {
+    "translation": "Genehmigung erforderlich:",
+    "message": "Approval Required:",
+    "origin": [
+      [
+        "src/components/approvals/ApprovalCard.tsx"
+      ]
+    ],
+    "obsolete": false,
+    "extra": {
+      "sourceHash": "df014fe49578",
+      "status": "translated"
+    }
+  },
+  "approvals.card.statusLabel": {
+    "translation": "Status:",
+    "message": "Status:",
+    "origin": [
+      [
+        "src/components/approvals/ApprovalCard.tsx"
+      ]
+    ],
+    "obsolete": false,
+    "extra": {
+      "sourceHash": "755c8b2a9fb1",
+      "status": "translated"
+    }
+  },
+  "approvals.card.targetLabel": {
+    "translation": "Ziel:",
+    "message": "Target:",
+    "origin": [
+      [
+        "src/components/approvals/ApprovalCard.tsx"
+      ]
+    ],
+    "obsolete": false,
+    "extra": {
+      "sourceHash": "890d34fffcde",
+      "status": "translated"
+    }
+  },
+  "approvals.inbox.ariaLabel": {
+    "translation": "Posteingang für ausstehende Genehmigungen",
+    "message": "Pending Approvals Inbox",
+    "origin": [
+      [
+        "src/components/approvals/ApprovalInbox.tsx"
+      ]
+    ],
+    "obsolete": false,
+    "extra": {
+      "sourceHash": "5167912eaefe",
+      "status": "translated"
+    }
+  },
+  "approvals.inbox.awaitingCount": {
+    "translation": "{pendingCount} warten auf Ihre Entscheidung",
+    "message": "{pendingCount} awaiting your decision",
+    "origin": [
+      [
+        "src/components/approvals/ApprovalInbox.tsx"
+      ]
+    ],
+    "obsolete": false,
+    "extra": {
+      "sourceHash": "c616f6dce6d0",
+      "status": "translated"
+    }
+  },
+  "approvals.inbox.closeAriaLabel": {
+    "translation": "Genehmigungs-Posteingang schließen",
+    "message": "Close approvals inbox",
+    "origin": [
+      [
+        "src/components/approvals/ApprovalInbox.tsx"
+      ]
+    ],
+    "obsolete": false,
+    "extra": {
+      "sourceHash": "4b4fa0f1de30",
+      "status": "translated"
+    }
+  },
+  "approvals.inbox.emptyDescription": {
+    "translation": "Derzeit gibt es keine ausstehenden Tool-Genehmigungen in Ihrem Arbeitsbereich.",
+    "message": "There are no pending tool approvals in your workspace right now.",
+    "origin": [
+      [
+        "src/components/approvals/ApprovalInbox.tsx"
+      ]
+    ],
+    "obsolete": false,
+    "extra": {
+      "sourceHash": "f4e71e7d1fb1",
+      "status": "translated"
+    }
+  },
+  "approvals.inbox.emptyTitle": {
+    "translation": "Alles erledigt",
+    "message": "All caught up",
+    "origin": [
+      [
+        "src/components/approvals/ApprovalInbox.tsx"
+      ]
+    ],
+    "obsolete": false,
+    "extra": {
+      "sourceHash": "7773db01aeed",
+      "status": "translated"
+    }
+  },
+  "approvals.inbox.loadError": {
+    "translation": "Genehmigungen konnten nicht geladen werden",
+    "message": "Failed to load approvals",
+    "origin": [
+      [
+        "src/components/approvals/ApprovalInbox.tsx"
+      ]
+    ],
+    "obsolete": false,
+    "extra": {
+      "sourceHash": "0cdc4e12c1cf",
+      "status": "translated"
+    }
+  },
+  "approvals.inbox.loading": {
+    "translation": "Ausstehende Genehmigungen werden geladen…",
+    "message": "Loading pending approvals…",
+    "origin": [
+      [
+        "src/components/approvals/ApprovalInbox.tsx"
+      ]
+    ],
+    "obsolete": false,
+    "extra": {
+      "sourceHash": "f7fc494f484a",
+      "status": "translated"
+    }
+  },
+  "approvals.inbox.refreshAriaLabel": {
+    "translation": "Genehmigungen aktualisieren",
+    "message": "Refresh approvals",
+    "origin": [
+      [
+        "src/components/approvals/ApprovalInbox.tsx"
+      ]
+    ],
+    "obsolete": false,
+    "extra": {
+      "sourceHash": "fe2ff673bf90",
+      "status": "translated"
+    }
+  },
+  "approvals.inbox.title": {
+    "translation": "Ausstehende Genehmigungen",
+    "message": "Pending Approvals",
+    "origin": [
+      [
+        "src/components/approvals/ApprovalInbox.tsx"
+      ]
+    ],
+    "obsolete": false,
+    "extra": {
+      "sourceHash": "495aae902643",
+      "status": "translated"
+    }
+  },
+  "approvals.toast.granted": {
+    "translation": "Genehmigung erteilt",
+    "message": "Approval granted",
+    "origin": [
+      [
+        "src/components/approvals/ApprovalInbox.tsx"
+      ]
+    ],
+    "obsolete": false,
+    "extra": {
+      "sourceHash": "7cb1b23ebd1b",
+      "status": "translated"
+    }
+  },
+  "approvals.toast.rejected": {
+    "translation": "Genehmigung abgelehnt",
+    "message": "Approval rejected",
+    "origin": [
+      [
+        "src/components/approvals/ApprovalInbox.tsx"
+      ]
+    ],
+    "obsolete": false,
+    "extra": {
+      "sourceHash": "64b0e7abe9cd",
+      "status": "translated"
+    }
+  },
+  "approvals.toast.resolveError": {
+    "translation": "Genehmigung konnte nicht verarbeitet werden",
+    "message": "Failed to resolve approval",
+    "origin": [
+      [
+        "src/components/approvals/ApprovalInbox.tsx"
+      ]
+    ],
+    "obsolete": false,
+    "extra": {
+      "sourceHash": "aa7e623fc09a",
+      "status": "translated"
+    }
+  },
+  "auth.andWord": {
+    "translation": "und",
+    "message": "and",
+    "origin": [
+      [
+        "src/components/auth/LoginForm.tsx"
+      ]
+    ],
+    "obsolete": false,
+    "extra": {
+      "sourceHash": "6201111b83a0",
+      "status": "translated"
+    }
+  },
+  "auth.emailLabel": {
+    "translation": "E-Mail",
+    "message": "Email",
+    "origin": [
+      [
+        "src/components/auth/LoginForm.tsx"
+      ]
+    ],
+    "obsolete": false,
+    "extra": {
+      "sourceHash": "969ccbd3cf63",
+      "status": "translated"
+    }
+  },
+  "auth.error.authenticationFailed": {
+    "translation": "Authentifizierung fehlgeschlagen. Bitte versuchen Sie es erneut.",
+    "message": "Authentication failed. Please try again.",
+    "origin": [
+      [
+        "src/components/auth/LoginForm.tsx"
+      ]
+    ],
+    "obsolete": false,
+    "extra": {
+      "sourceHash": "4190475b5235",
+      "status": "translated"
+    }
+  },
+  "auth.error.invalidVerificationCode": {
+    "translation": "Ungültiger Bestätigungscode. Bitte prüfen Sie Ihre E-Mail.",
+    "message": "Invalid verification code. Please check your email.",
+    "origin": [
+      [
+        "src/components/auth/LoginForm.tsx"
+      ]
+    ],
+    "obsolete": false,
+    "extra": {
+      "sourceHash": "0a173781a703",
+      "status": "translated"
+    }
+  },
+  "auth.error.socialLoginFailed": {
+    "translation": "Social Login fehlgeschlagen. Prüfen Sie die Anbieter-Einstellungen in Clerk.",
+    "message": "Social login failed. Ensure provider is enabled in Clerk.",
+    "origin": [
+      [
+        "src/components/auth/LoginForm.tsx"
+      ]
+    ],
+    "obsolete": false,
+    "extra": {
+      "sourceHash": "bc5486db7326",
+      "status": "translated"
+    }
+  },
+  "auth.forgotPassword": {
+    "translation": "Passwort vergessen?",
+    "message": "Forgot your password?",
+    "origin": [
+      [
+        "src/components/auth/LoginForm.tsx"
+      ]
+    ],
+    "obsolete": false,
+    "extra": {
+      "sourceHash": "afd25fdf17c7",
+      "status": "translated"
+    }
+  },
+  "auth.forgotPasswordInfo": {
+    "translation": "Die Passwortzurücksetzung erfolgt über Ihren Clerk-Administrator oder Ihre registrierte E-Mail.",
+    "message": "Password reset is managed through your Clerk admin or registered email flow.",
+    "origin": [
+      [
+        "src/components/auth/LoginForm.tsx"
+      ]
+    ],
+    "obsolete": false,
+    "extra": {
+      "sourceHash": "e67d8732cdf8",
+      "status": "translated"
+    }
+  },
+  "auth.hasAccountPrompt": {
+    "translation": "Sie haben bereits ein Konto?",
+    "message": "Already have an account?",
+    "origin": [
+      [
+        "src/components/auth/LoginForm.tsx"
+      ]
+    ],
+    "obsolete": false,
+    "extra": {
+      "sourceHash": "e77fea936d3e",
+      "status": "translated"
+    }
+  },
+  "auth.login.subtitle": {
+    "translation": "Melden Sie sich bei Ihrem Matrix AI-Konto an",
+    "message": "Login to your Matrix AI account",
+    "origin": [
+      [
+        "src/components/auth/LoginForm.tsx"
+      ]
+    ],
+    "obsolete": false,
+    "extra": {
+      "sourceHash": "d572de28f13e",
+      "status": "translated"
+    }
+  },
+  "auth.login.title": {
+    "translation": "Willkommen zurück",
+    "message": "Welcome back",
+    "origin": [
+      [
+        "src/components/auth/LoginForm.tsx"
+      ]
+    ],
+    "obsolete": false,
+    "extra": {
+      "sourceHash": "6621249514b7",
+      "status": "translated"
+    }
+  },
+  "auth.loginButton": {
+    "translation": "Anmelden",
+    "message": "Login",
+    "origin": [
+      [
+        "src/components/auth/LoginForm.tsx"
+      ]
+    ],
+    "obsolete": false,
+    "extra": {
+      "sourceHash": "9d6322c1f4d9",
+      "status": "translated"
+    }
+  },
+  "auth.noAccountPrompt": {
+    "translation": "Noch kein Konto?",
+    "message": "Don't have an account?",
+    "origin": [
+      [
+        "src/components/auth/LoginForm.tsx"
+      ]
+    ],
+    "obsolete": false,
+    "extra": {
+      "sourceHash": "1b545b23fae3",
+      "status": "translated"
+    }
+  },
+  "auth.orContinueWith": {
+    "translation": "Oder fortfahren mit",
+    "message": "Or continue with",
+    "origin": [
+      [
+        "src/components/auth/LoginForm.tsx"
+      ]
+    ],
+    "obsolete": false,
+    "extra": {
+      "sourceHash": "eb4e8d3b569b",
+      "status": "translated"
+    }
+  },
+  "auth.passwordLabel": {
+    "translation": "Passwort",
+    "message": "Password",
+    "origin": [
+      [
+        "src/components/auth/LoginForm.tsx"
+      ]
+    ],
+    "obsolete": false,
+    "extra": {
+      "sourceHash": "e7cf3ef4f17c",
+      "status": "translated"
+    }
+  },
+  "auth.pendingSessionNotice": {
+    "translation": "Eine unvollständige Sitzung wurde erkannt. Melden Sie sich erneut an oder setzen Sie sie zurück.",
+    "message": "An incomplete session was detected. Sign in again or reset it.",
+    "origin": [
+      [
+        "src/components/auth/LoginForm.tsx"
+      ]
+    ],
+    "obsolete": false,
+    "extra": {
+      "sourceHash": "ad1985abbbf4",
+      "status": "translated"
+    }
+  },
+  "auth.privacyPolicy": {
+    "translation": "Datenschutzrichtlinie",
+    "message": "Privacy Policy",
+    "origin": [
+      [
+        "src/components/auth/LoginForm.tsx"
+      ]
+    ],
+    "obsolete": false,
+    "extra": {
+      "sourceHash": "506ff3946215",
+      "status": "translated"
+    }
+  },
+  "auth.resetSession": {
+    "translation": "Sitzung zurücksetzen",
+    "message": "Reset Session",
+    "origin": [
+      [
+        "src/components/auth/LoginForm.tsx"
+      ]
+    ],
+    "obsolete": false,
+    "extra": {
+      "sourceHash": "52ea4448a6d3",
+      "status": "translated"
+    }
+  },
+  "auth.signup.subtitle": {
+    "translation": "Registrieren Sie sich für KI-Chats und Crawler-Verwaltung",
+    "message": "Sign up to start chatting with AI and managing crawlers",
+    "origin": [
+      [
+        "src/components/auth/LoginForm.tsx"
+      ]
+    ],
+    "obsolete": false,
+    "extra": {
+      "sourceHash": "4f8f6a624b4b",
+      "status": "translated"
+    }
+  },
+  "auth.signup.title": {
+    "translation": "Konto erstellen",
+    "message": "Create an account",
+    "origin": [
+      [
+        "src/components/auth/LoginForm.tsx"
+      ]
+    ],
+    "obsolete": false,
+    "extra": {
+      "sourceHash": "86033f75a4c0",
+      "status": "translated"
+    }
+  },
+  "auth.signupButton": {
+    "translation": "Registrieren",
+    "message": "Sign up",
+    "origin": [
+      [
+        "src/components/auth/LoginForm.tsx"
+      ]
+    ],
+    "obsolete": false,
+    "extra": {
+      "sourceHash": "5e2b8e96503d",
+      "status": "translated"
+    }
+  },
+  "auth.termsNotice": {
+    "translation": "Mit dem Fortfahren stimmen Sie unseren",
+    "message": "By clicking continue, you agree to our",
+    "origin": [
+      [
+        "src/components/auth/LoginForm.tsx"
+      ]
+    ],
+    "obsolete": false,
+    "extra": {
+      "sourceHash": "7b280ab447a1",
+      "status": "translated"
+    }
+  },
+  "auth.termsOfService": {
+    "translation": "Nutzungsbedingungen",
+    "message": "Terms of Service",
+    "origin": [
+      [
+        "src/components/auth/LoginForm.tsx"
+      ]
+    ],
+    "obsolete": false,
+    "extra": {
+      "sourceHash": "4afa55bf7aec",
+      "status": "translated"
+    }
+  },
+  "auth.verify.backToSignUp": {
+    "translation": "Zurück zur Registrierung",
+    "message": "Back to sign up",
+    "origin": [
+      [
+        "src/components/auth/LoginForm.tsx"
+      ]
+    ],
+    "obsolete": false,
+    "extra": {
+      "sourceHash": "fda7aa658d70",
+      "status": "translated"
+    }
+  },
+  "auth.verify.codeLabel": {
+    "translation": "Bestätigungscode",
+    "message": "Verification Code",
+    "origin": [
+      [
+        "src/components/auth/LoginForm.tsx"
+      ]
+    ],
+    "obsolete": false,
+    "extra": {
+      "sourceHash": "4c71415f2039",
+      "status": "translated"
+    }
+  },
+  "auth.verify.codePlaceholder": {
+    "translation": "6-stelligen Code eingeben",
+    "message": "Enter 6-digit code",
+    "origin": [
+      [
+        "src/components/auth/LoginForm.tsx"
+      ]
+    ],
+    "obsolete": false,
+    "extra": {
+      "sourceHash": "b6cdda8122fb",
+      "status": "translated"
+    }
+  },
+  "auth.verify.completeSignUp": {
+    "translation": "Registrierung abschließen",
+    "message": "Complete Sign Up",
+    "origin": [
+      [
+        "src/components/auth/LoginForm.tsx"
+      ]
+    ],
+    "obsolete": false,
+    "extra": {
+      "sourceHash": "f6082a36d261",
+      "status": "translated"
+    }
+  },
+  "auth.verify.subtitle": {
+    "translation": "Wir haben einen Bestätigungscode gesendet an",
+    "message": "We sent a verification code to",
+    "origin": [
+      [
+        "src/components/auth/LoginForm.tsx"
+      ]
+    ],
+    "obsolete": false,
+    "extra": {
+      "sourceHash": "c6a4a907bf2c",
+      "status": "translated"
+    }
+  },
+  "auth.verify.title": {
+    "translation": "E-Mail bestätigen",
+    "message": "Verify your email",
+    "origin": [
+      [
+        "src/components/auth/LoginForm.tsx"
+      ]
+    ],
+    "obsolete": false,
+    "extra": {
+      "sourceHash": "bb265946234f",
+      "status": "translated"
+    }
+  },
+  "chat.searchModal.clearSearch": {
+    "translation": "Suche löschen",
+    "message": "Clear search",
+    "origin": [
+      [
+        "src/components/chat/SearchChatModal.tsx"
+      ]
+    ],
+    "obsolete": false,
+    "extra": {
+      "sourceHash": "3b7ea51793e9",
+      "status": "translated"
+    }
+  },
+  "chat.searchModal.deleteTitle": {
+    "translation": "Unterhaltung löschen",
+    "message": "Delete conversation",
+    "origin": [
+      [
+        "src/components/chat/SearchChatModal.tsx"
+      ]
+    ],
+    "obsolete": false,
+    "extra": {
+      "sourceHash": "f60b953e6512",
+      "status": "translated"
+    }
+  },
+  "chat.searchModal.description": {
+    "translation": "Durchsuchen Sie alle bisherigen Chats und wählen Sie einen zum Fortsetzen aus.",
+    "message": "Search through all your previous chats and select one to resume.",
+    "origin": [
+      [
+        "src/components/chat/SearchChatModal.tsx"
+      ]
+    ],
+    "obsolete": false,
+    "extra": {
+      "sourceHash": "a84222ad00b7",
+      "status": "translated"
+    }
+  },
+  "chat.searchModal.empty": {
+    "translation": "Noch keine Unterhaltungen vorhanden.",
+    "message": "No conversations recorded yet.",
+    "origin": [
+      [
+        "src/components/chat/SearchChatModal.tsx"
+      ]
+    ],
+    "obsolete": false,
+    "extra": {
+      "sourceHash": "5a430118620e",
+      "status": "translated"
+    }
+  },
+  "chat.searchModal.noMatches": {
+    "translation": "Keine Unterhaltungen gefunden für „{searchQuery}“",
+    "message": "No conversations found matching \"{searchQuery}\"",
+    "origin": [
+      [
+        "src/components/chat/SearchChatModal.tsx"
+      ]
+    ],
+    "obsolete": false,
+    "extra": {
+      "sourceHash": "9e5ab4bd8d27",
+      "status": "translated"
+    }
+  },
+  "chat.searchModal.placeholder": {
+    "translation": "Unterhaltungen nach Titel suchen...",
+    "message": "Search conversations by title...",
+    "origin": [
+      [
+        "src/components/chat/SearchChatModal.tsx"
+      ]
+    ],
+    "obsolete": false,
+    "extra": {
+      "sourceHash": "0c07f99cf158",
+      "status": "translated"
+    }
+  },
+  "chat.searchModal.title": {
+    "translation": "Unterhaltungen suchen",
+    "message": "Search Conversations",
+    "origin": [
+      [
+        "src/components/chat/SearchChatModal.tsx"
+      ]
+    ],
+    "obsolete": false,
+    "extra": {
+      "sourceHash": "4a322e26fde5",
+      "status": "translated"
+    }
+  },
+  "chat.searchModal.untitled": {
+    "translation": "Unbenannte Unterhaltung",
+    "message": "Untitled Conversation",
+    "origin": [
+      [
+        "src/components/chat/SearchChatModal.tsx"
+      ]
+    ],
+    "obsolete": false,
+    "extra": {
+      "sourceHash": "13fb26ccfd97",
+      "status": "translated"
+    }
+  },
+  "common.cancel": {
+    "translation": "Abbrechen",
+    "message": "Cancel",
+    "origin": [
+      [
+        "src/components/approvals/ApprovalCard.tsx"
+      ],
+      [
+        "src/pages/AgentsPage.tsx"
+      ]
+    ],
+    "obsolete": false,
+    "extra": {
+      "sourceHash": "19766ed6ccb2",
+      "status": "translated"
+    }
+  },
+  "common.errorTitle": {
+    "translation": "Fehler",
+    "message": "Error",
+    "origin": [
+      [
+        "src/components/ui/ErrorMessage.tsx"
+      ]
+    ],
+    "obsolete": false,
+    "extra": {
+      "sourceHash": "54a0e8c17ebb",
+      "status": "translated"
+    }
+  },
+  "common.retry": {
+    "translation": "Erneut versuchen",
+    "message": "Retry",
+    "origin": [
+      [
+        "src/components/approvals/ApprovalInbox.tsx"
+      ],
+      [
+        "src/pages/SearchPage.tsx"
+      ]
+    ],
+    "obsolete": false,
+    "extra": {
+      "sourceHash": "942087cc2d41",
+      "status": "translated"
+    }
+  },
+  "common.tryAgain": {
+    "translation": "Bitte versuchen Sie es erneut.",
+    "message": "Please try again.",
+    "origin": [
+      [
+        "src/components/approvals/ApprovalInbox.tsx"
+      ],
+      [
+        "src/pages/AgentsPage.tsx"
+      ]
+    ],
+    "obsolete": false,
+    "extra": {
+      "sourceHash": "eea4fb33efd3",
+      "status": "translated"
+    }
+  },
+  "common.tryAgainButton": {
+    "translation": "Erneut versuchen",
+    "message": "Try Again",
+    "origin": [
+      [
+        "src/components/ui/ErrorMessage.tsx"
+      ]
+    ],
+    "obsolete": false,
+    "extra": {
+      "sourceHash": "df0fe9e00d35",
+      "status": "translated"
+    }
+  },
+  "connectors.clearSearch": {
+    "translation": "Suche löschen",
+    "message": "Clear search",
+    "origin": [
+      [
+        "src/pages/ConnectorPage.tsx"
+      ]
+    ],
+    "obsolete": false,
+    "extra": {
+      "sourceHash": "3b7ea51793e9",
+      "status": "translated"
+    }
+  },
+  "connectors.description": {
+    "translation": "Erweitern Sie Ihre autonomen KI-Agenten um Tools, externe APIs, Datenbanken und Model Context Protocol (MCP)-Funktionen.",
+    "message": "Supercharge your autonomous AI agents with tools, external APIs, databases, and Model Context Protocol (MCP) remote capabilities.",
+    "origin": [
+      [
+        "src/pages/ConnectorPage.tsx"
+      ]
+    ],
+    "obsolete": false,
+    "extra": {
+      "sourceHash": "204041aa7c00",
+      "status": "translated"
+    }
+  },
+  "connectors.error.accessDenied": {
+    "translation": "Zugriff verweigert. Bitte erteilen Sie die erforderlichen Berechtigungen.",
+    "message": "Access was denied. Please grant the requested permissions to connect.",
+    "origin": [
+      [
+        "src/constants/connectorErrors.ts"
+      ]
+    ],
+    "obsolete": false,
+    "extra": {
+      "sourceHash": "ecbd5ed9f03a",
+      "status": "translated"
+    }
+  },
+  "connectors.error.baseUrlBlocked": {
+    "translation": "Die angegebene Basis-URL verweist auf eine eingeschränkte oder private Adresse.",
+    "message": "The base URL provided points to a restricted or private address.",
+    "origin": [
+      [
+        "src/constants/connectorErrors.ts"
+      ]
+    ],
+    "obsolete": false,
+    "extra": {
+      "sourceHash": "fc5f0438f0f0",
+      "status": "translated"
+    }
+  },
+  "connectors.error.baseUrlUnreachable": {
+    "translation": "Die angegebene Basis-URL konnte nicht aufgelöst oder erreicht werden.",
+    "message": "Could not resolve or connect to the provided base URL.",
+    "origin": [
+      [
+        "src/constants/connectorErrors.ts"
+      ]
+    ],
+    "obsolete": false,
+    "extra": {
+      "sourceHash": "aab3da0f5950",
+      "status": "translated"
+    }
+  },
+  "connectors.error.discoveryFailed": {
+    "translation": "Verbindung gespeichert, aber Tool-Erkennung fehlgeschlagen. Synchronisieren Sie im Tab „Verbindungen“.",
+    "message": "The connection was saved but tool discovery failed. Try syncing tools from the Connections tab.",
+    "origin": [
+      [
+        "src/constants/connectorErrors.ts"
+      ]
+    ],
+    "obsolete": false,
+    "extra": {
+      "sourceHash": "52b59bbbbc47",
+      "status": "translated"
+    }
+  },
+  "connectors.error.invalidCredentials": {
+    "translation": "Authentifizierung fehlgeschlagen. Bitte prüfen Sie Ihre Zugangsdaten.",
+    "message": "Authentication failed. Please verify your credentials.",
+    "origin": [
+      [
+        "src/constants/connectorErrors.ts"
+      ]
+    ],
+    "obsolete": false,
+    "extra": {
+      "sourceHash": "d9544cd7b1cd",
+      "status": "translated"
+    }
+  },
+  "connectors.error.oauthExchangeFailed": {
+    "translation": "OAuth-Token-Austausch fehlgeschlagen. Bitte versuchen Sie es erneut.",
+    "message": "Could not complete OAuth token exchange. Please try again.",
+    "origin": [
+      [
+        "src/constants/connectorErrors.ts"
+      ]
+    ],
+    "obsolete": false,
+    "extra": {
+      "sourceHash": "b621de954e5b",
+      "status": "translated"
+    }
+  },
+  "connectors.error.oauthNotConfigured": {
+    "translation": "OAuth ist auf dem Server nicht konfiguriert. Bitte API-Token verwenden.",
+    "message": "OAuth is not configured on the backend. Please use an API Token.",
+    "origin": [
+      [
+        "src/constants/connectorErrors.ts"
+      ]
+    ],
+    "obsolete": false,
+    "extra": {
+      "sourceHash": "fe69efae2754",
+      "status": "translated"
+    }
+  },
+  "connectors.error.sessionExpired": {
+    "translation": "Ihre OAuth-Sitzung ist abgelaufen. Bitte verbinden Sie sich erneut.",
+    "message": "Your OAuth session expired. Please try connecting again.",
+    "origin": [
+      [
+        "src/constants/connectorErrors.ts"
+      ]
+    ],
+    "obsolete": false,
+    "extra": {
+      "sourceHash": "53540603fab7",
+      "status": "translated"
+    }
+  },
+  "connectors.error.unknown": {
+    "translation": "Ein unerwarteter Fehler ist aufgetreten. Bitte versuchen Sie es erneut oder kontaktieren Sie den Support.",
+    "message": "An unexpected error occurred. Please try again or contact support.",
+    "origin": [
+      [
+        "src/constants/connectorErrors.ts"
+      ]
+    ],
+    "obsolete": false,
+    "extra": {
+      "sourceHash": "a36bfa62afa4",
+      "status": "translated"
+    }
+  },
+  "connectors.error.validation": {
+    "translation": "Die eingegebenen Daten sind ungültig. Bitte prüfen Sie jedes Feld und versuchen Sie es erneut.",
+    "message": "The information you entered is invalid. Please check each field and try again.",
+    "origin": [
+      [
+        "src/constants/connectorErrors.ts"
+      ]
+    ],
+    "obsolete": false,
+    "extra": {
+      "sourceHash": "590391b4f2b1",
+      "status": "translated"
+    }
+  },
+  "connectors.newConnection": {
+    "translation": "Neue Verbindung",
+    "message": "New Connection",
+    "origin": [
+      [
+        "src/pages/ConnectorPage.tsx"
+      ]
+    ],
+    "obsolete": false,
+    "extra": {
+      "sourceHash": "9e3053292dbd",
+      "status": "translated"
+    }
+  },
+  "connectors.searchAriaLabel": {
+    "translation": "Suchen",
+    "message": "Search",
+    "origin": [
+      [
+        "src/pages/ConnectorPage.tsx"
+      ]
+    ],
+    "obsolete": false,
+    "extra": {
+      "sourceHash": "49c266baaaa7",
+      "status": "translated"
+    }
+  },
+  "connectors.searchConnectionsPlaceholder": {
+    "translation": "Ihre Verbindungen durchsuchen…",
+    "message": "Search your connections…",
+    "origin": [
+      [
+        "src/pages/ConnectorPage.tsx"
+      ]
+    ],
+    "obsolete": false,
+    "extra": {
+      "sourceHash": "e4a68e269597",
+      "status": "translated"
+    }
+  },
+  "connectors.searchConnectorsPlaceholder": {
+    "translation": "Konnektoren suchen…",
+    "message": "Search connectors…",
+    "origin": [
+      [
+        "src/pages/ConnectorPage.tsx"
+      ]
+    ],
+    "obsolete": false,
+    "extra": {
+      "sourceHash": "fad7e42dfd24",
+      "status": "translated"
+    }
+  },
+  "connectors.title": {
+    "translation": "Konnektoren & Integrationen",
+    "message": "Connectors & Integrations",
+    "origin": [
+      [
+        "src/pages/ConnectorPage.tsx"
+      ]
+    ],
+    "obsolete": false,
+    "extra": {
+      "sourceHash": "244e58624d71",
+      "status": "translated"
+    }
+  },
+  "guardrails.description": {
+    "translation": "Konfigurieren Sie Guardrail-Modi, Erkennungsanbieter, Agentenrichtlinien, ausstehende Tool-Genehmigungen und überwachen Sie Sicherheitsereignisse.",
+    "message": "Configure workspace guardrail modes, detection providers, agent-level policies, pending tool approvals, and monitor security events.",
+    "origin": [
+      [
+        "src/pages/GuardrailsPage.tsx"
+      ]
+    ],
+    "obsolete": false,
+    "extra": {
+      "sourceHash": "12d19a0869d0",
+      "status": "translated"
+    }
+  },
+  "guardrails.eyebrow": {
+    "translation": "Organisations-Sicherheit",
+    "message": "Organization Admin Security",
+    "origin": [
+      [
+        "src/pages/GuardrailsPage.tsx"
+      ]
+    ],
+    "obsolete": false,
+    "extra": {
+      "sourceHash": "0b6c4e74bedf",
+      "status": "translated"
+    }
+  },
+  "guardrails.title": {
+    "translation": "Leitplanken & Sicherheit",
+    "message": "Guardrails & Security",
+    "origin": [
+      [
+        "src/pages/GuardrailsPage.tsx"
+      ]
+    ],
+    "obsolete": false,
+    "extra": {
+      "sourceHash": "b08a7429ff20",
+      "status": "translated"
+    }
+  },
+  "header.expandSidebar": {
+    "translation": "Seitenleiste erweitern",
+    "message": "Expand sidebar",
+    "origin": [
+      [
+        "src/layouts/Header.tsx"
+      ]
+    ],
+    "obsolete": false,
+    "extra": {
+      "sourceHash": "37a5d6485e10",
+      "status": "translated"
+    }
+  },
+  "header.openMobileNav": {
+    "translation": "Mobiles Menü öffnen",
+    "message": "Open mobile navigation",
+    "origin": [
+      [
+        "src/layouts/Header.tsx"
+      ]
+    ],
+    "obsolete": false,
+    "extra": {
+      "sourceHash": "dd3b2abc4399",
+      "status": "translated"
+    }
+  },
+  "header.pendingApprovals": {
+    "translation": "Ausstehende Genehmigungen",
+    "message": "Pending Approvals",
+    "origin": [
+      [
+        "src/layouts/Header.tsx"
+      ]
+    ],
+    "obsolete": false,
+    "extra": {
+      "sourceHash": "495aae902643",
+      "status": "translated"
+    }
+  },
+  "header.switchToDark": {
+    "translation": "Zum Dunkelmodus wechseln",
+    "message": "Switch to dark mode",
+    "origin": [
+      [
+        "src/layouts/Header.tsx"
+      ]
+    ],
+    "obsolete": false,
+    "extra": {
+      "sourceHash": "fc43ea9804c7",
+      "status": "translated"
+    }
+  },
+  "header.switchToLight": {
+    "translation": "Zum Hellmodus wechseln",
+    "message": "Switch to light mode",
+    "origin": [
+      [
+        "src/layouts/Header.tsx"
+      ]
+    ],
+    "obsolete": false,
+    "extra": {
+      "sourceHash": "bfa0cab91d75",
+      "status": "translated"
+    }
+  },
+  "home.chatStartError": {
+    "translation": "Unterhaltung konnte nicht gestartet werden.",
+    "message": "Failed to start conversation.",
+    "origin": [
+      [
+        "src/pages/HomePage.tsx"
+      ]
+    ],
+    "obsolete": false,
+    "extra": {
+      "sourceHash": "4407dc9aac36",
+      "status": "translated"
+    }
+  },
+  "home.greeting.afternoon": {
+    "translation": "Guten Tag",
+    "message": "Good Afternoon",
+    "origin": [
+      [
+        "src/pages/HomePage.tsx"
+      ]
+    ],
+    "obsolete": false,
+    "extra": {
+      "sourceHash": "6638425fcb37",
+      "status": "translated"
+    }
+  },
+  "home.greeting.evening": {
+    "translation": "Guten Abend",
+    "message": "Good Evening",
+    "origin": [
+      [
+        "src/pages/HomePage.tsx"
+      ]
+    ],
+    "obsolete": false,
+    "extra": {
+      "sourceHash": "fab72ae80252",
+      "status": "translated"
+    }
+  },
+  "home.greeting.morning": {
+    "translation": "Guten Morgen",
+    "message": "Good Morning",
+    "origin": [
+      [
+        "src/pages/HomePage.tsx"
+      ]
+    ],
+    "obsolete": false,
+    "extra": {
+      "sourceHash": "e526f13918f1",
+      "status": "translated"
+    }
+  },
+  "home.heroHighlight": {
+    "translation": "heute helfen?",
+    "message": "help you today?",
+    "origin": [
+      [
+        "src/pages/HomePage.tsx"
+      ]
+    ],
+    "obsolete": false,
+    "extra": {
+      "sourceHash": "97accd57318d",
+      "status": "translated"
+    }
+  },
+  "home.heroPrefix": {
+    "translation": "Wie kann ich Ihnen",
+    "message": "How can I",
+    "origin": [
+      [
+        "src/pages/HomePage.tsx"
+      ]
+    ],
+    "obsolete": false,
+    "extra": {
+      "sourceHash": "b8463e8cf71f",
+      "status": "translated"
+    }
+  },
+  "home.heroPrompt": {
+    "translation": "Wie kann ich Ihnen{\" \"} <span className=\"bg-gradient-to-r from-purple-400 to-indigo-300 bg-clip-text text-transparent\"> heute helfen? </span>",
+    "message": "How can I{\" \"} <span className=\"bg-gradient-to-r from-purple-400 to-indigo-300 bg-clip-text text-transparent\"> help you today? </span>",
+    "origin": [
+      [
+        "src/pages/HomePage.tsx"
+      ]
+    ],
+    "obsolete": true,
+    "extra": {
+      "sourceHash": "49dd1e9c381c",
+      "status": "obsolete"
+    }
+  },
+  "home.noticeAction": {
+    "translation": "Aktionselement",
+    "message": "Action Item",
+    "origin": [
+      [
+        "src/pages/HomePage.tsx"
+      ]
+    ],
+    "obsolete": false,
+    "extra": {
+      "sourceHash": "c08ba4f4e3bd",
+      "status": "translated"
+    }
+  },
+  "home.noticePlaceholder": {
+    "translation": "Hier können Sie eine Benachrichtigung anzeigen",
+    "message": "you can show any notification here",
+    "origin": [
+      [
+        "src/pages/HomePage.tsx"
+      ]
+    ],
+    "obsolete": false,
+    "extra": {
+      "sourceHash": "c86fc26eb96b",
+      "status": "translated"
+    }
+  },
+  "home.orgEvents.title": {
+    "translation": "Aus der Organisation",
+    "message": "Around the Org",
+    "origin": [
+      [
+        "src/components/home/EventCard.tsx"
+      ]
+    ],
+    "obsolete": false,
+    "extra": {
+      "sourceHash": "987e816b73c2",
+      "status": "translated"
+    }
+  },
+  "home.schedules.join": {
+    "translation": "Beitreten",
+    "message": "Join",
+    "origin": [
+      [
+        "src/components/home/CalendarCard.tsx"
+      ]
+    ],
+    "obsolete": false,
+    "extra": {
+      "sourceHash": "fd30fe681b4b",
+      "status": "translated"
+    }
+  },
+  "home.schedules.nextDay": {
+    "translation": "Nächster Tag",
+    "message": "Next day",
+    "origin": [
+      [
+        "src/components/home/CalendarCard.tsx"
+      ]
+    ],
+    "obsolete": false,
+    "extra": {
+      "sourceHash": "2b6a38b89f9c",
+      "status": "translated"
+    }
+  },
+  "home.schedules.openCalendar": {
+    "translation": "Kalender öffnen",
+    "message": "Open calendar",
+    "origin": [
+      [
+        "src/components/home/CalendarCard.tsx"
+      ]
+    ],
+    "obsolete": false,
+    "extra": {
+      "sourceHash": "a1ad37d0c5e8",
+      "status": "translated"
+    }
+  },
+  "home.schedules.previousDay": {
+    "translation": "Vorheriger Tag",
+    "message": "Previous day",
+    "origin": [
+      [
+        "src/components/home/CalendarCard.tsx"
+      ]
+    ],
+    "obsolete": false,
+    "extra": {
+      "sourceHash": "e4a1e89ee1db",
+      "status": "translated"
+    }
+  },
+  "home.schedules.title": {
+    "translation": "Termine",
+    "message": "Schedules",
+    "origin": [
+      [
+        "src/components/home/CalendarCard.tsx"
+      ]
+    ],
+    "obsolete": false,
+    "extra": {
+      "sourceHash": "221ff19c904c",
+      "status": "translated"
+    }
+  },
+  "home.tasks.title": {
+    "translation": "Aufgaben",
+    "message": "Tasks",
+    "origin": [
+      [
+        "src/components/home/PriorityCard.tsx"
+      ]
+    ],
+    "obsolete": false,
+    "extra": {
+      "sourceHash": "b3a60e61a523",
+      "status": "translated"
+    }
+  },
+  "knowledgeBase.description": {
+    "translation": "Verwalten Sie Ihre Wissensdatenbank, um Online-Dokumentation und Ressourcen für KI-Suche und RAG direkt in Ihrer Vektordatenbank zu indizieren.",
+    "message": "Manage knowledge base to index online documentation and knowledge resources directly into your vector database for AI search and RAG workflows.",
+    "origin": [
+      [
+        "src/pages/KnowledgeBasePage.tsx"
+      ]
+    ],
+    "obsolete": false,
+    "extra": {
+      "sourceHash": "0532f3bb2a95",
+      "status": "translated"
+    }
+  },
+  "knowledgeBase.eyebrow": {
+    "translation": "Dokumentation & Wissensdatenbank",
+    "message": "Documentation & Knowledge Base",
+    "origin": [
+      [
+        "src/pages/KnowledgeBasePage.tsx"
+      ]
+    ],
+    "obsolete": false,
+    "extra": {
+      "sourceHash": "5807657bd13a",
+      "status": "translated"
+    }
+  },
+  "knowledgeBase.newButton": {
+    "translation": "Neue Wissensdatenbank",
+    "message": "New Knowledge Base",
+    "origin": [
+      [
+        "src/pages/KnowledgeBasePage.tsx"
+      ]
+    ],
+    "obsolete": false,
+    "extra": {
+      "sourceHash": "48be5f69a1d1",
+      "status": "translated"
+    }
+  },
+  "knowledgeBase.searchPlaceholder": {
+    "translation": "Wissensdatenbanken, Crawler und Dokumente suchen...",
+    "message": "Search knowledge bases, crawlers, and docs...",
+    "origin": [
+      [
+        "src/pages/KnowledgeBasePage.tsx"
+      ]
+    ],
+    "obsolete": false,
+    "extra": {
+      "sourceHash": "eccacec3a6ff",
+      "status": "translated"
+    }
+  },
+  "knowledgeBase.title": {
+    "translation": "Wissensdatenbank",
+    "message": "Knowledge Base",
+    "origin": [
+      [
+        "src/pages/KnowledgeBasePage.tsx"
+      ]
+    ],
+    "obsolete": false,
+    "extra": {
+      "sourceHash": "12bbbbf8f137",
+      "status": "translated"
+    }
+  },
+  "mobileNav.brandSubtitle": {
+    "translation": "Arbeitsbereich",
+    "message": "Workspace",
+    "origin": [
+      [
+        "src/layouts/MobileNav.tsx"
+      ]
+    ],
+    "obsolete": false,
+    "extra": {
+      "sourceHash": "87bb59ba2f92",
+      "status": "translated"
+    }
+  },
+  "mobileNav.brandTitle": {
+    "translation": "KI-Plattform",
+    "message": "AI Platform",
+    "origin": [
+      [
+        "src/layouts/MobileNav.tsx"
+      ]
+    ],
+    "obsolete": false,
+    "extra": {
+      "sourceHash": "03c9dc9e3f75",
+      "status": "translated"
+    }
+  },
+  "mobileNav.closeMenu": {
+    "translation": "Menü schließen",
+    "message": "Close menu",
+    "origin": [
+      [
+        "src/layouts/MobileNav.tsx"
+      ]
+    ],
+    "obsolete": false,
+    "extra": {
+      "sourceHash": "6ccd5c785604",
+      "status": "translated"
+    }
+  },
+  "mobileNav.drawerAriaLabel": {
+    "translation": "Mobiles Navigationsmenü",
+    "message": "Mobile Navigation Drawer",
+    "origin": [
+      [
+        "src/layouts/MobileNav.tsx"
+      ]
+    ],
+    "obsolete": false,
+    "extra": {
+      "sourceHash": "eef12fe41d71",
+      "status": "translated"
+    }
+  },
   "nav.about": {
     "translation": "Über",
     "message": "About",
@@ -155,7 +2236,7 @@
   },
   "notFound.heading": {
     "translation": "Diese Route existiert nicht",
-    "message": "This route doesn&apos;t exist",
+    "message": "This route doesn't exist",
     "origin": [
       [
         "src/pages/NotFoundPage.tsx"
@@ -163,7 +2244,7 @@
     ],
     "obsolete": false,
     "extra": {
-      "sourceHash": "8426ba563125",
+      "sourceHash": "e7504101afa1",
       "status": "translated"
     }
   },
@@ -279,6 +2360,90 @@
       "status": "translated"
     }
   },
+  "org.fitLabel": {
+    "translation": "Anpassen",
+    "message": "Fit",
+    "origin": [
+      [
+        "src/pages/OrgPage.tsx"
+      ]
+    ],
+    "obsolete": false,
+    "extra": {
+      "sourceHash": "9f872ed43d00",
+      "status": "translated"
+    }
+  },
+  "org.fitTitle": {
+    "translation": "An Bildschirm anpassen",
+    "message": "Fit to Screen",
+    "origin": [
+      [
+        "src/pages/OrgPage.tsx"
+      ]
+    ],
+    "obsolete": false,
+    "extra": {
+      "sourceHash": "5372bce6ad1f",
+      "status": "translated"
+    }
+  },
+  "org.resetZoomTitle": {
+    "translation": "Klicken, um Zoom auf 75 % zurückzusetzen",
+    "message": "Click to reset zoom to 75%",
+    "origin": [
+      [
+        "src/pages/OrgPage.tsx"
+      ]
+    ],
+    "obsolete": false,
+    "extra": {
+      "sourceHash": "97955e169928",
+      "status": "translated"
+    }
+  },
+  "org.showWholeOrg": {
+    "translation": "Gesamte Organisation anzeigen",
+    "message": "Show Whole Org",
+    "origin": [
+      [
+        "src/pages/OrgPage.tsx"
+      ]
+    ],
+    "obsolete": false,
+    "extra": {
+      "sourceHash": "b14ef24ea1ed",
+      "status": "translated"
+    }
+  },
+  "org.zoomIn": {
+    "translation": "Vergrößern",
+    "message": "Zoom In",
+    "origin": [
+      [
+        "src/pages/OrgPage.tsx"
+      ]
+    ],
+    "obsolete": false,
+    "extra": {
+      "sourceHash": "5a982cf9dc11",
+      "status": "translated"
+    }
+  },
+  "org.zoomOut": {
+    "translation": "Verkleinern",
+    "message": "Zoom Out",
+    "origin": [
+      [
+        "src/pages/OrgPage.tsx"
+      ]
+    ],
+    "obsolete": false,
+    "extra": {
+      "sourceHash": "24649ee0c7a9",
+      "status": "translated"
+    }
+  },
   "profile.accountProfile": {
     "translation": "Kontoprofil",
     "message": "Account Profile",
@@ -335,6 +2500,202 @@
       "status": "translated"
     }
   },
+  "prompt.action.search": {
+    "translation": "Suchen",
+    "message": "Search",
+    "origin": [
+      [
+        "src/components/PromptInput.tsx"
+      ]
+    ],
+    "obsolete": false,
+    "extra": {
+      "sourceHash": "49c266baaaa7",
+      "status": "translated"
+    }
+  },
+  "prompt.action.send": {
+    "translation": "Nachricht senden",
+    "message": "Send message",
+    "origin": [
+      [
+        "src/components/PromptInput.tsx"
+      ]
+    ],
+    "obsolete": false,
+    "extra": {
+      "sourceHash": "93a26b1eaff9",
+      "status": "translated"
+    }
+  },
+  "prompt.action.stop": {
+    "translation": "Stopp",
+    "message": "Stop",
+    "origin": [
+      [
+        "src/components/PromptInput.tsx"
+      ]
+    ],
+    "obsolete": false,
+    "extra": {
+      "sourceHash": "cae7d57bc067",
+      "status": "translated"
+    }
+  },
+  "prompt.agent.defaultName": {
+    "translation": "Standard-Agent",
+    "message": "Default Agent",
+    "origin": [
+      [
+        "src/components/PromptInput.tsx"
+      ]
+    ],
+    "obsolete": false,
+    "extra": {
+      "sourceHash": "0349070711a2",
+      "status": "translated"
+    }
+  },
+  "prompt.agent.defaultTag": {
+    "translation": "Standard",
+    "message": "Default",
+    "origin": [
+      [
+        "src/components/PromptInput.tsx"
+      ]
+    ],
+    "obsolete": false,
+    "extra": {
+      "sourceHash": "21b111cbfe6e",
+      "status": "translated"
+    }
+  },
+  "prompt.agent.lockedTitle": {
+    "translation": "Agent ist für diese Unterhaltung fixiert",
+    "message": "Agent is pinned for this conversation",
+    "origin": [
+      [
+        "src/components/PromptInput.tsx"
+      ]
+    ],
+    "obsolete": false,
+    "extra": {
+      "sourceHash": "32015fa05c20",
+      "status": "translated"
+    }
+  },
+  "prompt.agent.personalTag": {
+    "translation": "Persönlich",
+    "message": "Personal",
+    "origin": [
+      [
+        "src/components/PromptInput.tsx"
+      ]
+    ],
+    "obsolete": false,
+    "extra": {
+      "sourceHash": "845f9286400f",
+      "status": "translated"
+    }
+  },
+  "prompt.agent.selectTitle": {
+    "translation": "Agent auswählen (Standard: Plattform-Assistent)",
+    "message": "Select an agent (defaults to platform assistant)",
+    "origin": [
+      [
+        "src/components/PromptInput.tsx"
+      ]
+    ],
+    "obsolete": false,
+    "extra": {
+      "sourceHash": "d099251e44aa",
+      "status": "translated"
+    }
+  },
+  "prompt.agent.teamTag": {
+    "translation": "Team",
+    "message": "Team",
+    "origin": [
+      [
+        "src/components/PromptInput.tsx"
+      ]
+    ],
+    "obsolete": false,
+    "extra": {
+      "sourceHash": "5985039f106d",
+      "status": "translated"
+    }
+  },
+  "prompt.mode.chat": {
+    "translation": "Chat",
+    "message": "Chat",
+    "origin": [
+      [
+        "src/components/PromptInput.tsx"
+      ]
+    ],
+    "obsolete": false,
+    "extra": {
+      "sourceHash": "460b3a7da007",
+      "status": "translated"
+    }
+  },
+  "prompt.mode.search": {
+    "translation": "Suche",
+    "message": "Search",
+    "origin": [
+      [
+        "src/components/PromptInput.tsx"
+      ]
+    ],
+    "obsolete": false,
+    "extra": {
+      "sourceHash": "49c266baaaa7",
+      "status": "translated"
+    }
+  },
+  "prompt.placeholder.chat": {
+    "translation": "Fragen Sie mich alles...",
+    "message": "Ask me anything...",
+    "origin": [
+      [
+        "src/components/PromptInput.tsx"
+      ]
+    ],
+    "obsolete": false,
+    "extra": {
+      "sourceHash": "ff918d248470",
+      "status": "translated"
+    }
+  },
+  "prompt.placeholder.search": {
+    "translation": "Alles durchsuchen...",
+    "message": "Search anything...",
+    "origin": [
+      [
+        "src/components/PromptInput.tsx"
+      ]
+    ],
+    "obsolete": false,
+    "extra": {
+      "sourceHash": "ec5e628c25f9",
+      "status": "translated"
+    }
+  },
+  "search.inputPlaceholder": {
+    "translation": "Durchsuchte Wissensdatenbank durchsuchen...",
+    "message": "Search crawled knowledge base...",
+    "origin": [
+      [
+        "src/pages/SearchPage.tsx"
+      ]
+    ],
+    "obsolete": false,
+    "extra": {
+      "sourceHash": "199a1becacfd",
+      "status": "translated"
+    }
+  },
   "settings.eyebrow": {
     "translation": "Benutzereinstellungen",
     "message": "User Settings",
@@ -363,6 +2724,34 @@
       "status": "translated"
     }
   },
+  "settings.memory.importTab": {
+    "translation": "Erinnerungen importieren",
+    "message": "Import Memories",
+    "origin": [
+      [
+        "src/components/settings/memory/MemorySettingsSection.tsx"
+      ]
+    ],
+    "obsolete": false,
+    "extra": {
+      "sourceHash": "29bb6d29af82",
+      "status": "translated"
+    }
+  },
+  "settings.memory.personaTab": {
+    "translation": "Meine KI-Persona & Datenschutz",
+    "message": "My AI Persona & Privacy",
+    "origin": [
+      [
+        "src/components/settings/memory/MemorySettingsSection.tsx"
+      ]
+    ],
+    "obsolete": false,
+    "extra": {
+      "sourceHash": "9c6b19a15612",
+      "status": "translated"
+    }
+  },
   "settings.memory.sectionAriaLabel": {
     "translation": "Einstellungen für Mein KI-Gedächtnis",
     "message": "My AI Memory settings",
@@ -388,6 +2777,20 @@
     "obsolete": false,
     "extra": {
       "sourceHash": "f620871011bd",
+      "status": "translated"
+    }
+  },
+  "settings.memory.subtabsAriaLabel": {
+    "translation": "Bereiche für Mein KI-Gedächtnis",
+    "message": "My AI Memory sections",
+    "origin": [
+      [
+        "src/components/settings/memory/MemorySettingsSection.tsx"
+      ]
+    ],
+    "obsolete": false,
+    "extra": {
+      "sourceHash": "bfbdb008b98b",
       "status": "translated"
     }
   },
@@ -504,8 +2907,8 @@
     }
   },
   "settings.preferences.localeUpdated": {
-    "translation": "Sprache aktualisiert auf ${localeLabel}",
-    "message": "Locale updated to ${localeLabel}",
+    "translation": "Sprache aktualisiert auf {localeLabel}",
+    "message": "Locale updated to {localeLabel}",
     "origin": [
       [
         "src/components/settings/preferences/PreferencesSettingsSection.tsx"
@@ -513,7 +2916,7 @@
     ],
     "obsolete": false,
     "extra": {
-      "sourceHash": "e3732f67087d",
+      "sourceHash": "1a223e63cecb",
       "status": "translated"
     }
   },
@@ -640,6 +3043,62 @@
     "obsolete": false,
     "extra": {
       "sourceHash": "66962f72a088",
+      "status": "translated"
+    }
+  },
+  "sidebar.chat.empty": {
+    "translation": "Noch keine Unterhaltungen",
+    "message": "No conversations yet",
+    "origin": [
+      [
+        "src/layouts/sidebar/SidebarChatSection.tsx"
+      ]
+    ],
+    "obsolete": false,
+    "extra": {
+      "sourceHash": "0d60084f056e",
+      "status": "translated"
+    }
+  },
+  "sidebar.chat.newConversation": {
+    "translation": "Neue Unterhaltung",
+    "message": "New conversation",
+    "origin": [
+      [
+        "src/layouts/sidebar/SidebarChatSection.tsx"
+      ]
+    ],
+    "obsolete": false,
+    "extra": {
+      "sourceHash": "396c946f0c79",
+      "status": "translated"
+    }
+  },
+  "sidebar.chat.searchConversations": {
+    "translation": "Unterhaltungen suchen",
+    "message": "Search conversations",
+    "origin": [
+      [
+        "src/layouts/sidebar/SidebarChatSection.tsx"
+      ]
+    ],
+    "obsolete": false,
+    "extra": {
+      "sourceHash": "8abdf3b226e7",
+      "status": "translated"
+    }
+  },
+  "sidebar.chat.title": {
+    "translation": "Chat",
+    "message": "Chat",
+    "origin": [
+      [
+        "src/layouts/sidebar/SidebarChatSection.tsx"
+      ]
+    ],
+    "obsolete": false,
+    "extra": {
+      "sourceHash": "460b3a7da007",
       "status": "translated"
     }
   }

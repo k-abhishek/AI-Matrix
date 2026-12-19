@@ -226,7 +226,7 @@ export function extractFromSource(): ExtractionResult {
   const transRegex = /<Trans\b[^>]*\bid=["']([^"']+)["'][^>]*>([\s\S]*?)<\/Trans>/g;
   // Match t({ id: "...", message: "..." }) or msg({ id: "...", message: "..." })
   const tObjRegex =
-    /\b(?:t|msg|defineMessage)\s*\(\s*\{[\s\S]*?\bid\s*:\s*["']([^"']+)["'][\s\S]*?\bmessage\s*:\s*(["'`])([\s\S]*?)\2[\s\S]*?\}\s*\)/g;
+    /\b(?:t|msg|defineMessage|_)\s*\(\s*\{[\s\S]*?\bid\s*:\s*["']([^"']+)["'][\s\S]*?\bmessage\s*:\s*(["'`])([\s\S]*?)\2[\s\S]*?\}\s*\)/g;
   // Match plural(count, { ... }) or <Plural id="..." ... />
   const pluralJsxRegex = /<Plural\b[^>]*\bid=["']([^"']+)["'][^>]*\bother=["']([^"']+)["'][^>]*\/?>/g;
 
@@ -246,7 +246,7 @@ export function extractFromSource(): ExtractionResult {
 
     while ((match = tObjRegex.exec(content)) !== null) {
       const id = match[1].trim();
-      const msgText = match[3].trim();
+      const msgText = match[3].replace(/\$\{([a-zA-Z_][a-zA-Z0-9_]*)\}/g, '{$1}').trim();
       if (id && msgText) {
         record(id, msgText, relFile);
       }

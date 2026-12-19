@@ -3,6 +3,7 @@ import { useState } from "react";
 import { useNavigate, useLocation } from "react-router-dom";
 import { useSignIn, useSignUp } from "@clerk/react/legacy";
 import { AlertCircle, Info, X } from "lucide-react";
+import { Trans, useLingui } from "@lingui/react/macro";
 import { cn } from "@/utils/cn";
 import { useAuthContext } from "../../context/AuthContext";
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
@@ -22,6 +23,7 @@ export function LoginForm({
   className,
   ...props
 }: React.ComponentProps<"div">) {
+  const { t } = useLingui();
   const navigate = useNavigate();
   const location = useLocation();
   const rawFrom = (location.state as any)?.from?.pathname;
@@ -126,7 +128,10 @@ export function LoginForm({
         err?.errors?.[0]?.longMessage ||
         err?.errors?.[0]?.message ||
         err?.message ||
-        "Authentication failed. Please try again.";
+        t({
+          id: "auth.error.authenticationFailed",
+          message: "Authentication failed. Please try again.",
+        });
       setErrorMessage(msg);
     } finally {
       setIsLoading(false);
@@ -157,7 +162,10 @@ export function LoginForm({
       const msg =
         err?.errors?.[0]?.longMessage ||
         err?.errors?.[0]?.message ||
-        "Invalid verification code. Please check your email.";
+        t({
+          id: "auth.error.invalidVerificationCode",
+          message: "Invalid verification code. Please check your email.",
+        });
       setErrorMessage(msg);
     } finally {
       setIsLoading(false);
@@ -204,7 +212,10 @@ export function LoginForm({
       const msg =
         err?.errors?.[0]?.longMessage ||
         err?.errors?.[0]?.message ||
-        "Social login failed. Ensure provider is enabled in Clerk.";
+        t({
+          id: "auth.error.socialLoginFailed",
+          message: "Social login failed. Ensure provider is enabled in Clerk.",
+        });
       setErrorMessage(msg);
       setIsLoading(false);
     }
@@ -230,10 +241,12 @@ export function LoginForm({
               <FieldGroup>
                 <div className="flex flex-col items-center gap-2 text-center">
                   <h1 className="text-2xl font-bold tracking-tight">
-                    Verify your email
+                    <Trans id="auth.verify.title">Verify your email</Trans>
                   </h1>
                   <p className="text-balance text-sm text-muted-foreground">
-                    We sent a verification code to{" "}
+                    <Trans id="auth.verify.subtitle">
+                      We sent a verification code to
+                    </Trans>{" "}
                     <span className="font-medium text-foreground">{email}</span>
                   </p>
                 </div>
@@ -243,7 +256,9 @@ export function LoginForm({
                     <Info className="h-4 w-4" />
                     <div className="flex items-center justify-between gap-2 w-full">
                       <AlertDescription className="text-xs">
-                        An incomplete session was detected. Sign in again or reset it.
+                        <Trans id="auth.pendingSessionNotice">
+                          An incomplete session was detected. Sign in again or reset it.
+                        </Trans>
                       </AlertDescription>
                       <Button
                         type="button"
@@ -252,7 +267,7 @@ export function LoginForm({
                         className="h-7 px-2 text-xs shrink-0"
                         onClick={() => signOut()}
                       >
-                        Reset Session
+                        <Trans id="auth.resetSession">Reset Session</Trans>
                       </Button>
                     </div>
                   </Alert>
@@ -270,11 +285,16 @@ export function LoginForm({
 
 
                 <Field>
-                  <FieldLabel htmlFor="code">Verification Code</FieldLabel>
+                  <FieldLabel htmlFor="code">
+                    <Trans id="auth.verify.codeLabel">Verification Code</Trans>
+                  </FieldLabel>
                   <Input
                     id="code"
                     type="text"
-                    placeholder="Enter 6-digit code"
+                    placeholder={t({
+                      id: "auth.verify.codePlaceholder",
+                      message: "Enter 6-digit code",
+                    })}
                     value={verificationCode}
                     onChange={(e) => setVerificationCode(e.target.value)}
                     required
@@ -288,7 +308,7 @@ export function LoginForm({
                     {isLoading ? (
                       <LoadingSpinner className="h-4 w-4 mr-2" />
                     ) : null}
-                    Complete Sign Up
+                    <Trans id="auth.verify.completeSignUp">Complete Sign Up</Trans>
                   </Button>
                 </Field>
 
@@ -301,7 +321,7 @@ export function LoginForm({
                     }}
                     className="text-xs text-muted-foreground underline-offset-2 hover:underline hover:text-foreground transition-colors"
                   >
-                    Back to sign up
+                    <Trans id="auth.verify.backToSignUp">Back to sign up</Trans>
                   </button>
                 </FieldDescription>
               </FieldGroup>
@@ -312,12 +332,24 @@ export function LoginForm({
               <FieldGroup>
                 <div className="flex flex-col items-center gap-2 text-center">
                   <h1 className="text-2xl font-bold tracking-tight">
-                    {mode === "login" ? "Welcome back" : "Create an account"}
+                    {mode === "login"
+                      ? t({ id: "auth.login.title", message: "Welcome back" })
+                      : t({
+                          id: "auth.signup.title",
+                          message: "Create an account",
+                        })}
                   </h1>
                   <p className="text-balance text-sm text-muted-foreground">
                     {mode === "login"
-                      ? "Login to your Matrix AI account"
-                      : "Sign up to start chatting with AI and managing crawlers"}
+                      ? t({
+                          id: "auth.login.subtitle",
+                          message: "Login to your Matrix AI account",
+                        })
+                      : t({
+                          id: "auth.signup.subtitle",
+                          message:
+                            "Sign up to start chatting with AI and managing crawlers",
+                        })}
                   </p>
                 </div>
 
@@ -373,7 +405,9 @@ export function LoginForm({
 
 
                 <Field>
-                  <FieldLabel htmlFor="email">Email</FieldLabel>
+                  <FieldLabel htmlFor="email">
+                    <Trans id="auth.emailLabel">Email</Trans>
+                  </FieldLabel>
                   <Input
                     id="email"
                     type="email"
@@ -387,19 +421,27 @@ export function LoginForm({
 
                 <Field>
                   <div className="flex items-center">
-                    <FieldLabel htmlFor="password">Password</FieldLabel>
+                    <FieldLabel htmlFor="password">
+                      <Trans id="auth.passwordLabel">Password</Trans>
+                    </FieldLabel>
                     {mode === "login" && (
                       <a
                         href="#"
                         onClick={(e) => {
                           e.preventDefault();
                           setResetInfo(
-                            "Password reset is managed through your Clerk admin or registered email flow.",
+                            t({
+                              id: "auth.forgotPasswordInfo",
+                              message:
+                                "Password reset is managed through your Clerk admin or registered email flow.",
+                            }),
                           );
                         }}
                         className="ml-auto text-sm text-muted-foreground underline-offset-2 hover:underline hover:text-foreground transition-colors"
                       >
-                        Forgot your password?
+                        <Trans id="auth.forgotPassword">
+                          Forgot your password?
+                        </Trans>
                       </a>
                     )}
                   </div>
@@ -419,12 +461,14 @@ export function LoginForm({
                     {isLoading ? (
                       <LoadingSpinner className="h-4 w-4 mr-2" />
                     ) : null}
-                    {mode === "login" ? "Login" : "Sign up"}
+                    {mode === "login"
+                      ? t({ id: "auth.loginButton", message: "Login" })
+                      : t({ id: "auth.signupButton", message: "Sign up" })}
                   </Button>
                 </Field>
 
                 <FieldSeparator className="*:data-[slot=field-separator-content]:bg-card">
-                  Or continue with
+                  <Trans id="auth.orContinueWith">Or continue with</Trans>
                 </FieldSeparator>
 
                 <Field className="grid grid-cols-3 gap-4">
@@ -492,24 +536,28 @@ export function LoginForm({
                 <FieldDescription className="text-center">
                   {mode === "login" ? (
                     <>
-                      Don&apos;t have an account?{" "}
+                      <Trans id="auth.noAccountPrompt">
+                        Don't have an account?
+                      </Trans>{" "}
                       <button
                         type="button"
                         onClick={toggleMode}
                         className="font-medium text-foreground underline-offset-2 hover:underline"
                       >
-                        Sign up
+                        <Trans id="auth.signupButton">Sign up</Trans>
                       </button>
                     </>
                   ) : (
                     <>
-                      Already have an account?{" "}
+                      <Trans id="auth.hasAccountPrompt">
+                        Already have an account?
+                      </Trans>{" "}
                       <button
                         type="button"
                         onClick={toggleMode}
                         className="font-medium text-foreground underline-offset-2 hover:underline"
                       >
-                        Login
+                        <Trans id="auth.loginButton">Login</Trans>
                       </button>
                     </>
                   )}
@@ -530,19 +578,19 @@ export function LoginForm({
       </Card>
 
       <FieldDescription className="px-6 text-center text-xs text-muted-foreground">
-        By clicking continue, you agree to our{" "}
+        <Trans id="auth.termsNotice">By clicking continue, you agree to our</Trans>{" "}
         <a
           href="#"
           className="underline underline-offset-2 hover:text-foreground"
         >
-          Terms of Service
+          <Trans id="auth.termsOfService">Terms of Service</Trans>
         </a>{" "}
-        and{" "}
+        <Trans id="auth.andWord">and</Trans>{" "}
         <a
           href="#"
           className="underline underline-offset-2 hover:text-foreground"
         >
-          Privacy Policy
+          <Trans id="auth.privacyPolicy">Privacy Policy</Trans>
         </a>
         .
       </FieldDescription>

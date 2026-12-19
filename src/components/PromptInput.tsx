@@ -3,6 +3,7 @@ import { useLocation, useNavigate } from "react-router-dom";
 import { useQuery } from "@tanstack/react-query";
 import { motion } from "motion/react";
 import { Globe, Bot, MessageSquare, Search, Send } from "lucide-react";
+import { Trans, useLingui } from "@lingui/react/macro";
 import { cn } from "../utils/cn";
 import { agentApi } from "../api";
 import PromptBar, { type PromptBarModel } from "./PromptBar";
@@ -33,7 +34,7 @@ export const PromptInput: React.FC<PromptInputProps> = ({
   className,
   value,
   defaultValue = "",
-  placeholder = "Ask me anything...",
+  placeholder,
   disabled = false,
   busy = false,
   mode: controlledMode,
@@ -47,6 +48,7 @@ export const PromptInput: React.FC<PromptInputProps> = ({
   onStop,
   menuPlacement,
 }) => {
+  const { t } = useLingui();
   const [internalValue, setInternalValue] = useState(defaultValue);
   const [internalMode, setInternalMode] = useState<PromptMode>(defaultMode);
   const [internalAgentId, setInternalAgentId] = useState<string | null>(null);
@@ -78,18 +80,21 @@ export const PromptInput: React.FC<PromptInputProps> = ({
   const agentModels = useMemo<PromptBarModel[]>(() => {
     const defaultItem: PromptBarModel = {
       key: "__default__",
-      name: "Default Agent",
-      tag: "Default",
+      name: t({ id: "prompt.agent.defaultName", message: "Default Agent" }),
+      tag: t({ id: "prompt.agent.defaultTag", message: "Default" }),
       icon: <Globe className="h-3.5 w-3.5 text-muted-foreground shrink-0" />,
     };
     const agentItems: PromptBarModel[] = selectableAgents.map((agent) => ({
       key: agent.id,
       name: agent.name,
-      tag: agent.visibility === "WORKSPACE" ? "Team" : "Personal",
+      tag:
+        agent.visibility === "WORKSPACE"
+          ? t({ id: "prompt.agent.teamTag", message: "Team" })
+          : t({ id: "prompt.agent.personalTag", message: "Personal" }),
       icon: <Bot className="h-3.5 w-3.5 text-primary shrink-0" />,
     }));
     return [defaultItem, ...agentItems];
-  }, [selectableAgents]);
+  }, [selectableAgents, t]);
 
   const handleSelectAgent = useCallback(
     (nextAgentId: string | null) => {
@@ -159,11 +164,17 @@ export const PromptInput: React.FC<PromptInputProps> = ({
   };
 
   const computedPlaceholder =
-    placeholder !== "Ask me anything..."
+    placeholder !== undefined
       ? placeholder
       : currentMode === "search"
-        ? "Search anything..."
-        : "Ask me anything...";
+        ? t({
+            id: "prompt.placeholder.search",
+            message: "Search anything...",
+          })
+        : t({
+            id: "prompt.placeholder.chat",
+            message: "Ask me anything...",
+          });
 
   const modeToggle = (
     <div className="inline-flex items-center rounded-full bg-muted/60 p-0.5 border border-border/40 text-xs select-none">
@@ -186,7 +197,9 @@ export const PromptInput: React.FC<PromptInputProps> = ({
           />
         )}
         <MessageSquare className="relative z-10 h-3.5 w-3.5" />
-        <span className="relative z-10 text-xs">Chat</span>
+        <span className="relative z-10 text-xs">
+          <Trans id="prompt.mode.chat">Chat</Trans>
+        </span>
       </button>
 
       <button
@@ -208,7 +221,9 @@ export const PromptInput: React.FC<PromptInputProps> = ({
           />
         )}
         <Search className="relative z-10 h-3.5 w-3.5" />
-        <span className="relative z-10 text-xs">Search</span>
+        <span className="relative z-10 text-xs">
+          <Trans id="prompt.mode.search">Search</Trans>
+        </span>
       </button>
     </div>
   );
@@ -240,8 +255,14 @@ export const PromptInput: React.FC<PromptInputProps> = ({
         modelLocked={agentLocked}
         modelLockedTitle={
           agentLocked
-            ? "Agent is pinned for this conversation"
-            : "Select an agent (defaults to platform assistant)"
+            ? t({
+                id: "prompt.agent.lockedTitle",
+                message: "Agent is pinned for this conversation",
+              })
+            : t({
+                id: "prompt.agent.selectTitle",
+                message: "Select an agent (defaults to platform assistant)",
+              })
         }
         efforts={[]}
         toolbarLeft={modeToggle}
@@ -253,7 +274,11 @@ export const PromptInput: React.FC<PromptInputProps> = ({
           )
         }
         submitLabel={
-          busy ? "Stop" : currentMode === "search" ? "Search" : "Send message"
+          busy
+            ? t({ id: "prompt.action.stop", message: "Stop" })
+            : currentMode === "search"
+              ? t({ id: "prompt.action.search", message: "Search" })
+              : t({ id: "prompt.action.send", message: "Send message" })
         }
         onAttach={handleAttach}
         onSend={handleSend}

@@ -2,16 +2,17 @@ import React, { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { motion } from "motion/react";
 import { toast } from "sonner";
+import { Trans, useLingui } from "@lingui/react/macro";
 import PromptInput from "../components/PromptInput";
 import { useChatStore } from "../store";
 import { chatApi } from "../api";
 import { useAuthContext } from "../context/AuthContext";
-import { getTimeOfDayGreeting } from "../utils/helpers";
 import CalendarCard from "@/components/home/CalendarCard";
 import EventCard from "@/components/home/EventCard";
 import PriorityCard from "@/components/home/PriorityCard";
 
 const HomePage: React.FC = () => {
+  const { t } = useLingui();
   const [prompt, setPrompt] = useState("");
   const [selectedAgentId, setSelectedAgentId] = useState<string | null>(null);
   const [isStartingChat, setIsStartingChat] = useState(false);
@@ -65,7 +66,12 @@ const HomePage: React.FC = () => {
       });
     } catch (err) {
       const message =
-        err instanceof Error ? err.message : "Failed to start conversation.";
+        err instanceof Error
+          ? err.message
+          : t({
+              id: "home.chatStartError",
+              message: "Failed to start conversation.",
+            });
       toast.error(message);
       console.error("Failed to initialize chat:", err);
     } finally {
@@ -73,7 +79,13 @@ const HomePage: React.FC = () => {
     }
   };
 
-  const greeting = getTimeOfDayGreeting();
+  const hour = new Date().getHours();
+  const greeting =
+    hour >= 5 && hour < 12
+      ? t({ id: "home.greeting.morning", message: "Good Morning" })
+      : hour >= 12 && hour < 17
+        ? t({ id: "home.greeting.afternoon", message: "Good Afternoon" })
+        : t({ id: "home.greeting.evening", message: "Good Evening" });
 
   return (
     <div className="flex flex-1 flex-col items-center justify-center p-6 text-center">
@@ -86,22 +98,26 @@ const HomePage: React.FC = () => {
       >
         {firstName ? `${greeting}, ${firstName}` : greeting}
         <br />
-        How can I{" "}
+        <Trans id="home.heroPrefix">How can I</Trans>{" "}
         <span className="bg-gradient-to-r from-purple-400 to-indigo-300 bg-clip-text text-transparent">
-          help you today?
+          <Trans id="home.heroHighlight">help you today?</Trans>
         </span>
       </motion.h1>
 
       {/* Prompt Input Box */}
       <div className="relative z-20 bg-sidebar/30 w-full max-w-2xl rounded-2xl p-1 pt-0 text-left backdrop-blur-md">
         <div className="flex items-center gap-2 px-4 py-2 text-xs text-muted-foreground">
-          <span>you can show any notification here</span>
+          <span>
+            <Trans id="home.noticePlaceholder">
+              you can show any notification here
+            </Trans>
+          </span>
           <span>•</span>
           <a
             className="hover:underline font-medium text-foreground"
             href="#upgrade"
           >
-            Action Item
+            <Trans id="home.noticeAction">Action Item</Trans>
           </a>
         </div>
 

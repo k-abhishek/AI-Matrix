@@ -5,6 +5,7 @@ import userEvent from '@testing-library/user-event';
 import { MemoryRouter, Route, Routes } from 'react-router-dom';
 import SearchPage from '../pages/SearchPage';
 import { searchApi } from '../api';
+import { I18nProvider } from '../i18n/I18nProvider';
 
 vi.mock('../components/PromptInput', () => ({
   default: ({
@@ -34,11 +35,13 @@ vi.mock('../components/PromptInput', () => ({
 
 function renderSearchRoute(initialEntry: string) {
   return render(
-    <MemoryRouter initialEntries={[initialEntry]}>
-      <Routes>
-        <Route path="/search" element={<SearchPage />} />
-      </Routes>
-    </MemoryRouter>
+    <I18nProvider>
+      <MemoryRouter initialEntries={[initialEntry]}>
+        <Routes>
+          <Route path="/search" element={<SearchPage />} />
+        </Routes>
+      </MemoryRouter>
+    </I18nProvider>
   );
 }
 

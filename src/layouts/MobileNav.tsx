@@ -1,5 +1,6 @@
 import React, { useEffect } from 'react';
 import { X, Bot } from 'lucide-react';
+import { Trans, useLingui } from '@lingui/react/macro';
 import { cn } from '../utils/cn';
 import SidebarNav from './SidebarNav';
 import UserProfile from './UserProfile';
@@ -10,6 +11,7 @@ interface MobileNavProps {
 }
 
 export const MobileNav: React.FC<MobileNavProps> = ({ isOpen, onClose }) => {
+  const { t } = useLingui();
   // Lock body scroll when mobile sheet is open
   useEffect(() => {
     if (isOpen) {
@@ -39,7 +41,10 @@ export const MobileNav: React.FC<MobileNavProps> = ({ isOpen, onClose }) => {
     <div
       role="dialog"
       aria-modal="true"
-      aria-label="Mobile Navigation Drawer"
+      aria-label={t({
+        id: 'mobileNav.drawerAriaLabel',
+        message: 'Mobile Navigation Drawer',
+      })}
       className="fixed inset-0 z-50 md:hidden"
     >
       {/* Backdrop overlay */}
@@ -63,10 +68,10 @@ export const MobileNav: React.FC<MobileNavProps> = ({ isOpen, onClose }) => {
             </div>
             <div className="flex flex-col">
               <span className="font-semibold text-sm tracking-tight text-foreground">
-                AI Platform
+                <Trans id="mobileNav.brandTitle">AI Platform</Trans>
               </span>
               <span className="text-[10px] text-muted-foreground font-medium">
-                Workspace
+                <Trans id="mobileNav.brandSubtitle">Workspace</Trans>
               </span>
             </div>
           </div>
@@ -74,7 +79,10 @@ export const MobileNav: React.FC<MobileNavProps> = ({ isOpen, onClose }) => {
           <button
             type="button"
             onClick={onClose}
-            aria-label="Close menu"
+            aria-label={t({
+              id: 'mobileNav.closeMenu',
+              message: 'Close menu',
+            })}
             className="flex h-8 w-8 items-center justify-center rounded-md text-muted-foreground transition-colors hover:bg-accent hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring outline-none"
           >
             <X className="h-4 w-4" />

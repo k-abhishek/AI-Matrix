@@ -157,3 +157,9 @@ export async function activateLocale(localeCode: string): Promise<string> {
 
 export { i18n };
 export * from './locales';
+
+// Ensure Lingui always has a default active locale even before React mounts
+if (!i18n.locale) {
+  i18n.load(DEFAULT_LOCALE, {});
+  i18n.activate(DEFAULT_LOCALE);
+}

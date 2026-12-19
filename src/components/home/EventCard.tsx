@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "motion/react";
 import { ChevronLeft, ChevronRight, PartyPopper } from "lucide-react";
+import { Trans } from "@lingui/react/macro";
 import Card from "@/components/ui/Card";
 
 interface OrgEvent {
@@ -103,7 +104,7 @@ const EventCard: React.FC = () => {
         <div className="flex items-center gap-2">
           <PartyPopper className="h-4 w-4 text-primary" />
           <span className="text-sm font-semibold text-card-foreground">
-            Around the Org
+            <Trans id="home.orgEvents.title">Around the Org</Trans>
           </span>
         </div>
         <div className="flex items-center gap-1">
